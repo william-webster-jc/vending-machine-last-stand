@@ -16,10 +16,11 @@
 // =============================================================================
 
 import { CONFIG } from './config.js';
+import { drawGuard } from './entities/guard-art.js';
 
 // The composition, top to bottom. Everything reads these rather than each
 // function guessing, so moving the baseline moves the whole scene together.
-const HERO_SCALE = 2.8;
+const HERO_SCALE = 3;
 const FLOOR_Y = 158;
 const GLOW_X = 210;
 const GLOW_Y = 106;
@@ -143,113 +144,64 @@ function drawTheMachine(ctx, seconds) {
 // -----------------------------------------------------------------------------
 
 function drawCrew(ctx) {
-  drawBackFigure(ctx, 76, FLOOR_Y - 4, '#1e3a48');
-  drawBackFigure(ctx, 306, FLOOR_Y - 6, '#1e3a48');
+  drawCrewMember(ctx, 76, FLOOR_Y - 4, 'riot', 1, 0.1);
+  drawCrewMember(ctx, 306, FLOOR_Y - 6, 'sniper', -1, Math.PI - 0.12);
 }
 
-function drawBackFigure(ctx, x, footY, color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(x - 6, footY - 26, 13, 16);
-  ctx.fillRect(x - 5, footY - 10, 4, 10);
-  ctx.fillRect(x + 2, footY - 10, 4, 10);
-  ctx.fillRect(x - 4, footY - 34, 9, 9);
-  ctx.fillStyle = '#2d5a6e';
-  ctx.fillRect(x - 3, footY - 31, 7, 2);
+// Crew are drawn by the real in-game art at 2x. First as a flat dark
+// silhouette, then the real colours faintly on top — so they read as figures
+// standing in the gloom, not as cut-outs, and never out-shine the hero.
+function drawCrewMember(ctx, x, footY, kind, facing, aimAngle) {
+  const crew = { x: 0, y: 0, facing, aimAngle, crewKind: kind, muzzleFlash: 0 };
 
-  // Rifle held across the body.
-  ctx.fillStyle = '#12151d';
-  ctx.fillRect(x - 10, footY - 22, 14, 2);
+  ctx.save();
+  ctx.translate(x, footY);
+  ctx.scale(2, 2);
+
+  drawGuard(ctx, { ...crew, tintColor: '#0f1722' });
+  ctx.globalAlpha = 0.4;
+  drawGuard(ctx, crew);
+
+  ctx.restore();
 }
 
 // -----------------------------------------------------------------------------
 // THE HERO
-// Braced, gun up, seen from slightly below. Drawn in a 26x40 sprite space and
-// scaled up, so he's the biggest thing on the screen by a distance.
+// The real in-game guard, scaled up 3x, braced with the shotgun up and
+// firing, seen from slightly below. He is the biggest thing on screen.
+//
+// THE BACKLIGHT: he's drawn three extra times in glow colour, nudged left,
+// right and up, BEFORE the real figure. Those offset copies peek out round his
+// edges as a rim of light — which is how one figure separates from a glow.
 // -----------------------------------------------------------------------------
 
+const HERO_AIM_ANGLE = -0.62;
+
 function drawHero(ctx, seconds) {
-  const c = CONFIG.colors;
   const baseX = 210;
   const footY = FLOOR_Y + 2;
 
-  const put = (x, y, w, h, color) => {
-    ctx.fillStyle = color;
-    ctx.fillRect(
-      Math.round(baseX + x * HERO_SCALE),
-      Math.round(footY + y * HERO_SCALE),
-      Math.max(1, Math.round(w * HERO_SCALE)),
-      Math.max(1, Math.round(h * HERO_SCALE)),
-    );
+  // Flicker the muzzle on and off a few times a second: gunfire, not a lamp.
+  const firing = Math.floor(seconds * 14) % 3 !== 0;
+  const hero = {
+    x: 0, y: 0, facing: 1, aimAngle: HERO_AIM_ANGLE,
+    weaponId: 'shotgun', reloadTimer: 0,
+    muzzleFlash: firing ? 0.04 : 0,
   };
 
-  // A hard black keyline around the whole figure, which is what separates him
-  // from the glow behind.
-  const ink = '#08090d';
+  ctx.save();
+  ctx.translate(baseX, footY);
+  ctx.scale(HERO_SCALE, HERO_SCALE);
 
-  // Legs, planted wide and braced.
-  put(-7, -13, 5, 13, ink);
-  put(2, -13, 5, 13, ink);
-  put(-6, -13, 3, 12, c.guardUniformDark);
-  put(3, -13, 3, 12, c.guardUniformDark);
-  put(-8, -3, 7, 3, ink);
-  put(2, -3, 7, 3, ink);
-  put(-7, -3, 5, 2, c.guardBoot);
-  put(3, -3, 5, 2, c.guardBoot);
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1]]) {
+    ctx.save();
+    ctx.translate(dx, dy);
+    drawGuard(ctx, { ...hero, muzzleFlash: 0, tintColor: '#f0a848' });
+    ctx.restore();
+  }
+  drawGuard(ctx, hero);
 
-  // Torso, wide at the shoulders and tapering down.
-  put(-8, -27, 16, 15, ink);
-  put(-7, -26, 14, 13, c.guardUniform);
-
-  // Plate carrier.
-  put(-6, -25, 12, 9, c.guardVest);
-  put(-6, -25, 12, 1, c.guardVestDark);
-  put(-6, -21, 12, 1, c.guardVestDark);
-  put(-5, -24, 2, 2, c.guardBadge);
-
-  // Shoulder plates, which is most of what makes the silhouette wide.
-  put(-10, -26, 4, 6, ink);
-  put(8, -26, 4, 6, ink);
-  put(-9, -25, 3, 5, c.guardVestDark);
-  put(9, -25, 3, 5, c.guardVestDark);
-
-  // Head and helmet.
-  put(-5, -37, 10, 11, ink);
-  put(-4, -36, 8, 9, c.guardSkin);
-  put(-5, -37, 10, 5, c.guardCap);
-  put(-6, -34, 2, 4, c.guardCap);
-  put(4, -34, 2, 4, c.guardCap);
-
-  // Visor, pulsing. The one properly bright thing on him.
-  const visorPulse = Math.sin(seconds * 4) * 0.5 + 0.5;
-  put(-4, -32, 8, 2, visorPulse > 0.5 ? c.guardVisor : '#3aa87c');
-
-  // Right arm raised, gun up and firing.
-  put(6, -30, 4, 8, ink);
-  put(7, -29, 3, 7, c.guardUniform);
-  put(9, -34, 3, 6, ink);
-  put(9, -33, 2, 5, c.gunMetal);
-
-  drawMuzzleBlast(ctx, baseX + 10 * HERO_SCALE, footY - 34 * HERO_SCALE, seconds);
-
-  // Left arm down, second weapon at the hip.
-  put(-11, -24, 4, 7, ink);
-  put(-10, -23, 3, 6, c.guardUniform);
-  put(-15, -20, 5, 3, ink);
-  put(-14, -19, 4, 2, c.gunMetal);
-}
-
-// The flash at the end of the raised weapon, flickering frame to frame.
-function drawMuzzleBlast(ctx, x, y, seconds) {
-  const c = CONFIG.colors;
-  const beat = Math.floor(seconds * 14) % 3;
-  const size = 5 + beat * 3;
-
-  ctx.fillStyle = c.sparkCool;
-  ctx.fillRect(x - size, y - size, size * 2, size * 2);
-  ctx.fillStyle = c.sparkHot;
-  ctx.fillRect(x - size + 3, y - size + 3, size * 2 - 6, size * 2 - 6);
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(x - 2, y - 2, 5, 5);
+  ctx.restore();
 }
 
 // -----------------------------------------------------------------------------
