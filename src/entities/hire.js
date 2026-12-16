@@ -14,6 +14,7 @@ import { CONFIG } from '../config.js';
 import { random } from '../rng.js';
 import { spawnBullet } from './bullet.js';
 import { getScalperHitBox } from './scalper.js';
+import { CREW_KINDS } from './guard-sprites.js';
 
 // Where each hire stands. Spread across the patrol floor so they cover
 // different depths rather than bunching on one line.
@@ -32,8 +33,11 @@ export function createHires(count) {
     hires.push({
       x: getPostX(spot.acrossFloor),
       y: getPostY(spot.depth),
+      // Each hire gets a distinct look (and gun) in the order they were taken on.
+      crewKind: CREW_KINDS[i % CREW_KINDS.length],
       facing: 1,
       aimAngle: 0,
+      muzzleFlash: 0,
       fireCooldown: 0,
       reactionTimer: 0,
     });
@@ -65,6 +69,7 @@ export function updateHires(world, deltaSeconds) {
 
 function updateOneHire(hire, world, deltaSeconds) {
   hire.fireCooldown -= deltaSeconds;
+  if (hire.muzzleFlash > 0) hire.muzzleFlash -= deltaSeconds;
 
   const target = findNearestScalper(hire, world);
 
@@ -131,6 +136,7 @@ function fire(hire, world, shoulder) {
 
   spawnBullet(world, muzzleX, muzzleY, angle, damage, cfg.bulletSpeed);
   hire.fireCooldown = cfg.fireIntervalSeconds;
+  hire.muzzleFlash = CONFIG.juice.muzzleFlashSeconds;
 }
 
 export function getHireShoulder(hire) {

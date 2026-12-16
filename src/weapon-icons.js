@@ -1,109 +1,112 @@
 // =============================================================================
 // weapon-icons.js — little pictures of each gun for the slot bar.
 //
-// Drawn the same way as the font: the picture IS the source. Each character
-// is one pixel, and the letter says which colour it is. You can redraw a gun
-// by editing its picture here, without touching any drawing code.
+// Each icon is a pixel-art sprite (see sprites.js): the picture IS the source.
+// Redraw a gun by editing its rows. Every icon is 14x9 and gets a 1px dark
+// keyline added automatically, so they stay readable on the slot background.
 //
-//   .  nothing (see-through)
-//   M  metal
-//   L  metal highlight
-//   D  metal shadow
-//   W  wood / grip
-//   G  grenade green
-//   Y  brass / pin
+//   L shine   M metal   D shadow   W wood / grip   Y brass
+//   G grenade green   g grenade light   C rail coil   N rail glow
 // =============================================================================
 
 import { CONFIG } from './config.js';
+import { defineSprite, drawSprite } from './sprites.js';
 
 const ICON_WIDTH = 14;
 const ICON_HEIGHT = 9;
+const KEYLINE = 1;
 
-const ICONS = {
+const ICON_ROWS = {
   pistol: [
     '..............',
-    '......LLLLL...',
-    '.....MMMMMM...',
-    '.....MMDD.....',
-    '....WWM.......',
-    '....WWW.......',
-    '.....WW.......',
+    '...LLLLLLLL...',
+    '...MMMMMMMMD..',
+    '...MDDMMDDD...',
+    '...WWWD.......',
+    '...WWW........',
+    '...WW.........',
     '..............',
     '..............',
   ],
-
   shotgun: [
     '..............',
-    '..LLLLLLLLLL..',
-    '..MMMMMMMMMM..',
-    '.MMMMMMMMMM...',
-    '..DD..MM......',
-    '.WWW..........',
-    'WWW...........',
+    '.LLLLLLLLLLLL.',
+    'WMMMMMMMMMMMMM',
+    'WWDDDWWWDDDDD.',
+    '.WWW..WW......',
+    '..W...........',
+    '..............',
     '..............',
     '..............',
   ],
-
   uzi: [
     '..............',
-    '....LLLLLLL...',
-    '...MMMMMMMMM..',
-    '...MMMDDDD....',
-    '...WWM........',
-    '...WWM........',
-    '...MMM........',
-    '...MMM........',
-    '....M.........',
+    '.LLLLLLLLLLL..',
+    '.MMMMMMMMMMMM.',
+    '.MDDDDDMMDDD..',
+    '..WWM.........',
+    '..WWD.........',
+    '..DDD.........',
+    '..DD..........',
+    '..............',
   ],
-
   grenades: [
-    '......YY......',
-    '.....YYYY.....',
-    '....GGGGGG....',
-    '...GGGLGGGG...',
-    '...GGGGGGGG...',
-    '....GGGGGG....',
-    '.....GGGG.....',
+    '..............',
+    '.....YYY......',
+    '....YY.Y......',
+    '....GGGG......',
+    '...GgGGGG.....',
+    '...GGGGGD.....',
+    '...GGGGGD.....',
+    '....GGDD......',
+    '..............',
+  ],
+  railgun: [
+    '..............',
+    '.LLLLLLLLLLLL.',
+    'WDMCMCMCMCMCCN',
+    'WWDDDDDDDDDDD.',
+    '..WW.DD.......',
+    '.....DD.......',
+    '..............',
     '..............',
     '..............',
   ],
 };
 
-function getPaletteColor(key) {
-  const c = CONFIG.colors;
+const ICON_PALETTE = {
+  M: CONFIG.colors.iconMetal,
+  L: CONFIG.colors.iconMetalLight,
+  D: CONFIG.colors.iconMetalDark,
+  W: CONFIG.colors.iconGrip,
+  Y: CONFIG.colors.iconBrass,
+  G: CONFIG.colors.grenadeBody,
+  g: '#7fb05c',
+  C: '#31b6e0',
+  N: '#e6fdff',
+};
 
-  switch (key) {
-    case 'M': return c.iconMetal;
-    case 'L': return c.iconMetalLight;
-    case 'D': return c.iconMetalDark;
-    case 'W': return c.iconGrip;
-    case 'G': return c.grenadeBody;
-    case 'Y': return c.iconBrass;
-    default: return null;
-  }
+for (const [weaponId, rows] of Object.entries(ICON_ROWS)) {
+  defineSprite(`icon-${weaponId}`, {
+    palette: ICON_PALETTE,
+    outline: '#07080c',
+    // -1 puts the keyline's corner, not the art's, at the requested x and y.
+    anchorX: -1,
+    anchorY: -1,
+    frames: { icon: rows },
+  });
 }
 
+// Size including the keyline, so slots can centre the picture properly.
 export function getIconSize() {
-  return { width: ICON_WIDTH, height: ICON_HEIGHT };
+  return { width: ICON_WIDTH + KEYLINE * 2, height: ICON_HEIGHT + KEYLINE * 2 };
 }
 
 // Draw a weapon icon with its top-left corner at (x, y).
 //
-// `tint` overrides every colour, which is how a locked slot draws the same
-// picture as a flat silhouette.
+// `tint` paints the whole icon one flat colour, which is how a locked slot
+// draws the same picture as a silhouette.
 export function drawWeaponIcon(ctx, weaponId, x, y, tint = null) {
-  const icon = ICONS[weaponId];
-  if (!icon) return;
-
-  for (let row = 0; row < ICON_HEIGHT; row++) {
-    const pixels = icon[row];
-
-    for (let col = 0; col < ICON_WIDTH; col++) {
-      const color = tint || getPaletteColor(pixels[col]);
-      if (!color || pixels[col] === '.') continue;
-
-      ctx.fillStyle = color;
-      ctx.fillRect(x + col, y + row, 1, 1);
-    }
-  }
+  if (!ICON_ROWS[weaponId]) return;
+  drawSprite(ctx, `icon-${weaponId}`, 'icon', x, y, { flash: tint || false });
 }
