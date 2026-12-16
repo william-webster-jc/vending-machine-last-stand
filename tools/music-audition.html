@@ -13,6 +13,11 @@
 <h1>GAME MUSIC AUDITION</h1>
 <p>Click a button to hear it. Turn your volume up a little first. Click another to switch, or STOP.</p>
 
+<h2>SOFTNESS (the "itchy" fix)</h2>
+<label>Slide LEFT for softer and rounder, RIGHT for sharper. Try it WHILE a song plays. <br>
+<input id="bright" type="range" min="0.3" max="1.5" step="0.05" value="1"> <b id="bv">normal</b></label>
+<p>Find where the itch disappears and tell me the word shown next to the slider.</p>
+
 <h2>TITLE SCREEN OPTIONS</h2>
 <div class="row" id="titles"></div>
 
@@ -27,7 +32,7 @@
 
 <script type="module">
 import { wakeAudio } from '../src/audio.js';
-import { updateMusic, stopMusic } from '../src/music-engine.js';
+import { updateMusic, stopMusic, setMusicBrightness } from '../src/music-engine.js';
 import { TITLE_OPTION_IDS, TITLE_OPTION_NAMES } from '../src/music-metal.js';
 
 const blurbs = { 'title-a': 'mid-tempo gallop, classic opening-riff feel', 'title-b': 'slow, huge, menacing', 'title-c': 'full thrash, fast double-kick', 'title-d': 'heroic metal, soaring lead' };
@@ -38,6 +43,9 @@ for (const id of TITLE_OPTION_IDS) {
   b.dataset.track = id; b.innerHTML = `${TITLE_OPTION_NAMES[id]}<small>${blurbs[id]}</small>`;
   titles.appendChild(b);
 }
+const bright = document.getElementById('bright');
+const brightWords = (v) => v < 0.45 ? 'very soft' : v < 0.65 ? 'soft' : v < 0.85 ? 'a bit soft' : v <= 1.05 ? 'normal' : v < 1.3 ? 'sharper' : 'sharp';
+bright.oninput = () => { setMusicBrightness(Number(bright.value)); document.getElementById('bv').textContent = brightWords(Number(bright.value)) + ' (' + Number(bright.value).toFixed(2) + ')'; };
 const intensity = document.getElementById('intensity');
 intensity.oninput = () => { document.getElementById('iv').textContent = Number(intensity.value).toFixed(2); };
 function select(id) {

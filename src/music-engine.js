@@ -40,12 +40,23 @@ export function noteToFrequency(name) {
 // VOICES — what each kind of layer sounds like. Each takes the booked time.
 // -----------------------------------------------------------------------------
 const VOICES = {
-  bass: { shape: 'triangle', volume: 0.30, release: 0.9 },
-  lead: { shape: 'square', volume: 0.10, release: 1.0 },
-  arp: { shape: 'square', volume: 0.055, release: 0.8 },
+  // `cutoff` is a low-pass filter: sound above that pitch (in Hz) is cut away.
+  // Raw sawtooth and square waves are packed with piercing high overtones, and
+  // that buzz is what made the music feel itchy. Cutting it keeps the weight and
+  // drops the sting. Lower cutoff = rounder and calmer.
+  bass: { shape: 'triangle', volume: 0.30, release: 0.9, cutoff: 700 },
+  lead: { shape: 'square', volume: 0.08, release: 1.0, cutoff: 1500 },
+  arp: { shape: 'square', volume: 0.045, release: 0.8, cutoff: 1400 },
   // A distorted-guitar-ish sawtooth. Short release so fast chugging stays tight.
-  riff: { shape: 'sawtooth', volume: 0.075, release: 0.7 },
+  riff: { shape: 'sawtooth', volume: 0.07, release: 0.7, cutoff: 1100 },
 };
+
+// A master "brightness" knob. 1 = as written above, 0.5 = much rounder and darker,
+// 1.5 = brighter. Multiplies every instrument's cutoff. Exists so the tone can be
+// tuned by ear on the audition page, then baked in as the new default.
+let brightness = 1;
+export function setMusicBrightness(value) { brightness = Math.min(2, Math.max(0.3, value)); }
+export function getMusicBrightness() { return brightness; }
 
 function playPitched(bus, voice, frequency, start, seconds, volumeScale = 1, shapeOverride = null) {
   const context = getAudioContext();
@@ -59,7 +70,12 @@ function playPitched(bus, voice, frequency, start, seconds, volumeScale = 1, sha
   gain.gain.linearRampToValueAtTime(peak, start + 0.008);
   gain.gain.setValueAtTime(peak, start + seconds * 0.6);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + seconds * voice.release);
-  oscillator.connect(gain);
+  // oscillator -> low-pass filter -> volume -> speakers
+  const filter = context.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime((voice.cutoff || 20000) * brightness, start);
+  oscillator.connect(filter);
+  filter.connect(gain);
   gain.connect(bus);
   oscillator.start(start);
   oscillator.stop(start + seconds * voice.release + 0.03);
@@ -88,10 +104,10 @@ function playDrum(bus, kind, start) {
   const filter = context.createBiquadFilter();
   const gain = context.createGain();
   const settingsByKind = {
-    s: { type: 'bandpass', frequency: 1800, volume: 0.28, seconds: 0.11 },
-    c: { type: 'highpass', frequency: 5000, volume: 0.14, seconds: 0.7 },
-    h: { type: 'highpass', frequency: 7500, volume: 0.10, seconds: 0.035 },
-    o: { type: 'highpass', frequency: 6500, volume: 0.12, seconds: 0.18 },
+    s: { type: 'bandpass', frequency: 1600, volume: 0.24, seconds: 0.11 },
+    c: { type: 'bandpass', frequency: 4200, volume: 0.07, seconds: 0.5 },
+    h: { type: 'bandpass', frequency: 5200, volume: 0.05, seconds: 0.03 },
+    o: { type: 'bandpass', frequency: 4600, volume: 0.06, seconds: 0.14 },
   };
   const drum = settingsByKind[kind];
   if (!drum) return;

@@ -19,7 +19,8 @@ const FOUR_ON_FLOOR = 'k . . . k . . . k . . . k . . .';
 const DOUBLE_KICK = 'k k . k k k . k k k . k k k . k';
 const BACKBEAT = '. . . . s . . . . . . . s . . .';
 const EIGHTH_HATS = 'h . h . h . h . h . h . h . h .';
-const SIXTEENTH_HATS = 'h h h h h h h h h h h h h h h h';
+// (Sixteenth-note hats sounded like static, so even the fast songs use eighths.)
+const SIXTEENTH_HATS = EIGHTH_HATS;
 
 // ---------------------------------------------------------------------------
 // TITLE OPTION A — "STOMP": mid-tempo gallop in E minor, the classic opening riff
@@ -87,8 +88,8 @@ const titleC = {
     { name: 'hat', voice: 'drums', minIntensity: 0, pattern: [SIXTEENTH_HATS] },
     { name: 'crash', voice: 'drums', minIntensity: 0, pattern: ['c . . . . . . . c . . . . . . .'] },
     { name: 'lead', voice: 'lead', minIntensity: 0, pattern: [
-      'e5 b4 e5 b4 e5 b4 e5 b4 g5 d5 g5 d5 f#5 c#5 f#5 c#5',
-      'e5 b4 e5 b4 e5 b4 e5 b4 b5 g5 e5 g5 b5 g5 e5 g5'] },
+      'e5 - b4 - e5 - b4 - g5 - d5 - f#5 - c#5 -',
+      'e5 - b4 - e5 - b4 - b5 - g5 - e5 - g5 -'] },
   ],
 };
 
@@ -139,8 +140,6 @@ const night = {
       'c5 - - - d#5 - - - g5 - - - f5 - d#5 -', 'b4 - - - d5 - - - f#5 - - - e5 - - -'] },
     { name: 'fastHat', voice: 'drums', minIntensity: 0.7, pattern: [SIXTEENTH_HATS] },
     { name: 'crash', voice: 'drums', minIntensity: 0.7, pattern: ['c . . . . . . . . . . . . . . .', '. . . . . . . . . . . . . . . .'] },
-    { name: 'shred', voice: 'arp', minIntensity: 0.85, pattern: [
-      'e5 b4 e5 b4 e5 b4 e5 b4 g5 d5 g5 d5 f#5 c#5 f#5 c#5'] },
     { name: 'siren', voice: 'lead', danger: true, minIntensity: 0, pattern: ['e5 - - - - - - - a#5 - - - - - - -'] },
   ],
 };
@@ -161,8 +160,6 @@ const boss = {
     { name: 'crash', voice: 'drums', minIntensity: 0, pattern: ['c . . . . . . . . . . . . . . .', '. . . . . . . . c . . . . . . .'] },
     { name: 'lead', voice: 'lead', minIntensity: 0, pattern: [
       'd5 - - - a5 - - - a#5 - - - a5 - f5 -', 'd5 - - - f5 - - - g5 - - - f5 - d#5 -'] },
-    { name: 'shred', voice: 'arp', minIntensity: 0, pattern: [
-      'd5 a4 d5 a4 d5 a4 d5 a4 f5 c5 f5 c5 e5 b4 e5 b4'] },
   ],
 };
 
