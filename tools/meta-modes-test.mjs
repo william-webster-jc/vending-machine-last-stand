@@ -80,11 +80,11 @@ check(store.getSave().achievements.first_blood, 'achievements survive reload');
 // force a loss to see the run summary flow + high score
 world().machine.packsRemaining = 1;
 game.initGame(); startFromTitle('start'); step(2);
-world().machine.packsRemaining = 0; world().scalpers.length = 0;
+world().machine.packsRemaining = 1; world().scalpers.length = 0; bot.state.fire = false;
 // let a scalper take the last pack: simply end it the way the engine does
 world().barricade.health = 0; world().barricade.isBroken = true;
 let guard = 0;
-while (world().state === 'playing' && guard++ < 60 * 200) { world().machine.packsRemaining = Math.min(world().machine.packsRemaining, 1); step(); }
+while (world().state === 'playing' && guard++ < 60 * 200) { bot.state.fire = false; step(); }
 check(world().state === 'game-over', 'run ended in game-over');
 save = store.getSave();
 check(save.highScores.length >= 1, 'high score recorded');
@@ -132,6 +132,7 @@ let frames = 0;
 let maxWave = 1;
 while (world().state === 'playing' && frames < 60 * 400) {
   world().barricade.health = world().barricade.maxHealth; // keep alive to test long ramp
+  world().machine.packsRemaining = 12; // flyers and thieves must not end the ramp test
   botTick(); frames++;
   maxWave = Math.max(maxWave, world().fx.modes.endless.wave);
 }
