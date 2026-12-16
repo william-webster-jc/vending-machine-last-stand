@@ -15,6 +15,7 @@ import { CONFIG } from '../config.js';
 import { settings } from '../settings.js';
 import { setMusicVolume } from '../audio.js';
 import { updateMusic } from '../music-engine.js';
+import { TITLE_OPTION_IDS, TITLE_OPTION_NAMES } from '../music-metal.js';
 import { playBossRoar, playBossDefeated, playLowWallAlarm, playPackLost } from '../sfx.js';
 
 // The scene the music last chose, kept so screens that have no music of their
@@ -38,12 +39,12 @@ function chooseMood(world) {
   switch (world.state) {
     case GAME_STATE.TITLE:
     case GAME_STATE.INSTRUCTIONS:
-      return { trackId: 'title', intensity: 0, danger: false, ducked: false };
+      return { trackId: getTitleTrackId(), intensity: 0, danger: false, ducked: false };
     case GAME_STATE.OPTIONS:
       if (world.optionsCameFrom === GAME_STATE.PAUSED) {
         return { trackId: bossHere ? 'boss' : 'night', intensity, danger, ducked: true };
       }
-      return { trackId: 'title', intensity: 0, danger: false, ducked: false };
+      return { trackId: getTitleTrackId(), intensity: 0, danger: false, ducked: false };
     case GAME_STATE.PLAYING:
       return { trackId: bossHere ? 'boss' : 'night', intensity: bossHere ? 0.7 : intensity, danger, ducked: false };
     case GAME_STATE.PAUSED:
@@ -59,6 +60,13 @@ function chooseMood(world) {
   }
 }
 
+// Which of the four title songs is playing. Stored in the feature's config so it
+// can be changed from the options screen; the winner becomes the default here.
+function getTitleTrackId() {
+  const wanted = CONFIG.features.music.titleTrack;
+  return TITLE_OPTION_IDS.includes(wanted) ? wanted : 'title-a';
+}
+
 function stepSettingByTenth(current, direction) {
   return Math.min(1, Math.max(0, Math.round((current + direction * 0.1) * 10) / 10));
 }
@@ -70,7 +78,9 @@ export default {
     // Wall health fraction at or below which the siren layer + alarm kick in.
     dangerWallFraction: 0.3,
     // How tense a fresh night starts (0 = just a bass line, 1 = everything).
-    startIntensity: 0.1,
+    startIntensity: 0.3,
+    // Which title song plays: 'title-a' .. 'title-d'.
+    titleTrack: 'title-a',
     // Extra tension added while the wall is nearly gone.
     dangerIntensityBoost: 0.35,
     // Seconds between low-wall alarm pips.
@@ -112,6 +122,16 @@ export default {
 
   optionsItems() {
     return [{
+      id: 'titleTheme',
+      label: 'TITLE THEME',
+      blurb: 'PICK THE TITLE SCREEN SONG. A STOMP, B HELLMARCH, C BLAST, D BOX ART HERO.',
+      getValue: () => TITLE_OPTION_NAMES[getTitleTrackId()],
+      onChange: (direction) => {
+        const index = TITLE_OPTION_IDS.indexOf(getTitleTrackId());
+        const next = (index + direction + TITLE_OPTION_IDS.length) % TITLE_OPTION_IDS.length;
+        CONFIG.features.music.titleTrack = TITLE_OPTION_IDS[next];
+      },
+    }, {
       id: 'musicVolume',
       label: 'MUSIC VOLUME',
       blurb: 'MUSIC LEVEL. THE MAIN VOLUME STILL APPLIES TO EVERYTHING.',

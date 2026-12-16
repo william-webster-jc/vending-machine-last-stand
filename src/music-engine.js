@@ -12,7 +12,11 @@
 // =============================================================================
 
 import { getAudioContext, getMusicOutput, getNoiseBuffer, isAudioRunning } from './audio.js';
-import { TRACKS } from './music-tracks.js';
+import { TRACKS as BASE_TRACKS } from './music-tracks.js';
+import { METAL_TRACKS } from './music-metal.js';
+
+// The heavy tracks replace the old night and boss songs and add the title options.
+const TRACKS = { ...BASE_TRACKS, ...METAL_TRACKS };
 
 const LOOKAHEAD_SECONDS = 0.3;
 const STEPS_PER_BAR = 16;
@@ -39,6 +43,8 @@ const VOICES = {
   bass: { shape: 'triangle', volume: 0.30, release: 0.9 },
   lead: { shape: 'square', volume: 0.10, release: 1.0 },
   arp: { shape: 'square', volume: 0.055, release: 0.8 },
+  // A distorted-guitar-ish sawtooth. Short release so fast chugging stays tight.
+  riff: { shape: 'sawtooth', volume: 0.075, release: 0.7 },
 };
 
 function playPitched(bus, voice, frequency, start, seconds, volumeScale = 1, shapeOverride = null) {
@@ -83,6 +89,7 @@ function playDrum(bus, kind, start) {
   const gain = context.createGain();
   const settingsByKind = {
     s: { type: 'bandpass', frequency: 1800, volume: 0.28, seconds: 0.11 },
+    c: { type: 'highpass', frequency: 5000, volume: 0.14, seconds: 0.7 },
     h: { type: 'highpass', frequency: 7500, volume: 0.10, seconds: 0.035 },
     o: { type: 'highpass', frequency: 6500, volume: 0.12, seconds: 0.18 },
   };
@@ -131,6 +138,8 @@ function scheduleStep(bus, track, stepIndex, stepSeconds, intensity, danger) {
     const octaveMultiplier = layer.octaveUp ? 2 : 1;
     const scale = layer.octaveUp ? 0.5 : 1;
     playPitched(bus, voice, frequency * octaveMultiplier, start, seconds, scale, layer.heavy ? 'sawtooth' : null);
+    // A power chord is the note plus the note a fifth above it.
+    if (layer.fifth) playPitched(bus, voice, frequency * octaveMultiplier * 1.5, start, seconds, scale * 0.8, null);
   }
 }
 

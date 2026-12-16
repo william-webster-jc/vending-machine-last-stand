@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>Music audition</title>
+<style>
+  body { background:#11111a; color:#e8e8f0; font:16px/1.4 -apple-system, sans-serif; margin:0; padding:32px; max-width:760px }
+  h1 { margin:0 0 4px } p { color:#a8a8c0; margin:4px 0 20px }
+  .row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px }
+  button { background:#2a2a40; color:#fff; border:2px solid #4a4a70; border-radius:8px; padding:14px 18px; font-size:16px; cursor:pointer; min-width:170px; text-align:left }
+  button:hover { border-color:#ff4a6a } button.on { background:#8a1830; border-color:#ff4a6a }
+  button small { display:block; color:#c0c0d8; font-size:12px; margin-top:4px }
+  .stop { min-width:0 } label { display:block; margin:6px 0 }
+  input[type=range] { width:320px; vertical-align:middle }
+  h2 { font-size:15px; letter-spacing:.1em; color:#ff8aa0; margin:26px 0 10px }
+</style>
+<h1>GAME MUSIC AUDITION</h1>
+<p>Click a button to hear it. Turn your volume up a little first. Click another to switch, or STOP.</p>
+
+<h2>TITLE SCREEN OPTIONS</h2>
+<div class="row" id="titles"></div>
+
+<h2>IN-GAME (the night you shoot through)</h2>
+<label>Intensity (a night starts around 0.30 and climbs to 1.00 at sunrise): <input id="intensity" type="range" min="0" max="1" step="0.05" value="0.3"> <b id="iv">0.30</b></label>
+<label><input id="danger" type="checkbox"> Wall almost gone (adds the siren)</label>
+<div class="row" style="margin-top:12px">
+  <button data-track="night">NIGHT<small>the main shooting music</small></button>
+  <button data-track="boss">BOSS: THE RESELLER<small>everything at once</small></button>
+</div>
+<div class="row"><button class="stop" id="stop">STOP</button></div>
+
+<script type="module">
+import { wakeAudio } from '../src/audio.js';
+import { updateMusic, stopMusic } from '../src/music-engine.js';
+import { TITLE_OPTION_IDS, TITLE_OPTION_NAMES } from '../src/music-metal.js';
+
+const blurbs = { 'title-a': 'mid-tempo gallop, classic opening-riff feel', 'title-b': 'slow, huge, menacing', 'title-c': 'full thrash, fast double-kick', 'title-d': 'heroic metal, soaring lead' };
+let track = null;
+const titles = document.getElementById('titles');
+for (const id of TITLE_OPTION_IDS) {
+  const b = document.createElement('button');
+  b.dataset.track = id; b.innerHTML = `${TITLE_OPTION_NAMES[id]}<small>${blurbs[id]}</small>`;
+  titles.appendChild(b);
+}
+const intensity = document.getElementById('intensity');
+intensity.oninput = () => { document.getElementById('iv').textContent = Number(intensity.value).toFixed(2); };
+function select(id) {
+  wakeAudio();
+  track = id;
+  document.querySelectorAll('button[data-track]').forEach((b) => b.classList.toggle('on', b.dataset.track === id));
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button[data-track]'); if (b) select(b.dataset.track); });
+document.getElementById('stop').onclick = () => { track = null; stopMusic(); document.querySelectorAll('button.on').forEach((b) => b.classList.remove('on')); };
+let last = performance.now();
+setInterval(() => {
+  const now = performance.now(); const dt = (now - last) / 1000; last = now;
+  const isTitle = track && track.startsWith('title');
+  updateMusic(dt, { trackId: track, intensity: isTitle ? 0 : Number(intensity.value), danger: document.getElementById('danger').checked && !isTitle, ducked: false });
+}, 16);
+</script>
