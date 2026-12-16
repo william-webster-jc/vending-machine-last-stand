@@ -12,6 +12,7 @@ import { drawBarricade } from './entities/barricade-art.js';
 import { drawGuard, getHirePalette } from './entities/guard-art.js';
 import { drawScalper } from './entities/scalper-art.js';
 import { drawBoss } from './entities/boss-art.js';
+import { drawCorpse } from './entities/corpses.js';
 import { drawTech } from './entities/tech-art.js';
 import { drawBullets } from './entities/bullet.js';
 import { drawGrenades, drawExplosions } from './entities/grenade.js';
@@ -150,6 +151,12 @@ function drawCharacters(ctx, world) {
 
   for (const scalper of world.scalpers) {
     everyone.push({ y: scalper.y, draw: () => drawScalper(ctx, scalper) });
+  }
+
+  // Enemies mid-fall. Sorted with everyone else so they drop behind or in
+  // front of whoever is nearer the camera.
+  for (const corpse of world.corpses || []) {
+    everyone.push({ y: corpse.y - 0.1, draw: () => drawCorpse(ctx, corpse) });
   }
 
   // Features can add their own depth-sorted things: { y, draw() }.

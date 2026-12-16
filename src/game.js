@@ -17,6 +17,7 @@ import { updateTech } from './entities/tech.js';
 import { updateJuice } from './juice.js';
 import { getOwnedWeapons, beginReload, switchWeapon } from './weapons.js';
 import { updateScalpers } from './entities/scalper.js';
+import { updateCorpses, addCorpse, corpseFromBoss } from './entities/corpses.js';
 import { updateMachine } from './entities/machine.js';
 import { createWorld, GAME_STATE, getFeatureScreenId, FEATURE_STATE_PREFIX } from './world.js';
 import { updateNight } from './night.js';
@@ -163,6 +164,7 @@ function updatePlaying(deltaSeconds) {
   updateTech(world, deltaSeconds);
   retireBossIfDown(world);
   updateScalpers(world, enemyTime);
+  updateCorpses(world, deltaSeconds);
   updateBullets(world, deltaSeconds);
   updateGrenades(world, deltaSeconds);
   updateMachine(world, deltaSeconds);
@@ -183,6 +185,7 @@ function updatePlaying(deltaSeconds) {
 function retireBossIfDown(currentWorld) {
   if (!currentWorld.boss || currentWorld.boss.health > 0) return;
 
+  addCorpse(currentWorld, corpseFromBoss(currentWorld.boss));
   currentWorld.boss = null;
   currentWorld.bossDefeated = true;
   runHook('onBossDefeated', currentWorld);
