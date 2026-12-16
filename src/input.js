@@ -78,6 +78,10 @@ let pendingClick = null;
 // Digit keys pressed since the last check, for menu shortcuts.
 const pendingDigits = [];
 
+// Tactic keys (Q / E / F) pressed since the last check. Stored as 'q'|'e'|'f'.
+const TACTIC_KEYS = { KeyQ: 'q', KeyE: 'e', KeyF: 'f' };
+const pendingTactics = [];
+
 // Menu keypresses waiting to be handled, oldest first.
 const MENU_ACTIONS = ['menuUp', 'menuDown', 'menuLeft', 'menuRight', 'back'];
 const pendingMenuActions = [];
@@ -117,6 +121,8 @@ if (HAS_WINDOW) window.addEventListener('keydown', (event) => {
     const digit = Number(event.code.slice(5));
     if (digit >= 1 && digit <= 9) pendingDigits.push(digit);
   }
+
+  if (TACTIC_KEYS[event.code] && !event.repeat) pendingTactics.push(TACTIC_KEYS[event.code]);
 
   if (KEY_BINDINGS.confirm.includes(event.code)) {
     confirmPresses += 1;
@@ -267,6 +273,7 @@ export function clearPendingPress() {
   anyPressSinceLastCheck = false;
   pendingClick = null;
   pendingDigits.length = 0;
+  pendingTactics.length = 0;
   pendingMenuActions.length = 0;
   confirmPresses = 0;
   reloadPresses = 0;
@@ -320,4 +327,12 @@ export function consumeDigits() {
   const digits = pendingDigits.slice();
   pendingDigits.length = 0;
   return digits;
+}
+
+// Tactic keys ('q' | 'e' | 'f') pressed since last asked, oldest first.
+export function consumeTactics() {
+  if (fromOverride('consumeTactics')) return override.consumeTactics();
+  const keys = pendingTactics.slice();
+  pendingTactics.length = 0;
+  return keys;
 }

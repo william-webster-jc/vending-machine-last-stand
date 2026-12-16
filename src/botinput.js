@@ -17,6 +17,7 @@ export function createBotInput() {
     fire: false,
     menuActions: [],
     digits: [],
+    tactics: [],
     clicks: [],
     confirm: 0,
     reload: 0,
@@ -41,6 +42,11 @@ export function createBotInput() {
       const digits = state.digits.slice();
       state.digits.length = 0;
       return digits;
+    },
+    consumeTactics() {
+      const keys = state.tactics.slice();
+      state.tactics.length = 0;
+      return keys;
     },
     consumeClick() {
       return state.clicks.shift() || null;
@@ -68,6 +74,7 @@ export function createBotInput() {
     clearPendingPress() {
       state.menuActions.length = 0;
       state.digits.length = 0;
+      state.tactics.length = 0;
       state.clicks.length = 0;
       state.confirm = 0;
       state.reload = 0;
@@ -88,6 +95,10 @@ export function createBotInput() {
     pressDigit(digit) {
       state.digits.push(digit);
       state.anyPress = true;
+    },
+    // Tap a tactic key: 'q' | 'e' | 'f'.
+    pressTactic(key) {
+      state.tactics.push(key);
     },
     pressReload() {
       state.reload += 1;
