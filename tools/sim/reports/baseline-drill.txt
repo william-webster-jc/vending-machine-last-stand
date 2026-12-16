@@ -1,0 +1,54 @@
+=== BOT PLAYTEST REPORT ===
+seeds/cell: 20   max nights: 12   difficulties: nightshift   skills: noob, average, pro
+DRILL MODE: bots are handed 3000 free cash at every shop visit (not a normal economy)
+speed: 60 careers, 12172 sim-seconds in 2.08s wall  =  5852x real time (351103 frames/s)
+
+--- OVERVIEW: nights cleared (mean / median / max)  |  night-1 clear  |  fun score ---
+nightshift  noob      1.00 /  1 /  1   night1 100%   fun  43.7   boss defeat   -    problems: 0 softlock, 0 thrown, 0 feature
+nightshift  average   2.15 /  2 /  4   night1 100%   fun  35.7   boss defeat  45%   problems: 0 softlock, 0 thrown, 0 feature
+nightshift  pro       2.75 /  3 /  4   night1 100%   fun  39.4   boss defeat  85%   problems: 0 softlock, 0 thrown, 0 feature
+
+=== NIGHTSHIFT / NOOB  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%       36%   67.2          340
+    2       20        0      0%           0%       64%   31.4            0
+wall damage/night:  50% (cleared nights  36%); nights wall broke: 22
+pacing: idle   4%   panic  13%   close calls 2 ( 10% of cleared nights)
+fun proxy: score 43.7/100   tension(wall 20-60%)  13%   kills/min 47.7   comebacks/night 0.1
+weapon shots: pistol 99%  uzi 1%
+weapon time : pistol 100%  uzi 0%
+economy/career: earned 340.5  spent 267  left over 3073.5   bought: weapon:uzi x0.2, tech:turret x0.2, firerate x0.2, boots x0.2, damage x0.1, reinforce x0.2, weapon:shotgun x0.2, ammobelt x0.1, weapon:railgun x0.1, weapon:grenades x0.1, tech:drone x0.1, hire x0.2, tech:mines x0.1
+boss: 0 fights, 0 won (  - ), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":40,"night-survived":20,"shop":20}
+
+=== NIGHTSHIFT / AVERAGE  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        7%   69.7          351
+    2       20       20    100%         100%       10%   98.2          352
+    3       20        2     10%          10%      102%   59.2          488
+    4        2        1     50%           5%      102%  128.5          340
+    5        1        0      0%           0%      103%     81            0
+wall damage/night:  42% (cleared nights  14%); nights wall broke: 23
+pacing: idle   4%   panic   8%   close calls 3 (  7% of cleared nights)
+fun proxy: score 35.7/100   tension(wall 20-60%)   3%   kills/min 68.5   comebacks/night 0.11
+weapon shots: pistol 62%  uzi 35%  shotgun 3%
+weapon time : pistol 74%  uzi 19%  shotgun 7%
+economy/career: earned 769.3  spent 6974.1  left over 245.3   bought: repair x1.4, damage x1.8, reinforce x1.8, firerate x1.3, weapon:shotgun x1, tech:turret x3, ammobelt x1.3, weapon:uzi x1, tech:drone x2.8, boots x1.3, tech:mines x4, weapon:railgun x1, hire x4, weapon:grenades x1
+boss: 20 fights, 9 won ( 45%), 2 boss nights cleared
+screens/states seen: {"title":20,"playing":63,"night-survived":43,"shop":43}
+
+=== NIGHTSHIFT / PRO  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        2%   70.6          354
+    2       20       20    100%         100%        3%   99.9          358
+    3       20       12     60%          60%      111%   99.8          544
+    4       12        3     25%          15%      107%  107.1          340
+    5        3        0      0%           0%      106%   86.3            0
+wall damage/night:  52% (cleared nights  34%); nights wall broke: 32
+pacing: idle   3%   panic  12%   close calls 13 ( 24% of cleared nights)
+fun proxy: score 39.4/100   tension(wall 20-60%)   5%   kills/min 78.7   comebacks/night 0.2
+weapon shots: pistol 73%  uzi 24%  shotgun 2%  grenades 1%  railgun 1%
+weapon time : pistol 77%  uzi 11%  grenades 6%  shotgun 5%  railgun 2%
+economy/career: earned 1088.8  spent 8163.2  left over 1175.6   bought: damage x3.4, firerate x3.4, reinforce x3.4, repair x2.8, weapon:shotgun x1, tech:turret x3, weapon:railgun x1, tech:drone x3, ammobelt x2.4, weapon:grenades x1, weapon:uzi x1, tech:mines x3.6, boots x3.2, hire x4
+boss: 20 fights, 17 won ( 85%), 12 boss nights cleared
+screens/states seen: {"title":20,"playing":75,"night-survived":55,"shop":55}

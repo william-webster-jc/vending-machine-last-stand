@@ -1,0 +1,395 @@
+{
+  "settings": {
+    "grantCash": 3000,
+    "seeds": 20,
+    "maxNights": 12,
+    "seedBase": 1000,
+    "difficulties": [
+      "nightshift"
+    ],
+    "skills": [
+      "noob",
+      "average",
+      "pro"
+    ]
+  },
+  "speed": {
+    "careers": 60,
+    "simSeconds": 12172,
+    "wallSeconds": 2.08,
+    "simSecondsPerWallSecond": 5852,
+    "framesPerSecond": 351103
+  },
+  "cells": [
+    {
+      "difficulty": "nightshift",
+      "skill": "noob",
+      "careers": 20,
+      "endReasons": {
+        "died": 20
+      },
+      "nightsCleared": {
+        "mean": 1,
+        "median": 1,
+        "max": 1
+      },
+      "survival": [
+        {
+          "night": 1,
+          "reached": 20,
+          "cleared": 20,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.362,
+          "avgKills": 67.2,
+          "avgEarned": 340
+        },
+        {
+          "night": 2,
+          "reached": 20,
+          "cleared": 0,
+          "clearRate": 0,
+          "surviveFromStart": 0,
+          "avgWallDamage": 0.635,
+          "avgKills": 31.4,
+          "avgEarned": 0
+        }
+      ],
+      "wall": {
+        "avgDamageFractionPerNight": 0.499,
+        "avgDamageFractionClearedNights": 0.362,
+        "nightsWallBroke": 22
+      },
+      "pacing": {
+        "idleFraction": 0.037,
+        "panicFraction": 0.133,
+        "closeCalls": 2,
+        "closeCallsPerClearedNight": 0.1
+      },
+      "weapons": {
+        "shotShare": {
+          "pistol": 0.992,
+          "uzi": 0.008
+        },
+        "timeShare": {
+          "pistol": 0.996,
+          "uzi": 0.004
+        }
+      },
+      "economy": {
+        "earnedPerCareer": 340.5,
+        "spentPerCareer": 267,
+        "cashLeftAtEnd": 3073.5,
+        "purchasesPerCareer": {
+          "weapon:uzi": 0.2,
+          "tech:turret": 0.2,
+          "firerate": 0.2,
+          "boots": 0.2,
+          "damage": 0.1,
+          "reinforce": 0.2,
+          "weapon:shotgun": 0.2,
+          "ammobelt": 0.1,
+          "weapon:railgun": 0.1,
+          "weapon:grenades": 0.1,
+          "tech:drone": 0.1,
+          "hire": 0.2,
+          "tech:mines": 0.1
+        }
+      },
+      "boss": {
+        "encounters": 0,
+        "defeated": 0,
+        "defeatRate": null,
+        "nightsClearedWithBoss": 0
+      },
+      "fun": {
+        "tension": 0.129,
+        "killsPerMinute": 47.7,
+        "comebacksPerNight": 0.1,
+        "score": 43.7
+      },
+      "health": {
+        "softlocks": 0,
+        "softlockDetails": [],
+        "thrownErrors": [],
+        "featureErrors": [],
+        "screensSeen": {
+          "title": 20,
+          "playing": 40,
+          "night-survived": 20,
+          "shop": 20
+        }
+      }
+    },
+    {
+      "difficulty": "nightshift",
+      "skill": "average",
+      "careers": 20,
+      "endReasons": {
+        "died": 20
+      },
+      "nightsCleared": {
+        "mean": 2.15,
+        "median": 2,
+        "max": 4
+      },
+      "survival": [
+        {
+          "night": 1,
+          "reached": 20,
+          "cleared": 20,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.065,
+          "avgKills": 69.7,
+          "avgEarned": 351
+        },
+        {
+          "night": 2,
+          "reached": 20,
+          "cleared": 20,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.096,
+          "avgKills": 98.2,
+          "avgEarned": 352
+        },
+        {
+          "night": 3,
+          "reached": 20,
+          "cleared": 2,
+          "clearRate": 0.1,
+          "surviveFromStart": 0.1,
+          "avgWallDamage": 1.022,
+          "avgKills": 59.2,
+          "avgEarned": 488
+        },
+        {
+          "night": 4,
+          "reached": 2,
+          "cleared": 1,
+          "clearRate": 0.5,
+          "surviveFromStart": 0.05,
+          "avgWallDamage": 1.024,
+          "avgKills": 128.5,
+          "avgEarned": 340
+        },
+        {
+          "night": 5,
+          "reached": 1,
+          "cleared": 0,
+          "clearRate": 0,
+          "surviveFromStart": 0,
+          "avgWallDamage": 1.026,
+          "avgKills": 81,
+          "avgEarned": 0
+        }
+      ],
+      "wall": {
+        "avgDamageFractionPerNight": 0.424,
+        "avgDamageFractionClearedNights": 0.145,
+        "nightsWallBroke": 23
+      },
+      "pacing": {
+        "idleFraction": 0.036,
+        "panicFraction": 0.084,
+        "closeCalls": 3,
+        "closeCallsPerClearedNight": 0.07
+      },
+      "weapons": {
+        "shotShare": {
+          "pistol": 0.624,
+          "uzi": 0.35,
+          "shotgun": 0.025
+        },
+        "timeShare": {
+          "pistol": 0.742,
+          "uzi": 0.186,
+          "shotgun": 0.072
+        }
+      },
+      "economy": {
+        "earnedPerCareer": 769.3,
+        "spentPerCareer": 6974.1,
+        "cashLeftAtEnd": 245.3,
+        "purchasesPerCareer": {
+          "repair": 1.4,
+          "damage": 1.8,
+          "reinforce": 1.8,
+          "firerate": 1.3,
+          "weapon:shotgun": 1,
+          "tech:turret": 3,
+          "ammobelt": 1.3,
+          "weapon:uzi": 1,
+          "tech:drone": 2.8,
+          "boots": 1.3,
+          "tech:mines": 4,
+          "weapon:railgun": 1,
+          "hire": 4,
+          "weapon:grenades": 1
+        }
+      },
+      "boss": {
+        "encounters": 20,
+        "defeated": 9,
+        "defeatRate": 0.45,
+        "nightsClearedWithBoss": 2
+      },
+      "fun": {
+        "tension": 0.029,
+        "killsPerMinute": 68.5,
+        "comebacksPerNight": 0.11,
+        "score": 35.7
+      },
+      "health": {
+        "softlocks": 0,
+        "softlockDetails": [],
+        "thrownErrors": [],
+        "featureErrors": [],
+        "screensSeen": {
+          "title": 20,
+          "playing": 63,
+          "night-survived": 43,
+          "shop": 43
+        }
+      }
+    },
+    {
+      "difficulty": "nightshift",
+      "skill": "pro",
+      "careers": 20,
+      "endReasons": {
+        "died": 20
+      },
+      "nightsCleared": {
+        "mean": 2.75,
+        "median": 3,
+        "max": 4
+      },
+      "survival": [
+        {
+          "night": 1,
+          "reached": 20,
+          "cleared": 20,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.023,
+          "avgKills": 70.6,
+          "avgEarned": 354
+        },
+        {
+          "night": 2,
+          "reached": 20,
+          "cleared": 20,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.029,
+          "avgKills": 99.9,
+          "avgEarned": 358
+        },
+        {
+          "night": 3,
+          "reached": 20,
+          "cleared": 12,
+          "clearRate": 0.6,
+          "surviveFromStart": 0.6,
+          "avgWallDamage": 1.112,
+          "avgKills": 99.8,
+          "avgEarned": 544
+        },
+        {
+          "night": 4,
+          "reached": 12,
+          "cleared": 3,
+          "clearRate": 0.25,
+          "surviveFromStart": 0.15,
+          "avgWallDamage": 1.066,
+          "avgKills": 107.1,
+          "avgEarned": 340
+        },
+        {
+          "night": 5,
+          "reached": 3,
+          "cleared": 0,
+          "clearRate": 0,
+          "surviveFromStart": 0,
+          "avgWallDamage": 1.061,
+          "avgKills": 86.3,
+          "avgEarned": 0
+        }
+      ],
+      "wall": {
+        "avgDamageFractionPerNight": 0.523,
+        "avgDamageFractionClearedNights": 0.336,
+        "nightsWallBroke": 32
+      },
+      "pacing": {
+        "idleFraction": 0.028,
+        "panicFraction": 0.118,
+        "closeCalls": 13,
+        "closeCallsPerClearedNight": 0.236
+      },
+      "weapons": {
+        "shotShare": {
+          "pistol": 0.728,
+          "uzi": 0.236,
+          "shotgun": 0.019,
+          "railgun": 0.005,
+          "grenades": 0.011
+        },
+        "timeShare": {
+          "pistol": 0.77,
+          "uzi": 0.106,
+          "shotgun": 0.045,
+          "railgun": 0.024,
+          "grenades": 0.055
+        }
+      },
+      "economy": {
+        "earnedPerCareer": 1088.8,
+        "spentPerCareer": 8163.2,
+        "cashLeftAtEnd": 1175.6,
+        "purchasesPerCareer": {
+          "damage": 3.4,
+          "firerate": 3.4,
+          "reinforce": 3.4,
+          "repair": 2.8,
+          "weapon:shotgun": 1,
+          "tech:turret": 3,
+          "weapon:railgun": 1,
+          "tech:drone": 3,
+          "ammobelt": 2.4,
+          "weapon:grenades": 1,
+          "weapon:uzi": 1,
+          "tech:mines": 3.6,
+          "boots": 3.2,
+          "hire": 4
+        }
+      },
+      "boss": {
+        "encounters": 20,
+        "defeated": 17,
+        "defeatRate": 0.85,
+        "nightsClearedWithBoss": 12
+      },
+      "fun": {
+        "tension": 0.047,
+        "killsPerMinute": 78.7,
+        "comebacksPerNight": 0.2,
+        "score": 39.4
+      },
+      "health": {
+        "softlocks": 0,
+        "softlockDetails": [],
+        "thrownErrors": [],
+        "featureErrors": [],
+        "screensSeen": {
+          "title": 20,
+          "playing": 75,
+          "night-survived": 55,
+          "shop": 55
+        }
+      }
+    }
+  ]
+}
