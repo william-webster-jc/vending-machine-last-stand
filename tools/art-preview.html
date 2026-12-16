@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>art preview</title>
+<body style="background:#000;margin:0"><canvas id="c"></canvas>
+<script type="module">
+// Draws the live gameplay scene with chosen barricade health and tech, big, so
+// the machine / barricade / tech art can be judged. URL options:
+//   ?hp=1|0.6|0.3|0   barricade health fraction     ?tech=3   turret/mines/drone level
+import { CONFIG } from '../src/config.js';
+import { drawBackWall, drawFloor } from '../src/environment-art.js';
+import { drawMachine } from '../src/entities/machine-art.js';
+import { drawBarricade } from '../src/entities/barricade-art.js';
+import { drawTech } from '../src/entities/tech-art.js';
+import { initGame, updateGame, getWorld, startShift } from '../src/game.js';
+import { createTech } from '../src/entities/tech.js';
+const q = new URLSearchParams(location.search);
+const hps = (q.get('hp') ?? '1').split(',').map(Number), level = Number(q.get('tech') ?? 0), packs = Number(q.get('packs') ?? 12);
+const scale = Number(q.get('scale') ?? 4);
+// crop=x,y,w,h picks a window of the 320x216 screen (default: everything).
+const [cx, cy, cw, ch] = (q.get('crop') || `0,0,${CONFIG.screen.width},${CONFIG.screen.height}`).split(',').map(Number);
+const canvas = document.getElementById('c');
+canvas.width = cw * scale * hps.length; canvas.height = ch * scale;
+const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
+const small = document.createElement('canvas');
+small.width = CONFIG.screen.width; small.height = CONFIG.screen.height;
+const sctx = small.getContext('2d');
+initGame(); startShift();
+for (let i = 0; i < 20; i++) updateGame(1 / 60);
+const w = getWorld();
+w.scalpers.length = 0;
+w.machine.packsRemaining = packs;
+if (level) w.tech = createTech({ techLevels: { turret: level, mines: level, drone: level } });
+hps.forEach((hp, n) => {
+  w.barricade.health = Math.max(0, w.barricade.maxHealth * hp);
+  w.barricade.isBroken = hp <= 0;
+  drawBackWall(sctx, 0.2); drawFloor(sctx);
+  drawMachine(sctx, w.machine); drawBarricade(sctx, w.barricade); drawTech(sctx, w);
+  ctx.drawImage(small, cx, cy, cw, ch, n * cw * scale, 0, cw * scale, ch * scale);
+});
+</script>

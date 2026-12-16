@@ -31,11 +31,13 @@
 // "I could not tell you exactly what it is, but I want one." Add as many
 // creatures as you like (target 24+), each with its own idea, not a recolour.
 //
-// This file ships a PLACEHOLDER set so the rest of the game can be built
-// against the API; the art agent replaces the designs, not the API.
+// The designs themselves live in critter-designs-a.js and critter-designs-b.js
+// (28 creatures). This file turns them into sprites, and draws cards and packs.
 // =============================================================================
 
 import { defineSprite, drawSprite, hasSprite } from './sprites.js';
+import { DESIGNS_A } from './critter-designs-a.js';
+import { DESIGNS_B } from './critter-designs-b.js';
 
 export const CRITTER_TYPES = {
   flame:  { name: 'FLAME',  color: '#ef6a3a', dark: '#9a3220', light: '#ffc27a' },
@@ -48,84 +50,188 @@ export const CRITTER_TYPES = {
   gust:   { name: 'GUST',   color: '#b8c8e0', dark: '#7a8aa8', light: '#f0f6ff' },
 };
 
-export const CRITTERS = [
-  { id: 'blobbit',  name: 'BLOBBIT',  type: 'tide',  rarity: 1 },
-  { id: 'sproutle', name: 'SPROUTLE', type: 'leaf',  rarity: 1 },
-  { id: 'cindrick', name: 'CINDRICK', type: 'flame', rarity: 2 },
-  { id: 'zapnub',   name: 'ZAPNUB',   type: 'spark', rarity: 2 },
-  { id: 'frostik',  name: 'FROSTIK',  type: 'frost', rarity: 3 },
-  { id: 'gloomp',   name: 'GLOOMP',   type: 'shade', rarity: 4 },
-];
+const INK = '#1a1424';
+const DESIGNS = [...DESIGNS_A, ...DESIGNS_B];
+
+export const CRITTERS = DESIGNS.map(({ id, name, type, rarity, note }) => ({ id, name, type, rarity, note }));
 
 export function getCritter(id) {
   return CRITTERS.find((c) => c.id === id) || null;
 }
 
+// Which critter a given pack shows. Stepping by 5 (which shares no factor with
+// 28) spreads neighbouring packs across different types, so a full machine
+// looks like a mixed set rather than a row of identical wrappers.
 export function getPackCritterId(index) {
-  return CRITTERS[((index % CRITTERS.length) + CRITTERS.length) % CRITTERS.length].id;
+  const n = CRITTERS.length;
+  return CRITTERS[(((index * 5) % n) + n) % n].id;
 }
 
-// --- PLACEHOLDER ART: a round blob with eyes, tinted by type ------------------
-for (const critter of CRITTERS) {
-  const t = CRITTER_TYPES[critter.type];
-  defineSprite(`critter-${critter.id}`, {
-    palette: { o: '#1a1424', b: t.color, d: t.dark, l: t.light, w: '#ffffff', k: '#1a1424' },
-    frames: {
-      idle: [
-        '..ooooo..',
-        '.obbbbbo.',
-        'obbllbbbo',
-        'obwkbwkbo',
-        'obbbbbbbo',
-        'obbdddbbo',
-        '.obbbbbo.',
-        '..o...o..',
-      ],
-    },
-  });
+// --- Building sprites from the designs ----------------------------------------
+
+// Pad short rows with clear pixels so one typo can't break a whole creature.
+function squareUp(rows) {
+  const width = Math.max(...rows.map((row) => row.length));
+  return rows.map((row) => row.padEnd(width, '.'));
 }
 
+// A half-size copy for tiny places (the packs behind the machine glass). Each
+// 2x2 block becomes one pixel: pupils win so faces survive, otherwise the most
+// common colour wins.
+function shrinkHalf(rows) {
+  const padded = rows.length % 2 ? [...rows, '.'.repeat(rows[0].length)] : rows;
+  const out = [];
+  for (let y = 0; y < padded.length; y += 2) {
+    let line = '';
+    for (let x = 0; x < padded[0].length; x += 2) {
+      const block = [padded[y][x], padded[y][x + 1], padded[y + 1][x], padded[y + 1][x + 1]]
+        .map((ch) => ch || '.');
+      const solid = block.filter((ch) => ch !== '.');
+      if (solid.length < 2) { line += '.'; continue; }
+      if (solid.includes('k')) { line += 'k'; continue; }
+      const counts = {};
+      for (const ch of solid) counts[ch] = (counts[ch] || 0) + 1;
+      line += Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+    }
+    out.push(line);
+  }
+  return out;
+}
+
+for (const design of DESIGNS) {
+  const t = CRITTER_TYPES[design.type];
+  const palette = { b: t.color, d: t.dark, l: t.light, w: '#ffffff', k: INK, ...design.colors };
+  const rows = squareUp(design.rows);
+  defineSprite(`critter-${design.id}`, { palette, outline: INK, frames: { idle: rows } });
+  defineSprite(`critter-mini-${design.id}`, { palette, outline: INK, frames: { idle: shrinkHalf(rows) } });
+}
+
+// --- Drawing ------------------------------------------------------------------
+
+// options: flip, scale, flash, mini (use the half-size art), bob (seconds; makes
+// it hop gently so a creature on screen feels alive)
 export function drawCritter(ctx, id, x, y, options = {}) {
-  const spriteId = `critter-${id}`;
+  const spriteId = options.mini ? `critter-mini-${id}` : `critter-${id}`;
   if (!hasSprite(spriteId)) return false;
-  return drawSprite(ctx, spriteId, 'idle', x, y, options);
+  const lift = options.bob === undefined ? 0 : Math.round(Math.abs(Math.sin(options.bob * 4)) * 2);
+  return drawSprite(ctx, spriteId, 'idle', x, y - lift, options);
 }
 
-// A little trading card: type-coloured frame, a window with the critter, a
-// rarity row along the bottom.
+function drawStar(ctx, x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y - 1, 1, 3);
+  ctx.fillRect(x - 1, y, 3, 1);
+}
+
+// Each type gets its own backdrop pattern so cards read by type at a glance.
+function drawTypeBackdrop(ctx, type, x, y, w, h) {
+  const t = CRITTER_TYPES[type];
+  ctx.fillStyle = t.light;
+  ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = t.color;
+  if (type === 'flame') for (let i = 0; i < w; i += 4) ctx.fillRect(x + i, y + h - 3 - (i % 8) / 2, 2, 6);
+  else if (type === 'leaf') for (let i = 0; i < h; i += 4) ctx.fillRect(x + (i % 8 ? 1 : 3), y + i, 3, 1);
+  else if (type === 'tide') for (let i = 2; i < h; i += 4) for (let j = (i % 8) / 2; j < w; j += 6) ctx.fillRect(x + j, y + i, 3, 1);
+  else if (type === 'spark') for (let i = 0; i < w; i += 5) ctx.fillRect(x + i, y + ((i * 3) % h), 2, 2);
+  else if (type === 'frost') for (let i = 3; i < w; i += 7) drawStar(ctx, x + i, y + 3 + ((i * 5) % Math.max(4, h - 6)), '#ffffff');
+  else if (type === 'shade') for (let i = 0; i < h; i += 3) ctx.fillRect(x, y + i, w, 1);
+  else if (type === 'stone') for (let i = 0; i < w; i += 6) ctx.fillRect(x + i, y + h - 2 - (i % 4), 3, 2);
+  else for (let i = 1; i < h; i += 5) ctx.fillRect(x + (i % 10), y + i, w - 4, 1);
+}
+
+// A trading card: ink border, a type-coloured frame, a patterned window with
+// the creature in it, a name strip, and rarity stars (rare cards get foil).
+// options: time (seconds; drives the foil shimmer and the bob), flash.
 export function drawCardFace(ctx, id, x, y, w, h, options = {}) {
   const critter = getCritter(id);
   const t = CRITTER_TYPES[critter ? critter.type : 'gust'];
+  const rarity = critter ? critter.rarity : 1;
+  const time = options.time || 0;
 
-  ctx.fillStyle = '#12101a';
+  ctx.fillStyle = INK;
   ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
-  ctx.fillStyle = t.color;
+  ctx.fillStyle = rarity === 4 ? '#f6d860' : t.color;
   ctx.fillRect(x, y, w, h);
-  ctx.fillStyle = t.light;
-  ctx.fillRect(x + 1, y + 1, w - 2, h - 5);
-  drawCritter(ctx, id, x + Math.floor(w / 2), y + h - 6, options);
+  ctx.fillStyle = t.dark;
+  ctx.fillRect(x, y + h - 1, w, 1);
 
-  const stars = critter ? critter.rarity : 1;
-  ctx.fillStyle = '#fff4a0';
-  for (let i = 0; i < stars; i++) ctx.fillRect(x + 2 + i * 3, y + h - 3, 2, 2);
+  const windowX = x + 2;
+  const windowY = y + 2;
+  const windowW = w - 4;
+  const windowH = h - 9;
+  drawTypeBackdrop(ctx, critter ? critter.type : 'gust', windowX, windowY, windowW, windowH);
+
+  // Fit the creature to the window: whole-number scale, or the mini art when tight.
+  const fitScale = Math.floor(Math.min(windowW / 18, windowH / 18));
+  const useMini = fitScale < 1;
+  const artSize = useMini ? 10 : 18 * fitScale;
+  const baseY = windowY + windowH - Math.floor((windowH - artSize) / 2) - 1;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(windowX, windowY, windowW, windowH);
+  ctx.clip();
+  drawCritter(ctx, id, windowX + Math.floor(windowW / 2), baseY, {
+    ...options, mini: useMini, scale: useMini ? 1 : fitScale,
+  });
+  ctx.restore();
+
+  ctx.fillStyle = INK;
+  ctx.fillRect(windowX - 1, windowY + windowH, windowW + 2, 1);
+
+  // Rarity stars along the name strip.
+  for (let i = 0; i < rarity; i++) drawStar(ctx, x + 3 + i * 4, y + h - 4, '#fff4a0');
+
+  // Foil: a diagonal glint that sweeps across rare cards.
+  if (rarity >= 3) {
+    const sweep = Math.floor(((time * 14) % (w + h)) - h);
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    for (let row = 0; row < windowH; row += 2) {
+      const gx = windowX + sweep + (windowH - row);
+      if (gx >= windowX && gx < windowX + windowW) ctx.fillRect(gx, windowY + row, 2, 2);
+    }
+  }
 }
 
-// A foil booster pack. Original layout: a crimped top, a diagonal colour split,
-// the star critter, and a dark label band — NOT any real pack's design.
+// A foil booster pack. Original layout: crimped zig-zag ends, a diagonal colour
+// split, the star creature on a spotlight, and a GLIMMERBEASTS band. It is NOT
+// any real pack's design.
 export function drawPackFront(ctx, index, x, y, w, h, options = {}) {
   const id = getPackCritterId(index);
   const critter = getCritter(id);
   const t = CRITTER_TYPES[critter.type];
 
-  ctx.fillStyle = '#12101a';
+  ctx.fillStyle = INK;
   ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
-  ctx.fillStyle = '#dde3ee';
+  // Foil body: two-tone diagonal split.
+  ctx.fillStyle = t.dark;
   ctx.fillRect(x, y, w, h);
   ctx.fillStyle = t.color;
-  ctx.fillRect(x + 1, y + 3, w - 2, h - 7);
+  for (let row = 0; row < h; row++) {
+    const edge = Math.max(0, Math.min(w, w - Math.floor(row * w / h) + Math.floor(w / 3)));
+    ctx.fillRect(x, y + row, edge, 1);
+  }
+  // Crimped ends: alternate pixels, like a heat-sealed wrapper.
+  ctx.fillStyle = '#e8ecf5';
+  for (let i = 0; i < w; i += 2) {
+    ctx.fillRect(x + i, y, 1, 1);
+    ctx.fillRect(x + i + 1, y + h - 1, 1, 1);
+  }
+  // Spotlight behind the creature.
+  const spotY = y + 2;
+  const spotH = h - 6;
   ctx.fillStyle = t.light;
-  ctx.fillRect(x + 1, y + 3, w - 2, 2);
-  drawCritter(ctx, id, x + Math.floor(w / 2), y + h - 5, { scale: 1 });
-  ctx.fillStyle = '#1d2440';
-  ctx.fillRect(x + 1, y + h - 4, w - 2, 2);
+  ctx.fillRect(x + 1, spotY, w - 2, spotH);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(x + 2, spotY + 1, 1, 1);
+  if (w >= 13) ctx.fillRect(x + w - 3, spotY + 2, 1, 1);
+
+  const small = w < 16;
+  const scale = small ? 1 : Math.max(1, Math.floor((w - 2) / 18));
+  drawCritter(ctx, id, x + Math.floor(w / 2), spotY + spotH, { mini: small, scale, ...options });
+
+  // Title band, and a rarity pip for rare packs.
+  ctx.fillStyle = INK;
+  ctx.fillRect(x, y + h - 4, w, 3);
+  ctx.fillStyle = critter.rarity === 4 ? '#ffd24a' : '#e8ecf5';
+  ctx.fillRect(x + 1, y + h - 3, w - 2, 1);
 }

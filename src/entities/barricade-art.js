@@ -1,19 +1,16 @@
 // =============================================================================
 // barricade-art.js — what the barricade looks like.
+//
+// It's built from what a store has lying around: stacked wooden pallets held
+// between two steel uprights, with yellow-and-black hazard tape slapped across.
+// Damage reads in three stages — hole opens in the middle, tape tears, then a
+// hazard light starts flashing — so you can judge the wall without the bar.
 // =============================================================================
 
 import { CONFIG } from '../config.js';
 import { drawHealthBar } from '../pixel.js';
 
-
-// How far each plank juts out past the edge of the wall. Cycling through a
-// fixed list (rather than using random numbers) means the barricade looks the
-// same every frame instead of jittering.
-const PLANK_OVERHANG = [0, 3, 1, 0, 2, 0, 3, 1, 2, 0, 1, 3];
-
-// -----------------------------------------------------------------------------
-// DRAWING
-// -----------------------------------------------------------------------------
+const INK = '#1a120c';
 
 export function drawBarricade(ctx, barricade) {
   const { x, width, topY, bottomY, plankHeight } = CONFIG.barricade;
@@ -24,14 +21,16 @@ export function drawBarricade(ctx, barricade) {
     return;
   }
 
-  // Dark backing, so gaps between planks — and holes smashed through them —
-  // read as shadow rather than as see-through nothing.
-  ctx.fillStyle = c.barricadeWoodDark;
-  ctx.fillRect(x - 2, topY, width + 4, bottomY - topY);
+  const healthFraction = barricade.health / barricade.maxHealth;
 
-  drawPlanks(ctx, barricade, x, width, topY, bottomY, plankHeight);
-  drawDiagonalBrace(ctx, x, width, topY, bottomY);
-  drawUprightPosts(ctx, x, width, topY, bottomY);
+  // Dark backing so smashed-out gaps read as shadow, not see-through nothing.
+  ctx.fillStyle = INK;
+  ctx.fillRect(x - 1, topY, width + 2, bottomY - topY);
+
+  drawPallets(ctx, healthFraction, x, width, topY, bottomY, plankHeight);
+  drawHazardTape(ctx, healthFraction, x, width, topY, bottomY);
+  drawSteelUprights(ctx, healthFraction, x, width, topY, bottomY);
+  if (healthFraction < 0.34) drawWarningLight(ctx, x, width, topY);
 
   ctx.fillStyle = c.floorContactShadow;
   ctx.fillRect(x - 4, bottomY, width + 8, 3);
@@ -39,118 +38,150 @@ export function drawBarricade(ctx, barricade) {
   drawBarricadeHealthBar(ctx, barricade);
 }
 
-// Horizontal planks stacked all the way up, alternating shade so each one
-// reads separately, with uneven ends for that thrown-together look.
-//
-// As health drops, planks go missing from the MIDDLE outward — that's where
-// the scalpers are hitting it — so a hole opens up and widens. You can read
-// how close the wall is to failing without looking at the health bar at all.
-function drawPlanks(ctx, barricade, x, width, topY, bottomY, plankHeight) {
+// Each "plank row" is one side-on pallet: a top deck board, three wooden blocks
+// you can see daylight between, and a bottom deck board. Rows go missing from
+// the MIDDLE outward — that's where the scalpers hit — so a hole opens and
+// widens as health drops.
+function drawPallets(ctx, healthFraction, x, width, topY, bottomY, rowHeight) {
   const c = CONFIG.colors;
+  const rowCount = Math.ceil((bottomY - topY) / rowHeight);
+  const middle = (rowCount - 1) / 2;
+  const holeRadius = (1 - healthFraction) * (rowCount / 2);
 
-  const plankCount = Math.ceil((bottomY - topY) / plankHeight);
-  const middlePlank = (plankCount - 1) / 2;
-  const healthFraction = barricade.health / barricade.maxHealth;
-  const holeRadius = (1 - healthFraction) * (plankCount / 2);
+  for (let row = 0; row < rowCount; row++) {
+    const y = topY + row * rowHeight;
+    const height = Math.min(rowHeight - 1, bottomY - y);
+    if (height <= 0) break;
 
-  let plankIndex = 0;
-  for (let y = topY; y < bottomY; y += plankHeight) {
-    const thisHeight = Math.min(plankHeight - 1, bottomY - y);
-    if (thisHeight <= 0) break;
+    const distance = Math.abs(row - middle);
+    if (distance < holeRadius) continue;
 
-    const distanceFromMiddle = Math.abs(plankIndex - middlePlank);
-    const isSmashedOut = distanceFromMiddle < holeRadius;
+    // Alternate rows shift slightly, like pallets stacked in a hurry.
+    const shift = [0, 1, -1, 0, 1][row % 5];
+    const left = x + shift + 2;
+    const innerWidth = width - 4;
+    const light = row % 2 === 0 ? c.barricadeWoodLight : c.barricadeWood;
 
-    if (!isSmashedOut) {
-      const leftOverhang = PLANK_OVERHANG[plankIndex % PLANK_OVERHANG.length];
-      const rightOverhang = PLANK_OVERHANG[(plankIndex + 5) % PLANK_OVERHANG.length];
-      const plankX = x - leftOverhang;
-      const plankWidth = width + leftOverhang + rightOverhang;
+    // Top and bottom deck boards.
+    ctx.fillStyle = light;
+    ctx.fillRect(left, y, innerWidth, 2);
+    ctx.fillStyle = c.barricadeWoodDark;
+    ctx.fillRect(left, y + 2, innerWidth, 1);
+    ctx.fillStyle = c.barricadeWood;
+    ctx.fillRect(left, y + height - 2, innerWidth, 2);
 
-      ctx.fillStyle = plankIndex % 2 === 0 ? c.barricadeWood : c.barricadeWoodLight;
-      ctx.fillRect(plankX, y, plankWidth, thisHeight);
-
-      // A darker line along the bottom edge gives each plank thickness.
+    // Three blocks between them, with shadow showing in the gaps.
+    ctx.fillStyle = c.barricadeWood;
+    for (const blockX of [0, Math.floor(innerWidth / 2) - 2, innerWidth - 4]) {
+      ctx.fillRect(left + blockX, y + 3, 4, height - 5);
       ctx.fillStyle = c.barricadeWoodDark;
-      ctx.fillRect(plankX, y + thisHeight - 1, plankWidth, 1);
-
-      // Wood grain: a short scratch across the middle.
-      ctx.fillRect(plankX + 4, y + 3, plankWidth - 10, 1);
-
-      // Planks about to go show a crack, so damage creeps in gradually rather
-      // than whole boards blinking out of existence.
-      if (distanceFromMiddle < holeRadius + 1) {
-        ctx.fillRect(plankX + 6, y, 2, thisHeight - 1);
-        ctx.fillRect(plankX + Math.floor(plankWidth * 0.6), y, 1, thisHeight - 1);
-      }
+      ctx.fillRect(left + blockX + 3, y + 3, 1, height - 5);
+      ctx.fillStyle = c.barricadeWood;
     }
 
-    plankIndex++;
+    // Cracks on the rows next in line to go.
+    if (distance < holeRadius + 1) {
+      ctx.fillStyle = INK;
+      ctx.fillRect(left + 7, y, 1, 3);
+      ctx.fillRect(left + 8, y + 3, 1, 2);
+      ctx.fillRect(left + 14, y + height - 3, 1, 3);
+    }
   }
 }
 
-// One long support board running corner to corner. This is the single detail
-// that stops the whole thing reading as a ladder.
-function drawDiagonalBrace(ctx, x, width, topY, bottomY) {
-  const c = CONFIG.colors;
+// Yellow-and-black tape crossing corner to corner. It tears away from the
+// middle with the pallets, and the first thing to go is the tape.
+function drawHazardTape(ctx, healthFraction, x, width, topY, bottomY) {
   const height = bottomY - topY;
-  const braceThickness = 5;
+  const tearRadius = (1 - healthFraction) * 0.5;
 
   for (let step = 0; step < height; step++) {
     const progress = step / height;
-    const braceX = Math.round(x + progress * (width - braceThickness));
-    const braceY = bottomY - 1 - step;
+    if (Math.abs(progress - 0.5) < tearRadius) continue;
+    // Frayed: a few steps are missing once it is below 70%.
+    if (healthFraction < 0.7 && step % 17 === 0) continue;
 
-    ctx.fillStyle = c.barricadeWoodLight;
-    ctx.fillRect(braceX, braceY, braceThickness, 1);
-
-    ctx.fillStyle = c.barricadeWoodDark;
-    ctx.fillRect(braceX, braceY + 1, braceThickness, 1);
+    const tapeX = Math.round(x + 1 + progress * (width - 6));
+    const tapeY = bottomY - 1 - step;
+    ctx.fillStyle = Math.floor(step / 3) % 2 === 0 ? '#f2c230' : INK;
+    ctx.fillRect(tapeX, tapeY, 4, 1);
   }
 }
 
-// Two vertical posts the planks are nailed to, one at each edge.
-function drawUprightPosts(ctx, x, width, topY, bottomY) {
-  const c = CONFIG.colors;
-  const postWidth = 4;
+// Two steel uprights the pallets are clamped between, with bolts. Past 50%
+// damage the right one bends outward.
+function drawSteelUprights(ctx, healthFraction, x, width, topY, bottomY) {
+  const postWidth = 3;
+  const bend = healthFraction < 0.5 ? 1 : 0;
 
-  for (const postX of [x, x + width - postWidth]) {
-    ctx.fillStyle = c.barricadeWood;
-    ctx.fillRect(postX, topY, postWidth, bottomY - topY);
-
-    ctx.fillStyle = c.barricadeWoodDark;
+  for (const [postX, side] of [[x, 0], [x + width - postWidth, 1]]) {
+    for (let y = topY; y < bottomY; y++) {
+      const offset = side && bend && y > topY + 30 && y < bottomY - 30 ? 1 : 0;
+      ctx.fillStyle = '#4a5468';
+      ctx.fillRect(postX + offset, y, postWidth, 1);
+    }
+    ctx.fillStyle = '#7d8aa6';
+    ctx.fillRect(postX, topY, 1, bottomY - topY);
+    ctx.fillStyle = '#2a303c';
     ctx.fillRect(postX + postWidth - 1, topY, 1, bottomY - topY);
 
-    ctx.fillStyle = c.barricadeNail;
-    for (let y = topY + 4; y < bottomY - 2; y += CONFIG.barricade.plankHeight * 2) {
-      ctx.fillRect(postX + 1, y, 2, 2);
-    }
+    ctx.fillStyle = '#c8cedc';
+    for (let y = topY + 5; y < bottomY - 3; y += 18) ctx.fillRect(postX + 1, y, 1, 1);
+  }
+
+  // Caps on the uprights.
+  ctx.fillStyle = '#7d8aa6';
+  ctx.fillRect(x - 1, topY - 2, 5, 2);
+  ctx.fillRect(x + width - 4, topY - 2, 5, 2);
+}
+
+// A little blinking amber beacon on top: "this will not hold much longer".
+function drawWarningLight(ctx, x, width, topY) {
+  const lit = Math.floor(Date.now() / 250) % 2 === 0;
+  ctx.fillStyle = INK;
+  ctx.fillRect(x + width / 2 - 3, topY - 5, 6, 4);
+  ctx.fillStyle = lit ? '#ff8a2a' : '#6a3a14';
+  ctx.fillRect(x + width / 2 - 2, topY - 4, 4, 2);
+  if (lit) {
+    ctx.fillStyle = 'rgba(255,160,60,0.25)';
+    ctx.fillRect(x + width / 2 - 6, topY - 7, 12, 8);
   }
 }
 
-// What's left once it fails: two broken stumps and a scatter of planks on the
-// floor. Low enough that scalpers clearly walk straight over it.
+// What's left once it fails: bent stumps, loose pallet boards, and a trailing
+// scrap of tape. Low enough that scalpers clearly walk over it.
 function drawRubble(ctx) {
   const { x, width, bottomY } = CONFIG.barricade;
   const c = CONFIG.colors;
 
-  // Splintered stumps of the two upright posts
-  ctx.fillStyle = c.barricadeWoodDark;
-  ctx.fillRect(x, bottomY - 14, 4, 14);
-  ctx.fillRect(x + width - 4, bottomY - 10, 4, 10);
+  // Bent steel stumps.
+  ctx.fillStyle = '#4a5468';
+  ctx.fillRect(x, bottomY - 15, 3, 15);
+  ctx.fillRect(x + width - 3, bottomY - 9, 3, 9);
+  ctx.fillStyle = '#7d8aa6';
+  ctx.fillRect(x, bottomY - 15, 1, 15);
+  ctx.fillRect(x + width - 3, bottomY - 9, 1, 9);
 
-  ctx.fillStyle = c.barricadeWood;
-  ctx.fillRect(x, bottomY - 12, 3, 12);
-  ctx.fillRect(x + width - 4, bottomY - 8, 3, 8);
-
-  // Planks fallen flat across the floor
+  // A stack of broken pallet boards.
+  ctx.fillStyle = INK;
+  ctx.fillRect(x - 8, bottomY - 8, width + 15, 9);
   ctx.fillStyle = c.barricadeWoodLight;
-  ctx.fillRect(x - 6, bottomY - 5, width + 10, 3);
+  ctx.fillRect(x - 7, bottomY - 7, width + 12, 2);
   ctx.fillStyle = c.barricadeWood;
-  ctx.fillRect(x - 2, bottomY - 2, width + 6, 3);
+  ctx.fillRect(x - 3, bottomY - 5, width + 8, 2);
+  ctx.fillRect(x + 6, bottomY - 9, 9, 2);
+  ctx.fillStyle = c.barricadeWoodDark;
+  ctx.fillRect(x - 5, bottomY - 3, width + 8, 2);
+  ctx.fillRect(x + 2, bottomY - 8, 3, 1);
+
+  // Loose tape.
+  for (let i = 0; i < 12; i++) {
+    ctx.fillStyle = Math.floor(i / 2) % 2 === 0 ? '#f2c230' : INK;
+    ctx.fillRect(x + 12 + i, bottomY - 12 + (i % 3), 1, 2);
+  }
 
   ctx.fillStyle = c.floorContactShadow;
-  ctx.fillRect(x - 8, bottomY + 1, width + 14, 2);
+  ctx.fillRect(x - 10, bottomY + 1, width + 18, 2);
 }
 
 function drawBarricadeHealthBar(ctx, barricade) {

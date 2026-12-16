@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><title>sprite sheet</title>
+<body style="background:#222;margin:0;color:#ccc;font:10px monospace">
+<!-- Draws every registered sprite in a grid, plus the critter cards and packs.
+     Open via: node tools/browser.mjs shot sheet.png --page tools/sprite-sheet.html --size 1400x1000
+     Options in the URL: ?only=critter  shows only sprites whose id contains that text. -->
+<canvas id="c"></canvas>
+<script type="module">
+import '../src/entities/guard-art.js';
+import '../src/entities/scalper-art.js';
+import '../src/entities/boss-art.js';
+import '../src/weapon-icons.js';
+import '../src/title-art.js';
+import '../src/critter-art.js';
+import { listSprites, drawSprite } from '../src/sprites.js';
+import { CRITTERS, drawCardFace, drawPackFront } from '../src/critter-art.js';
+
+const params = new URLSearchParams(location.search);
+const only = params.get('only') || '';
+const zoom = Number(params.get('zoom') || 4);
+const cell = Number(params.get('cell') || 96);
+const columns = Math.floor(1400 / cell);
+const sprites = listSprites().filter((s) => s.id.includes(only) && !s.id.startsWith('critter-mini-'));
+
+const canvas = document.getElementById('c');
+const rowsNeeded = Math.ceil(sprites.length / columns);
+canvas.width = columns * cell;
+canvas.height = rowsNeeded * (cell + 12) + (only ? 0 : 0) + 330;
+const ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+ctx.fillStyle = '#3a3a48'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.font = '9px monospace';
+
+sprites.forEach((s, i) => {
+  const cx = (i % columns) * cell, cy = Math.floor(i / columns) * (cell + 12);
+  ctx.fillStyle = (i % 2) ? '#44445a' : '#3c3c50'; ctx.fillRect(cx, cy, cell, cell + 12);
+  const z = Math.max(1, Math.min(zoom, Math.floor((cell - 6) / (s.width + 2)), Math.floor((cell - 6) / (s.height + 2))));
+  drawSprite(ctx, s.id, s.frames[0], cx + cell / 2 + (z % 2 ? 0 : 0), cy + cell - 4, { scale: z });
+  ctx.fillStyle = '#ddd'; ctx.fillText(s.id.replace('critter-', '').slice(0, 16), cx + 2, cy + cell + 8);
+});
+
+// Cards and packs, at the sizes the game might use.
+let baseY = rowsNeeded * (cell + 12) + 10;
+const critters = CRITTERS;
+critters.forEach((c, i) => {
+  if (i >= 28) return;
+  const x = 8 + i * 49;
+  ctx.save(); ctx.translate(x, baseY); ctx.scale(2, 2);
+  drawCardFace(ctx, c.id, 1, 1, 22, 30, { time: 0.6 });
+  ctx.restore();
+});
+critters.forEach((c, i) => {
+  const x = 8 + (i % 28) * 49;
+  ctx.save(); ctx.translate(x, baseY + 80); ctx.scale(3, 3);
+  drawPackFront(ctx, i, 1, 1, 13, 12);
+  ctx.restore();
+});
+ctx.save(); ctx.translate(8, baseY + 140); ctx.scale(3, 3);
+for (let i = 0; i < 12; i++) drawPackFront(ctx, i, 1 + i * 16, 1, 15, 22);
+ctx.restore();
+window.__done = true;
+</script>
