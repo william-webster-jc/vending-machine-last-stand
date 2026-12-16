@@ -11,6 +11,10 @@
 
 export const CONFIG = {
 
+  // Per-feature settings. Each feature in src/features/ ships its own defaults
+  // and they are merged in here at startup (see features/registry.js).
+  features: {},
+
   // ---------------------------------------------------------------------------
   // SCREEN
   // The game is drawn at this deliberately tiny size, then scaled up by a whole

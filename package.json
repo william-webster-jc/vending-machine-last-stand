@@ -1,0 +1,10 @@
+{
+  "name": "vending-machine-last-stand",
+  "private": true,
+  "type": "module",
+  "description": "No dependencies. This file only tells Node to treat .js files as ES modules, so the bot players can run the game's logic without a browser.",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "sim": "node tools/sim/run.mjs"
+  }
+}

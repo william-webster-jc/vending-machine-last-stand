@@ -14,19 +14,19 @@ const ROW_HEIGHT = 16;
 
 // Where a menu row sits on screen. Both the drawing and the mouse handling
 // call this, so a row can never be drawn somewhere you can't click it.
-export function getMenuRowBox(index, topY) {
+export function getMenuRowBox(index, topY, rowHeight = ROW_HEIGHT) {
   return {
     x: 86,
-    y: topY + index * ROW_HEIGHT,
+    y: topY + index * rowHeight,
     width: CONFIG.screen.width - 172,
-    height: ROW_HEIGHT - 3,
+    height: rowHeight - 3,
   };
 }
 
 // Which row the mouse is over, or -1.
-export function findMenuRowAt(point, rowCount, topY) {
+export function findMenuRowAt(point, rowCount, topY, rowHeight = ROW_HEIGHT) {
   for (let index = 0; index < rowCount; index++) {
-    const box = getMenuRowBox(index, topY);
+    const box = getMenuRowBox(index, topY, rowHeight);
 
     const inside =
       point.x >= box.x &&
@@ -46,11 +46,12 @@ export function findMenuRowAt(point, rowCount, topY) {
 // The selected row gets a solid bar running right across the screen with a
 // bright accent edge, rather than merely changing colour. That bar is what
 // makes a selection unmissable at a glance on a busy background.
-export function drawMenu(ctx, items, topY, selectedIndex) {
+export function drawMenu(ctx, items, topY, selectedIndex, rowHeight = ROW_HEIGHT) {
   const c = CONFIG.colors;
 
   items.forEach((item, index) => {
-    const box = getMenuRowBox(index, topY);
+    const box = getMenuRowBox(index, topY, rowHeight);
+    const textY = box.y + Math.max(0, Math.floor((box.height - 8) / 2));
     const isSelected = index === selectedIndex;
 
     if (isSelected) {
@@ -60,14 +61,14 @@ export function drawMenu(ctx, items, topY, selectedIndex) {
       ctx.fillRect(0, box.y - 2, CONFIG.screen.width, box.height + 2);
     }
 
-    drawText(ctx, item.label, box.x, box.y + 2, {
+    drawText(ctx, item.label, box.x, textY, {
       color: isSelected ? c.menuItemSelected : c.menuItem,
       outlineColor: c.inkOutline,
       bold: true,
     });
 
     if (item.value !== undefined && item.value !== '') {
-      drawText(ctx, item.value, box.x + box.width, box.y + 2, {
+      drawText(ctx, item.value, box.x + box.width, textY, {
         color: isSelected ? c.menuHighlightAccent : c.menuItem,
         outlineColor: c.inkOutline,
         bold: true,

@@ -1,13 +1,12 @@
-# macOS
-.DS_Store
 
 # Editor
-.vscode/
-.idea/
-*.swp
-
-# Logs
-*.log
-
 # Local-only notes (yours, never committed)
+# Logs
+# macOS
+*.log
+*.swp
+.DS_Store
+.chrome-tmp/
+.idea/
+.vscode/
 notes-private/

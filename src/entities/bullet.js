@@ -16,6 +16,7 @@ import { getScalperHitBox, getScalperHeadBox } from './scalper.js';
 import { getBossHitBox, getWeakPointBox, damageBoss } from './boss.js';
 import { addShake, spawnHitSparks } from '../juice.js';
 import { playHit, playHeadshot } from '../audio.js';
+import { runHook } from '../features/registry.js';
 
 // Create one bullet, travelling outward from (x, y) in the given direction.
 // The angle is in radians — 0 points right, and it goes clockwise from there.
@@ -114,8 +115,14 @@ function hitAScalper(bullet, world) {
     if (!isOverlapping(bullet, getScalperHitBox(scalper))) continue;
     if (bullet.alreadyHit) bullet.alreadyHit.push(scalper);
 
-    scalper.health -= getDamageDealt(bullet, scalper);
+    const damageDealt = getDamageDealt(bullet, scalper);
+    scalper.health -= damageDealt;
     scalper.hitFlash = CONFIG.scalper.hitFlashSeconds;
+    runHook('onScalperHit', world, scalper, {
+      damage: damageDealt,
+      headshot: Boolean(scalper.lastHitWasHeadshot),
+      bullet,
+    });
 
     // Shove them back along the line of the shot. Small, and it decays fast,
     // but it's the difference between a bullet landing and a bullet hitting.

@@ -14,10 +14,11 @@
 import { CONFIG } from './config.js';
 import { spawnScalper } from './entities/scalper.js';
 import { GAME_STATE } from './world.js';
-import { calculatePay, getNightlyWages } from './shop.js';
+import { calculatePay, getNightlyWages, addFeaturePayLines } from './shop.js';
 import { getDifficulty } from './settings.js';
 import { createBoss, updateBoss } from './entities/boss.js';
 import { playSunrise } from './audio.js';
+import { runHook, reduceHook } from './features/registry.js';
 
 // How far through the night we are, from 0 at dusk to 1 at full sunrise.
 export function getNightProgress(world) {
@@ -49,7 +50,10 @@ export function getAssaultSize(day) {
   const cfg = CONFIG.night;
   const base = cfg.assaultSizeOnNightOne + (day - 1) * cfg.assaultGrowthPerNight;
 
-  return Math.round(base * getDifficulty().assaultScale);
+  const size = Math.round(base * getDifficulty().assaultScale);
+
+  // Night events, endless mode and perks can all change how many turn up.
+  return Math.max(0, Math.round(reduceHook('assaultSize', size, day)));
 }
 
 // How hard they're coming RIGHT NOW, relative to the night's average.
@@ -87,12 +91,12 @@ function updateAssault(world, deltaSeconds) {
 
 function getSpeedMultiplier(day) {
   const nightly = 1 + (day - 1) * CONFIG.night.speedGrowthPerNight;
-  return nightly * getDifficulty().speedScale;
+  return reduceHook('spawnSpeedMultiplier', nightly * getDifficulty().speedScale, day);
 }
 
 // Whether tonight is one of THE RESELLER's nights.
 export function isBossNight(day) {
-  return day % CONFIG.boss.everyNights === 0;
+  return Boolean(reduceHook('isBossNight', day % CONFIG.boss.everyNights === 0, day));
 }
 
 // He doesn't open the night — he walks in part way through, once you've
@@ -126,7 +130,12 @@ function surviveTheNight(world) {
   // The payslip is worked out at sunrise and kept, so the screen shows what
   // you actually earned rather than recalculating from a world that's about
   // to be replaced.
-  world.payslip = calculatePay(world.finalStats, getNightlyWages(world.profile));
+  world.payslip = addFeaturePayLines(
+    calculatePay(world.finalStats, getNightlyWages(world.profile)),
+    world,
+  );
+
+  runHook('onNightSurvived', world);
 }
 
 // -----------------------------------------------------------------------------

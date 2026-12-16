@@ -20,7 +20,12 @@ Stop it with:   Ctrl+C
 import http.server
 import socketserver
 
-PORT = 8000
+import os
+import sys
+
+# python3 serve.py          -> port 8000
+# python3 serve.py 8123     -> port 8123 (several copies can run side by side)
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get('PORT', 8000))
 
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):

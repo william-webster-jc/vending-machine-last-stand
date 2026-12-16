@@ -13,9 +13,10 @@
 import { CONFIG } from './config.js';
 import { getDifficulty } from './settings.js';
 import { getWeapon, ownsWeapon } from './weapons.js';
+import { runHook, collectHook, firstHook, reduceHook, prepareScratch } from './features/registry.js';
 
 export function createProfile() {
-  return {
+  const profile = {
     day: 1,
     cash: 0,
 
@@ -42,6 +43,11 @@ export function createProfile() {
     totalScalpersStopped: 0,
     nightsSurvived: 0,
   };
+
+  // Per-feature career data lives in profile.fx[<featureId>].
+  prepareScratch(profile);
+  runHook('onProfileCreate', profile);
+  return profile;
 }
 
 // What the next interview costs. Each hire is dearer than the last.
@@ -79,7 +85,7 @@ export function getStats(profile) {
   const effect = (id) => findItem(id).effectPerLevel;
   const level = (id) => getUpgradeLevel(profile, id);
 
-  return {
+  const stats = {
     barricadeMaxHealth: Math.round(
       (CONFIG.barricade.maxHealth + level('reinforce') * effect('reinforce')) *
         getDifficulty().wallScale,
@@ -99,6 +105,11 @@ export function getStats(profile) {
 
     moveSpeed: CONFIG.guard.speed + level('boots') * effect('boots'),
   };
+
+  // Features (perks, unlocks...) get the last word on your stats. They adjust
+  // the object in place, e.g. stats.damageMultiplier *= 1.1.
+  runHook('computeStats', stats, profile);
+  return stats;
 }
 
 function findItem(id) {
@@ -135,6 +146,20 @@ export function calculatePay(stats, wages = 0) {
 
   const total = lines.reduce((sum, [, amount]) => sum + amount, 0);
   return { lines, total };
+}
+
+// Features add their own payslip lines (combo bonus, perk income...) at sunrise.
+export function addFeaturePayLines(payslip, world) {
+  for (const line of collectHook('payLines', world)) {
+    if (Array.isArray(line) && Number.isFinite(line[1])) payslip.lines.push(line);
+  }
+  payslip.total = payslip.lines.reduce((sum, [, amount]) => sum + amount, 0);
+  payslip.total = Math.round(reduceHookTotal(payslip.total, world));
+  return payslip;
+}
+
+function reduceHookTotal(total, world) {
+  return reduceHook('payTotal', total, world);
 }
 
 // -----------------------------------------------------------------------------
@@ -247,12 +272,19 @@ export function getShopRows(profile) {
     });
   }
 
+  // Features can sell their own things.
+  rows.push(...collectHook('shopRows', profile));
+
   return rows;
 }
 
 // Try to buy row `id`. Returns true if money actually changed hands, so the
 // caller knows whether to play a sound or shake the screen.
 export function buyUpgrade(profile, id) {
+  // A feature that owns this row handles its own purchase.
+  const handled = firstHook('buy', profile, id);
+  if (handled !== undefined) return handled;
+
   if (id === 'repair') return buyRepair(profile);
   if (id === 'hire') return hireGuard(profile);
   if (id.startsWith('tech:')) return buyTech(profile, id.slice(5));

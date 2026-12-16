@@ -13,6 +13,7 @@
 // =============================================================================
 
 import { CONFIG } from '../config.js';
+import { random } from '../rng.js';
 import { spawnBullet } from './bullet.js';
 import { getScalperHitBox } from './scalper.js';
 import { damageBarricade } from './barricade.js';
@@ -63,11 +64,11 @@ function layMines(level) {
 
   for (let i = 0; i < count; i++) {
     mines.push({
-      x: nearEdge + Math.random() * (farEdge - nearEdge),
-      y: walkTopY + Math.random() * (walkBottomY - walkTopY),
+      x: nearEdge + random() * (farEdge - nearEdge),
+      y: walkTopY + random() * (walkBottomY - walkTopY),
       armed: true,
       fuse: 0,
-      blinkPhase: Math.random() * 6,
+      blinkPhase: random() * 6,
     });
   }
 
@@ -109,7 +110,7 @@ function updateTurrets(world, deltaSeconds) {
     if (turret.fireCooldown > 0) continue;
 
     const spread = (cfg.spreadDegrees * Math.PI) / 180;
-    const angle = turret.aimAngle + (Math.random() - 0.5) * spread;
+    const angle = turret.aimAngle + (random() - 0.5) * spread;
 
     spawnBullet(
       world,

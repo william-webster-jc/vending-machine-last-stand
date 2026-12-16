@@ -17,6 +17,7 @@ import { createMagazines, createReserves, getStartingWeaponId } from './weapons.
 import { createHires } from './entities/hire.js';
 import { createTech } from './entities/tech.js';
 import { createJuice } from './juice.js';
+import { runHook, prepareScratch } from './features/registry.js';
 
 export const GAME_STATE = {
   TITLE: 'title',
@@ -30,12 +31,22 @@ export const GAME_STATE = {
   SHOP: 'shop',
 };
 
+// Feature screens (a perk draft, a night briefing...) use states named
+// 'feature:<screenId>'. These helpers keep that naming in one place.
+export const FEATURE_STATE_PREFIX = 'feature:';
+
+export function getFeatureScreenId(state) {
+  return typeof state === 'string' && state.startsWith(FEATURE_STATE_PREFIX)
+    ? state.slice(FEATURE_STATE_PREFIX.length)
+    : null;
+}
+
 // A night is built FROM your profile. Your day count, your upgrades and how
 // battered the wall is all come from there; everything else starts fresh.
 export function createWorld(profile) {
   const stats = getStats(profile);
 
-  return {
+  const world = {
     state: GAME_STATE.PLAYING,
 
     // Your career. Kept on the world so screens can read your cash and
@@ -129,6 +140,15 @@ export function createWorld(profile) {
     // Which menu row is highlighted, on whichever menu is showing.
     menuIndex: 0,
 
+    // Enemies run at this fraction of normal speed. Freeze effects set it < 1.
+    enemyTimeScale: 1,
+
+    // Full-screen feature screens (perk draft, briefing...) queue up here, and
+    // afterScreens says where to go when the queue is empty.
+    screenQueue: [],
+    afterScreens: null,
+    screenData: null,
+
     // Which scalper type the developer panel is set to spawn.
     devSpawnIndex: 0,
 
@@ -137,4 +157,9 @@ export function createWorld(profile) {
     // has to return to whichever one you came from.
     optionsCameFrom: GAME_STATE.TITLE,
   };
+
+  // Per-feature scratch space for tonight lives in world.fx[<featureId>].
+  prepareScratch(world);
+  runHook('onWorldCreate', world, profile);
+  return world;
 }

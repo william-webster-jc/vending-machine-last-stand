@@ -10,6 +10,8 @@
 // =============================================================================
 
 import { CONFIG } from '../config.js';
+import { random } from '../rng.js';
+import { runHook, reduceHook } from '../features/registry.js';
 import { getMoveDirection, getMousePosition, isFireHeld } from '../input.js';
 import { spawnBullet } from './bullet.js';
 import { throwGrenade } from './grenade.js';
@@ -113,7 +115,8 @@ function updateFiring(guard, world, deltaSeconds) {
 
 function fireOnce(guard, world, weapon) {
   const muzzle = getMuzzlePosition(guard);
-  const damage = Math.round(weapon.damage * world.stats.damageMultiplier);
+  const baseDamage = Math.round(weapon.damage * world.stats.damageMultiplier);
+  const damage = Math.max(1, Math.round(reduceHook('playerDamage', baseDamage, world, weapon)));
 
   if (weapon.kind === 'grenade') {
     // Thrown AT the crosshair, not merely in its direction.
@@ -142,6 +145,7 @@ function fireOnce(guard, world, weapon) {
 
   guard.muzzleFlash = CONFIG.juice.muzzleFlashSeconds;
   playWeapon(weapon.id);
+  runHook('onShotFired', world, weapon);
 
   if (weapon.kind !== 'grenade') {
     spawnCasing(world, muzzle.x, muzzle.y - 2, guard.facing);
@@ -160,7 +164,7 @@ function applySpread(aimAngle, weapon) {
   if (weapon.spreadDegrees <= 0) return aimAngle;
 
   const spreadRadians = (weapon.spreadDegrees * Math.PI) / 180;
-  return aimAngle + (Math.random() - 0.5) * spreadRadians;
+  return aimAngle + (random() - 0.5) * spreadRadians;
 }
 
 // -----------------------------------------------------------------------------

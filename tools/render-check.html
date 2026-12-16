@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>render check</title>
+<body style="background:#000"><canvas id="c" width="320" height="216"></canvas><pre id="result">RUNNING</pre>
+<script type="module">
+// Draws every game state through the real renderer and reports any error.
+import { CONFIG } from '../src/config.js';
+import { drawScene } from '../src/render.js';
+import { initGame, updateGame, getWorld, startShift } from '../src/game.js';
+import { featureErrors } from '../src/features/registry.js';
+const canvas = document.getElementById('c');
+canvas.width = CONFIG.screen.width; canvas.height = CONFIG.screen.height;
+const ctx = canvas.getContext('2d');
+const errors = [];
+const seen = new Set();
+try {
+  initGame();
+  const states = ['title', 'instructions', 'options', 'paused', 'dev-panel', 'shop', 'night-survived', 'game-over', 'playing'];
+  startShift();
+  for (let i = 0; i < 300; i++) { updateGame(1 / 60); drawScene(ctx, getWorld(), 60); }
+  seen.add('playing');
+  for (const s of states) {
+    const w = getWorld(); w.state = s; w.menuIndex = 0;
+    if (!w.payslip) w.payslip = { lines: [], total: 0 };
+    if (!w.finalStats) w.finalStats = { scalpersStopped: 0, packsLeft: 0, shots: 0, hits: 0 };
+    try { drawScene(ctx, w, 60); seen.add(s); } catch (e) { errors.push(s + ': ' + e.message); }
+  }
+} catch (e) { errors.push('boot: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+for (const f of featureErrors) errors.push('feature ' + f.feature + ': ' + f.message);
+document.getElementById('result').textContent = errors.length ? 'FAIL ' + errors.join(' || ') : 'PASS drew ' + [...seen].join(',');
+</script>

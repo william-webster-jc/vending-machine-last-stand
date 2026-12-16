@@ -11,6 +11,7 @@
 // =============================================================================
 
 import { CONFIG } from '../config.js';
+import { random } from '../rng.js';
 import { spawnBullet } from './bullet.js';
 import { getScalperHitBox } from './scalper.js';
 
@@ -118,7 +119,7 @@ function fire(hire, world, shoulder) {
   const cfg = CONFIG.help;
 
   const spread = (cfg.spreadDegrees * Math.PI) / 180;
-  const angle = hire.aimAngle + (Math.random() - 0.5) * spread;
+  const angle = hire.aimAngle + (random() - 0.5) * spread;
 
   const reach = CONFIG.guard.armLength + CONFIG.guard.barrelLength;
   const muzzleX = shoulder.x + Math.cos(angle) * reach;

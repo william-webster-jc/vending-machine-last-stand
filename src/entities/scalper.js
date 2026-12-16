@@ -14,6 +14,8 @@
 // =============================================================================
 
 import { CONFIG } from '../config.js';
+import { random } from '../rng.js';
+import { runHook, reduceHook } from '../features/registry.js';
 import { addShake, spawnDeathBurst, spawnSplinters } from '../juice.js';
 import { damageBarricade } from './barricade.js';
 import { playScalperDown, playBarricadeHit, playBarricadeBreak } from '../audio.js';
@@ -63,13 +65,18 @@ function getTypesAvailableOn(day) {
 // The trick is to imagine all the weights laid end to end as one long line,
 // drop a pin anywhere on it, and see whose stretch it landed in. Bigger
 // weight, longer stretch, more likely to be picked.
-function pickType(day) {
-  const available = getTypesAvailableOn(day);
-  const totalWeight = available.reduce((sum, type) => sum + type.spawnWeight, 0);
+function pickType(world) {
+  const available = getTypesAvailableOn(world.day);
 
-  let pin = Math.random() * totalWeight;
+  // Night events can make some types much more (or less) likely tonight.
+  const weightOf = (type) =>
+    Math.max(0, reduceHook('spawnWeight', type.spawnWeight, type, world.day, world));
+
+  const totalWeight = available.reduce((sum, type) => sum + weightOf(type), 0);
+
+  let pin = random() * totalWeight;
   for (const type of available) {
-    pin -= type.spawnWeight;
+    pin -= weightOf(type);
     if (pin <= 0) return type;
   }
 
@@ -82,20 +89,21 @@ export function spawnScalper(world, speedMultiplier = 1, forcedTypeId = null) {
   const { width, height, spawnMargin } = CONFIG.scalper;
   const { walkTopY, walkBottomY } = CONFIG.world;
 
-  const type = forcedTypeId ? getScalperType(forcedTypeId) : pickType(world.day);
+  const type = forcedTypeId ? getScalperType(forcedTypeId) : pickType(world);
 
   // Each one picks its own pace from its type's range, so even a group of the
   // same type arrives as a ragged line rather than a marching block.
-  const ownSpeed = type.speedMin + Math.random() * (type.speedMax - type.speedMin);
-  const health = Math.round(getScalperHealth(world.day) * type.healthScale);
+  const ownSpeed = type.speedMin + random() * (type.speedMax - type.speedMin);
+  const healthMultiplier = reduceHook('scalperHealthMultiplier', 1, type, world);
+  const health = Math.max(1, Math.round(getScalperHealth(world.day) * type.healthScale * healthMultiplier));
 
-  world.scalpers.push({
+  const scalper = {
     typeId: type.id,
     armored: type.armored,
     sizeScale: type.sizeScale,
 
     x: CONFIG.screen.width + spawnMargin,
-    y: walkTopY + Math.random() * (walkBottomY - walkTopY),
+    y: walkTopY + random() * (walkBottomY - walkTopY),
     width: Math.round(width * type.sizeScale),
     height: Math.round(height * type.sizeScale),
     speed: ownSpeed * speedMultiplier,
@@ -104,7 +112,7 @@ export function spawnScalper(world, speedMultiplier = 1, forcedTypeId = null) {
     state: SCALPER_STATE.APPROACHING,
 
     // Used only for the walk animation — counts up as they move.
-    walkCycle: Math.random() * 10,
+    walkCycle: random() * 10,
 
     // Set once the wall falls, so only the first one to notice shakes the
     // screen about it.
@@ -120,7 +128,14 @@ export function spawnScalper(world, speedMultiplier = 1, forcedTypeId = null) {
     // The exact spot in front of the machine this one is making for. Assigned
     // the moment it starts heading there, so it doesn't wander frame to frame.
     machineTarget: null,
-  });
+
+    // Scratch space for features (status effects, affixes, loot tags...).
+    fx: {},
+  };
+
+  world.scalpers.push(scalper);
+  runHook('onScalperSpawned', world, scalper);
+  return scalper;
 }
 
 // -----------------------------------------------------------------------------
@@ -141,6 +156,7 @@ export function updateScalpers(world, deltaSeconds) {
 
       scalpers.splice(i, 1);
       world.scalpersStopped += 1;
+      runHook('onScalperKilled', world, scalper);
       continue;
     }
 
@@ -291,9 +307,9 @@ function pickSpotInFrontOfMachine() {
   const machine = CONFIG.machine;
 
   return {
-    x: machine.x + 3 + Math.random() * (machine.width - 6),
+    x: machine.x + 3 + random() * (machine.width - 6),
     y: Math.min(
-      machine.footY + 3 + Math.random() * CONFIG.scalper.crowdSpread,
+      machine.footY + 3 + random() * CONFIG.scalper.crowdSpread,
       CONFIG.world.walkBottomY,
     ),
   };

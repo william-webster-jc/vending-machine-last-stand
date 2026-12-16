@@ -202,3 +202,13 @@ At the start of a session, I:
 1. Read GAME_PLAN.md and say which milestone is next
 2. Run `git status` and `git log --oneline -5` to see where we left off
 3. Confirm the milestone with Jace before writing a line of code
+
+---
+
+## Sprint mode (Jace's request)
+
+For the "sprint to the finish" Jace explicitly suspended: one-milestone-at-a-time, the no-pixel-art rule and the
+GAME_PLAN scope rule. Work happens on branch `sprint/ship-it`, driven by many agents; see `docs/STUDIO_BRIEF.md`.
+`package.json` only says `{"type":"module"}` so Node can run the game's checks; it adds no dependencies.
+Nothing from the sprint goes to `main` or the public GitHub Pages link without Jace saying yes.
+Health check: `node tools/check.mjs`.

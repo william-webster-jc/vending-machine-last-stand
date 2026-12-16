@@ -43,6 +43,30 @@ const KEY_BINDINGS = {
 // Every key currently being held down, by its physical position on the keyboard.
 const heldKeys = new Set();
 
+// The game's logic also runs WITHOUT a browser, which is how the bot players
+// test it. There is no `window` there, so anything that touches it is guarded.
+const HAS_WINDOW = typeof window !== 'undefined';
+
+// -----------------------------------------------------------------------------
+// BOT / TEST CONTROL
+//
+// A bot can't press keys, so it hands the game an "input source" instead — a
+// set of functions that answer the same questions the keyboard and mouse do.
+// While one is set, it takes priority over the real devices. Any function the
+// source leaves out falls back to the real one.
+// -----------------------------------------------------------------------------
+let override = null;
+
+export function setInputOverride(source) {
+  override = source;
+}
+
+export function getInputOverride() {
+  return override;
+}
+
+const fromOverride = (name) => (override && typeof override[name] === 'function' ? override[name] : null);
+
 // Set by any keypress or click. Read (and cleared) by consumeAnyPress below,
 // which is what "press any key to continue" screens use.
 let anyPressSinceLastCheck = false;
@@ -77,7 +101,7 @@ const KEYS_TO_SWALLOW = new Set([
   'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space',
 ]);
 
-window.addEventListener('keydown', (event) => {
+if (HAS_WINDOW) window.addEventListener('keydown', (event) => {
   // Browsers won't make a sound until the player has actually interacted with
   // the page, so this is the earliest honest moment to start the audio.
   wakeAudio();
@@ -116,19 +140,20 @@ window.addEventListener('keydown', (event) => {
   }
 });
 
-window.addEventListener('keyup', (event) => {
+if (HAS_WINDOW) window.addEventListener('keyup', (event) => {
   heldKeys.delete(event.code);
 });
 
 // If you tab away or click another window mid-stride, the browser never sends
 // the matching "key released" event. Without this, the guard would keep walking
 // forever the moment you came back. Clearing everything on blur fixes it.
-window.addEventListener('blur', () => {
+if (HAS_WINDOW) window.addEventListener('blur', () => {
   heldKeys.clear();
 });
 
 // Ask whether an action is being held right now, e.g. isHeld('moveLeft').
 export function isHeld(action) {
+  if (fromOverride('isHeld')) return override.isHeld(action);
   const keys = KEY_BINDINGS[action];
   if (!keys) return false;
 
@@ -138,6 +163,7 @@ export function isHeld(action) {
 // Returns which way you're being told to go, as two numbers from -1 to 1.
 // (-1, 0) is "left". (1, -1) is "up and to the right". (0, 0) is "stand still".
 export function getMoveDirection() {
+  if (fromOverride('getMoveDirection')) return override.getMoveDirection();
   let x = 0;
   let y = 0;
 
@@ -209,10 +235,12 @@ function updateMousePosition(canvas, event) {
 }
 
 export function getMousePosition() {
+  if (fromOverride('getMousePosition')) return override.getMousePosition();
   return mouse;
 }
 
 export function isFireHeld() {
+  if (fromOverride('isFireHeld')) return override.isFireHeld();
   return mouse.isDown;
 }
 
@@ -226,6 +254,7 @@ export function isFireHeld() {
 // =============================================================================
 
 export function consumeAnyPress() {
+  if (fromOverride('consumeAnyPress')) return override.consumeAnyPress();
   const wasPressed = anyPressSinceLastCheck;
   anyPressSinceLastCheck = false;
   return wasPressed;
@@ -234,6 +263,7 @@ export function consumeAnyPress() {
 // Forget any press that happened while the game wasn't listening — otherwise
 // a click from three seconds ago instantly skips the screen you just reached.
 export function clearPendingPress() {
+  if (fromOverride('clearPendingPress')) override.clearPendingPress();
   anyPressSinceLastCheck = false;
   pendingClick = null;
   pendingDigits.length = 0;
@@ -245,6 +275,7 @@ export function clearPendingPress() {
 
 // True if the developer panel key was pressed. Reading it takes it.
 export function consumeDevPanel() {
+  if (fromOverride('consumeDevPanel')) return override.consumeDevPanel();
   const pressed = devPanelPresses > 0;
   devPanelPresses = 0;
   return pressed;
@@ -252,6 +283,7 @@ export function consumeDevPanel() {
 
 // Menu keypresses since last asked, oldest first. Reading them takes them.
 export function consumeMenuActions() {
+  if (fromOverride('consumeMenuActions')) return override.consumeMenuActions();
   const actions = pendingMenuActions.slice();
   pendingMenuActions.length = 0;
   return actions;
@@ -260,12 +292,14 @@ export function consumeMenuActions() {
 // True if confirm was pressed since last asked. Reading it takes it.
 // True if reload was pressed since last asked. Reading it takes it.
 export function consumeReload() {
+  if (fromOverride('consumeReload')) return override.consumeReload();
   const pressed = reloadPresses > 0;
   reloadPresses = 0;
   return pressed;
 }
 
 export function consumeConfirm() {
+  if (fromOverride('consumeConfirm')) return override.consumeConfirm();
   const pressed = confirmPresses > 0;
   confirmPresses = 0;
   return pressed;
@@ -274,6 +308,7 @@ export function consumeConfirm() {
 // Where a fresh click landed, in game coordinates, or null if there wasn't
 // one. Reading it takes it, so one click can't trigger two purchases.
 export function consumeClick() {
+  if (fromOverride('consumeClick')) return override.consumeClick();
   const click = pendingClick;
   pendingClick = null;
   return click;
@@ -281,6 +316,7 @@ export function consumeClick() {
 
 // Digit keys pressed since last asked, oldest first.
 export function consumeDigits() {
+  if (fromOverride('consumeDigits')) return override.consumeDigits();
   const digits = pendingDigits.slice();
   pendingDigits.length = 0;
   return digits;
