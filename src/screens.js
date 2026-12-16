@@ -11,6 +11,8 @@ import { drawText, drawTextWithShadow } from './font.js';
 import { drawMenu, getMenuRowBox } from './menu.js';
 import { getDifficulty } from './settings.js';
 import { getNightProgress } from './night.js';
+import { getWeapon } from './weapons.js';
+import { getPrimaryKey, keyLabel } from './keybindings.js';
 import { PAUSE_MENU, PAUSE_MENU_TOP_Y, getDevRowBox, getTitleMenu, getTitleMenuLayout, getOptionsMenuItems, getOptionsMenuLayout, getShopRowBox } from './layout.js';
 
 
@@ -86,15 +88,16 @@ export function drawDevPanel(ctx, world) {
 }
 
 // Paused mid-shift. Drawn over the frozen scene rather than replacing it, so
-// you can still see exactly what you're going back to.
+// you can still see exactly what you're going back to. Shows the numbers you
+// would otherwise have to unpause to check, plus a controls reminder.
 export function drawPauseScreen(ctx, world) {
-  const { width } = CONFIG.screen;
+  const { width, height } = CONFIG.screen;
   const c = CONFIG.colors;
 
   ctx.fillStyle = c.gameOverVeil;
-  ctx.fillRect(0, 0, width, CONFIG.screen.height);
+  ctx.fillRect(0, 0, width, height);
 
-  drawText(ctx, 'PAUSED', width / 2, 48, {
+  drawText(ctx, 'PAUSED', width / 2, 22, {
     color: c.titleMain,
     outlineColor: c.inkOutline,
     bold: true,
@@ -102,9 +105,42 @@ export function drawPauseScreen(ctx, world) {
     align: 'center',
   });
 
-  drawText(ctx, `NIGHT ${world.day} - ${Math.round(getNightProgress(world) * 100)}% THROUGH`, width / 2, 80, {
-    color: c.gameOverDim,
+  const progress = getNightProgress(world);
+  const secondsLeft = Math.max(0, Math.ceil(CONFIG.night.durationSeconds * (1 - progress)));
+  const wallPercent = Math.max(0, Math.ceil((world.barricade.health / world.barricade.maxHealth) * 100));
+  const weapon = getWeapon(world.guard.weaponId);
+
+  drawText(ctx, `NIGHT ${world.day}`, width / 2, 50, {
+    color: c.gameOverText,
+    bold: true,
     align: 'center',
+  });
+
+  // A status plate: two columns of label / value.
+  const plateX = 66;
+  const plateY = 62;
+  const plateWidth = width - plateX * 2;
+  ctx.fillStyle = c.inkOutline;
+  ctx.fillRect(plateX - 1, plateY - 1, plateWidth + 2, 38);
+  ctx.fillStyle = c.hudPanel;
+  ctx.fillRect(plateX, plateY, plateWidth, 36);
+  ctx.fillStyle = c.titleMain;
+  ctx.fillRect(plateX, plateY, plateWidth, 1);
+
+  const leftValueX = plateX + plateWidth / 2 - 8;
+  const rightValueX = plateX + plateWidth - 6;
+  const rows = [
+    [['SUNRISE IN', `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}`],
+      ['CASH', `${world.profile.cash}`]],
+    [['BARRICADE', `${wallPercent}%`], ['STOPPED', `${world.scalpersStopped}`]],
+    [['GUN', weapon.name || weapon.id], ['PACKS LEFT', `${world.machine.packsRemaining}`]],
+  ];
+  rows.forEach(([left, right], index) => {
+    const y = plateY + 5 + index * 10;
+    drawText(ctx, left[0], plateX + 6, y, { color: c.gameOverDim });
+    drawText(ctx, left[1], leftValueX, y, { color: c.hudValue, bold: true, align: 'right' });
+    drawText(ctx, right[0], plateX + plateWidth / 2 + 4, y, { color: c.gameOverDim });
+    drawText(ctx, right[1], rightValueX, y, { color: c.cash, bold: true, align: 'right' });
   });
 
   drawMenu(
@@ -114,11 +150,19 @@ export function drawPauseScreen(ctx, world) {
     world.menuIndex,
   );
 
-  drawText(ctx, 'ABANDONING LOSES TONIGHT\'S PAY', width / 2, 172, {
+  drawText(ctx, "ABANDONING LOSES TONIGHT'S PAY", width / 2, 158, {
     color: c.cashShort,
     align: 'center',
   });
-  drawText(ctx, 'ESC TO RESUME', width / 2, 190, {
+
+  // Reminder uses the player's real (possibly remapped) keys.
+  const keys = ['moveUp', 'moveLeft', 'moveDown', 'moveRight']
+    .map((action) => keyLabel(getPrimaryKey(action))).join('');
+  drawText(ctx, `${keys} MOVE   CLICK FIRE   ${keyLabel(getPrimaryKey('reload'))} RELOAD   1-5 GUN`, width / 2, 172, {
+    color: c.gameOverDim,
+    align: 'center',
+  });
+  drawText(ctx, 'ESC OR START TO RESUME', width / 2, 190, {
     color: c.gameOverHint,
     align: 'center',
   });

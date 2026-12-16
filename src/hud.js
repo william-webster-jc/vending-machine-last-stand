@@ -10,6 +10,7 @@ import { drawWeaponIcon, getIconSize } from './weapon-icons.js';
 import { getMousePosition } from './input.js';
 import { drawText } from './font.js';
 import { getNightProgress, getAssaultSize } from './night.js';
+import { settings } from './settings.js';
 
 
 // =============================================================================
@@ -39,13 +40,23 @@ function drawNightPanel(ctx, world, nightProgress) {
 
   const x = 4;
   const y = 4;
-  const width = 78;
+  const width = 88;
 
   panel(ctx, x, y, width, 21);
 
   drawText(ctx, `NIGHT ${world.day}`, x + 4, y + 3, {
     color: c.hudValue,
     bold: true,
+  });
+
+  // The exact time left until sunrise, as m:ss. It goes dawn-orange for the
+  // last stretch, matching the bar, so "almost there" is felt before it's read.
+  const secondsLeft = Math.max(0, Math.ceil(CONFIG.night.durationSeconds * (1 - nightProgress)));
+  const clock = `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}`;
+  drawText(ctx, clock, x + width - 4, y + 3, {
+    color: nightProgress > 0.75 ? c.hudNightBarDawn : c.hudValue,
+    bold: true,
+    align: 'right',
   });
 
   // Sunrise meter. It turns dawn-orange as it fills, so the colour tells you
@@ -75,32 +86,58 @@ function drawWallPanel(ctx, world) {
 
   const x = 4;
   const y = 27;
-  const width = 78;
+  const width = 88;
 
-  panel(ctx, x, y, width, 17);
+  panel(ctx, x, y, width, 19);
 
   const fraction = Math.max(0, barricade.health / barricade.maxHealth);
   const broken = barricade.isBroken;
+  const critical = broken || fraction < 0.3;
 
-  const color = broken || fraction < 0.3
+  const color = critical
     ? c.hudWallCritical
     : fraction < 0.6
       ? c.hudWallWarn
       : c.hudWallGood;
 
-  drawText(ctx, broken ? 'WALL DOWN' : 'BARRICADE', x + 4, y + 3, {
+  // Below 30% the whole plate throbs, because this is the one number that
+  // ends the night. Reduced-flashing mode keeps it solid instead of blinking.
+  const throb = critical && !settings.reducedFlashing && Math.floor(performance.now() / 280) % 2 === 0;
+  if (critical && !broken) {
+    ctx.fillStyle = throb ? color : c.hudEdge;
+    ctx.fillRect(x, y, 1, 19);
+    ctx.fillRect(x + width - 1, y, 1, 19);
+  }
+
+  drawText(ctx, broken ? 'WALL DOWN' : 'WALL', x + 4, y + 3, {
     color: broken ? c.hudWallCritical : c.hudLabel,
     bold: broken,
   });
 
+  // The percentage in words as well as colour, so it never depends on telling
+  // two similar hues apart.
+  drawText(ctx, broken ? '0%' : `${Math.ceil(fraction * 100)}%`, x + width - 4, y + 3, {
+    color,
+    bold: true,
+    align: 'right',
+  });
+
   const barX = x + 4;
-  const barY = y + 11;
+  const barY = y + 12;
   const barWidth = width - 8;
 
+  ctx.fillStyle = c.inkOutline;
+  ctx.fillRect(barX - 1, barY - 1, barWidth + 2, 6);
   ctx.fillStyle = c.hudNightBarTrack;
-  ctx.fillRect(barX, barY, barWidth, 3);
+  ctx.fillRect(barX, barY, barWidth, 4);
   ctx.fillStyle = color;
-  ctx.fillRect(barX, barY, Math.round(barWidth * fraction), 3);
+  ctx.fillRect(barX, barY, Math.round(barWidth * fraction), 4);
+
+  // Notches at the quarters make a bar easy to read as "about a third left".
+  ctx.fillStyle = c.inkOutline;
+  for (const mark of [0.25, 0.5, 0.75]) {
+    ctx.fillRect(barX + Math.round(barWidth * mark), barY, 1, 4);
+  }
 }
 
 // Top right: what tonight has been worth so far.
@@ -228,6 +265,14 @@ function drawAmmoReadout(ctx, world, right, baseY) {
   const color = rounds === 0 ? c.ammoEmpty : rounds <= lowThreshold ? c.ammoLow : c.ammoFull;
 
   if (weapon.magazineSize <= 20) {
+    // The exact count beside the ticks: ticks say "nearly empty" at a glance,
+    // the number says how many shots you can still afford.
+    drawText(ctx, `${rounds}`, right - 4 - weapon.magazineSize * 4, baseY + 1, {
+      color,
+      outlineColor: c.inkOutline,
+      bold: true,
+      align: 'right',
+    });
     for (let i = 0; i < weapon.magazineSize; i++) {
       const x = right - 3 - i * 4;
       ctx.fillStyle = c.inkOutline;
@@ -284,13 +329,28 @@ export function drawBossBar(ctx, boss) {
   const barWidth = 230;
   const barHeight = 7;
   const barX = Math.round((width - barWidth) / 2);
-  const barY = 14;
+  // Below the HUD panels, not between them: a 230px bar at the top used to
+  // slide under the night clock and the cash readout.
+  const barY = 56;
 
   drawText(ctx, CONFIG.boss.name, width / 2, barY - 9, {
     color: boss.enraged ? c.weakPointOpen : c.ammoFull,
     outlineColor: c.inkOutline,
     bold: true,
     align: 'center',
+  });
+
+  const healthPercent = Math.max(0, Math.ceil((boss.health / boss.maxHealth) * 100));
+  drawText(ctx, `${healthPercent}%`, barX, barY - 9, {
+    color: c.hudValue,
+    outlineColor: c.inkOutline,
+    bold: true,
+  });
+  drawText(ctx, boss.enraged ? 'PHASE 2' : 'PHASE 1', barX + barWidth, barY - 9, {
+    color: boss.enraged ? c.weakPointOpen : c.hudLabel,
+    outlineColor: c.inkOutline,
+    bold: true,
+    align: 'right',
   });
 
   ctx.fillStyle = c.bossBarEdge;

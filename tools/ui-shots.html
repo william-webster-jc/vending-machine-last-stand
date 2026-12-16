@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>ui shots</title>
+<body style="margin:0;background:#000"><canvas id="c" style="width:960px;height:648px;image-rendering:pixelated;display:block"></canvas>
+<script type="module">
+// Sets up one UI scene for screenshots:  ui-shots.html?scene=play|pause|options|controls|boss|critical|colorblind
+import { CONFIG } from '../src/config.js';
+import { drawScene } from '../src/render.js';
+import { createBoss } from '../src/entities/boss.js';
+import { initGame, updateGame, getWorld, getProfile, startShift, enterScreen } from '../src/game.js';
+import { setInputOverride } from '../src/input.js';
+import { createBotInput } from '../src/botinput.js';
+import { settings } from '../src/settings.js';
+import { applyPalette } from '../src/features/access.js';
+const scene = new URLSearchParams(location.search).get('scene') || 'play';
+const canvas = document.getElementById('c');
+canvas.width = CONFIG.screen.width; canvas.height = CONFIG.screen.height;
+const ctx = canvas.getContext('2d');
+const bot = createBotInput(); setInputOverride(bot);
+initGame();
+startShift();
+const frames = 60 * 12;
+bot.state.mouse.x = 250; bot.state.mouse.y = 140;
+for (let i = 0; i < frames; i++) {
+  const w = getWorld();
+  const t = w.scalpers.slice().sort((a, b) => a.x - b.x)[0];
+  if (t && i > 120) { bot.state.mouse.x = t.x; bot.state.mouse.y = t.y - 14; bot.state.fire = i % 20 < 10; }
+  if (i === 30) bot.state.move.x = 1; if (i === 60) bot.state.move.x = 0;
+  updateGame(1 / 60);
+}
+const w = getWorld();
+if (scene === 'boss') { w.boss = createBoss(3); w.boss.health = w.boss.maxHealth * 0.4; w.boss.enraged = true; settings.tutorialDone = true; }
+if (scene === 'critical') { w.barricade.health = w.barricade.maxHealth * 0.22; }
+if (scene === 'colorblind') { settings.colorblindPalette = true; applyPalette(true); w.barricade.health = w.barricade.maxHealth * 0.45; }
+if (scene === 'pause') { w.state = 'paused'; w.menuIndex = 0; }
+if (scene === 'options') { w.state = 'options'; w.menuIndex = 5; }
+if (scene === 'controls') enterScreen('access.controls');
+for (let i = 0; i < 3; i++) { if (scene !== 'pause' && scene !== 'options' && scene !== 'controls') updateGame(1/60); drawScene(ctx, getWorld(), 60); }
+document.title = 'ready';
+</script>

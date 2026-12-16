@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><body><pre id="r">RUNNING</pre>
+<script type="module">
+// Real-browser check of key remapping through the CONTROLS screen. Prints PASS/FAIL.
+import { initGame, updateGame, getWorld, enterScreen } from '../src/game.js';
+import { getPrimaryKey } from '../src/keybindings.js';
+import { isHeld } from '../src/input.js';
+const out = [];
+try {
+  initGame(); enterScreen('access.controls');
+  const key = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code }));
+  key('keydown', 'Enter'); key('keyup', 'Enter'); updateGame(1/60);   // select the row under the mouse (RELOAD), start listening
+  key('keydown', 'KeyJ'); key('keyup', 'KeyJ'); updateGame(1/60);     // the new key
+  out.push(getPrimaryKey('reload') === 'KeyJ' ? 'ok rebound' : 'FAIL not rebound: ' + getPrimaryKey('reload'));
+  key('keydown', 'KeyJ'); out.push(isHeld('reload') ? 'ok held' : 'FAIL not held'); key('keyup', 'KeyJ');
+  
+  key('keydown', 'Escape'); key('keyup', 'Escape'); updateGame(1/60);
+  out.push(getWorld().state === 'options' ? 'ok back to options' : 'FAIL state ' + getWorld().state);
+  out.push(localStorage.getItem('vmls.accessibility.v1') ? 'ok saved' : 'FAIL not saved');
+} catch (e) { out.push('FAIL ' + e.stack); }
+document.getElementById('r').textContent = out.join(' | ');
+</script>

@@ -101,7 +101,7 @@ export function getOptionsMenuItems() {
 }
 
 export function getOptionsMenuLayout(count) {
-  return { topY: 42, rowHeight: Math.min(16, Math.floor(100 / Math.max(1, count))) };
+  return { topY: 42, rowHeight: Math.min(16, Math.floor(122 / Math.max(1, count))) };
 }
 
 // Volume as a row of blocks rather than a number — you're setting a feeling,
