@@ -29,21 +29,34 @@ const alreadyLogged = new Set();
 
 // Each feature may ship default settings in `config`. They land in
 // CONFIG.features[<id>] so every tunable number still lives under CONFIG.
+//
+// This happens the first time anything asks for the feature list, NOT when this
+// file loads. Features import this file, and this file imports the feature
+// list, so doing it at load time only worked if the "right" file happened to be
+// loaded first (a circular import). Doing it lazily works from any starting file.
 CONFIG.features = CONFIG.features || {};
-for (const feature of FEATURES) {
-  if (feature.config) {
-    CONFIG.features[feature.id] = {
-      ...JSON.parse(JSON.stringify(feature.config)),
-      ...(CONFIG.features[feature.id] || {}),
-    };
+let configsMerged = false;
+
+function mergeFeatureConfigs() {
+  if (configsMerged) return;
+  configsMerged = true;
+  for (const feature of FEATURES) {
+    if (feature.config) {
+      CONFIG.features[feature.id] = {
+        ...JSON.parse(JSON.stringify(feature.config)),
+        ...(CONFIG.features[feature.id] || {}),
+      };
+    }
   }
 }
 
 export function getFeatures() {
+  mergeFeatureConfigs();
   return FEATURES;
 }
 
 export function featureConfig(id) {
+  mergeFeatureConfigs();
   return CONFIG.features[id];
 }
 
@@ -80,7 +93,7 @@ function call(feature, hookName, args) {
 }
 
 function eachWithHook(hookName) {
-  return FEATURES.filter((f) => typeof f[hookName] === 'function' && isActive(f));
+  return getFeatures().filter((f) => typeof f[hookName] === 'function' && isActive(f));
 }
 
 // "This happened." Returns nothing.
@@ -125,7 +138,7 @@ export function firstHook(hookName, ...args) {
 // A screen is { update(world, profile, dt), draw(ctx, world) } registered under
 // an id like 'perks.draft'. The game enters it with enterScreen('perks.draft').
 export function getScreen(screenId) {
-  for (const feature of FEATURES) {
+  for (const feature of getFeatures()) {
     if (feature.screens && feature.screens[screenId] && isActive(feature)) {
       return feature.screens[screenId];
     }
@@ -138,5 +151,5 @@ export function getScreen(screenId) {
 // world.fx[<id>] and profile.fx[<id>] rather than adding fields to the core.
 export function prepareScratch(target) {
   target.fx = {};
-  for (const feature of FEATURES) target.fx[feature.id] = {};
+  for (const feature of getFeatures()) target.fx[feature.id] = {};
 }

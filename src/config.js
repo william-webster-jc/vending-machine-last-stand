@@ -699,21 +699,21 @@ export const CONFIG = {
     //
     // They arrive as ONE CONTINUOUS ASSAULT, not as separate waves with rests
     // in between. A night is a wave. Night one is wave one.
-    assaultSizeOnNightOne: 80,
+    assaultSizeOnNightOne: 65,
 
-    // Added to the assault for every night you survive. Night three brings
-    // 140 of them.
-    assaultGrowthPerNight: 30,
+    // Added to the assault for every night you survive. Tuned down after the
+    // bot playtests found night two was a cliff (everyone died there).
+    assaultGrowthPerNight: 10,
 
     // How much denser the end of the night is than the start. At 3, the last
     // scalpers pour in three times as fast as the first ones trickled.
     //
     // This is the shape of the pressure: a manageable opening that builds
     // into something you're barely holding as the sun comes up.
-    pressureBuildUp: 3,
+    pressureBuildUp: 2.2,
 
     // Scalpers get faster every night.
-    speedGrowthPerNight: 0.08,
+    speedGrowthPerNight: 0.05,
 
     // How long the "NIGHT 3" banner stays up when a shift begins.
     nightBannerSeconds: 2.4,

@@ -83,7 +83,12 @@ function hitTheBoss(bullet, world) {
   if (!boss || boss.health <= 0) return false;
   if (!isOverlapping(bullet, getBossHitBox(boss))) return false;
 
-  const hitWeakPoint = isOverlapping(bullet, getWeakPointBox(boss));
+  // The chest plate sits deep inside the body box, and a bullet arriving from
+  // the side is stopped by the body's edge before it ever reaches the plate.
+  // So "was it at chest height?" decides it, not "did it reach the plate?".
+  // (The plate only counts while it's open, so the timing is still the skill.)
+  const weakBox = getWeakPointBox(boss);
+  const hitWeakPoint = bullet.y >= weakBox.top && bullet.y <= weakBox.bottom;
   damageBoss(boss, bullet.damage, hitWeakPoint);
 
   spawnHitSparks(world, bullet.x, bullet.y, getBulletAngle(bullet));
