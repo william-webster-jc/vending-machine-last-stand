@@ -11,3 +11,5 @@
 .vscode/
 notes-private/
 .claude/worktrees/
+# Bot harness scratch output (baseline.* in tools/sim/reports is committed on purpose)
+tools/sim/reports/latest*

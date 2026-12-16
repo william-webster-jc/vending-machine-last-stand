@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>play shot</title>
+<body style="margin:0;background:#000"><canvas id="c" style="width:100vw;image-rendering:pixelated"></canvas>
+<script type="module">
+// Plays the real game with a simple bot for a while, then stops so a screenshot catches a busy moment.
+// URL options: ?night=3&seconds=40&seed=5
+import { CONFIG } from '../src/config.js';
+import { drawScene } from '../src/render.js';
+import { initGame, updateGame, getWorld, startShift } from '../src/game.js';
+import { setInputOverride } from '../src/input.js';
+import { createBotInput } from '../src/botinput.js';
+import { setSeed } from '../src/rng.js';
+const q = new URLSearchParams(location.search);
+const canvas = document.getElementById('c');
+canvas.width = CONFIG.screen.width; canvas.height = CONFIG.screen.height;
+const ctx = canvas.getContext('2d');
+const bot = createBotInput(); setInputOverride(bot);
+setSeed(Number(q.get('seed') || 5));
+initGame(); startShift();
+const seconds = Number(q.get('seconds') || 30);
+for (let i = 0; i < seconds * 60; i++) {
+  const w = getWorld();
+  if (w.state.startsWith('feature:')) { bot.pressConfirm(); }
+  const t = w.scalpers && w.scalpers.slice().sort((a, b) => a.x - b.x)[0];
+  if (t) { bot.aimAt(t.x, t.y - 14); bot.state.fire = true; } else bot.state.fire = false;
+  updateGame(1 / 60);
+}
+drawScene(ctx, getWorld(), 60);
+</script>

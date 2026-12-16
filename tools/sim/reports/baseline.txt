@@ -1,0 +1,131 @@
+=== BOT PLAYTEST REPORT ===
+seeds/cell: 20   max nights: 12   difficulties: quiet, nightshift, blackfriday   skills: noob, average, pro
+speed: 180 careers, 22546 sim-seconds in 3.05s wall  =  7404x real time (444217 frames/s)
+
+--- OVERVIEW: nights cleared (mean / median / max)  |  night-1 clear  |  fun score ---
+quiet       noob      1.55 /  2 /  2   night1 100%   fun  33.6   boss defeat   0%   problems: 0 softlock, 0 thrown, 0 feature
+quiet       average   1.85 /  2 /  2   night1 100%   fun  34.8   boss defeat   0%   problems: 0 softlock, 0 thrown, 0 feature
+quiet       pro       2.00 /  2 /  2   night1 100%   fun    32   boss defeat   0%   problems: 0 softlock, 0 thrown, 0 feature
+nightshift  noob      1.00 /  1 /  1   night1 100%   fun    43   boss defeat   -    problems: 0 softlock, 0 thrown, 0 feature
+nightshift  average   1.00 /  1 /  1   night1 100%   fun  35.6   boss defeat   -    problems: 0 softlock, 0 thrown, 0 feature
+nightshift  pro       1.00 /  1 /  1   night1 100%   fun  36.6   boss defeat   -    problems: 0 softlock, 0 thrown, 0 feature
+blackfriday noob      0.00 /  0 /  0   night1   0%   fun  41.1   boss defeat   -    problems: 0 softlock, 0 thrown, 0 feature
+blackfriday average   0.00 /  0 /  0   night1   0%   fun  41.8   boss defeat   -    problems: 0 softlock, 0 thrown, 0 feature
+blackfriday pro       0.00 /  0 /  0   night1   0%   fun  38.8   boss defeat   -    problems: 0 softlock, 0 thrown, 0 feature
+
+=== QUIET / NOOB  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   48.7          288
+    2       20       11     55%          55%       97%   46.3          249
+    3       11        0      0%           0%       22%   18.9            0
+wall damage/night:  43% (cleared nights  34%); nights wall broke: 30
+pacing: idle   7%   panic  17%   close calls 10 ( 32% of cleared nights)
+fun proxy: score 33.6/100   tension(wall 20-60%)   4%   kills/min 36.5   comebacks/night 0.06
+weapon shots: pistol 98%  uzi 2%  shotgun 1%  grenades 0%
+weapon time : pistol 97%  shotgun 2%  uzi 1%  grenades 0%
+economy/career: earned 425  spent 239.2  left over 185.9   bought: weapon:shotgun x0.3, tech:turret x0.1, boots x0.2, hire x0.2, damage x0.3, ammobelt x0.2, firerate x0.2, reinforce x0.2, weapon:uzi x0.1, repair x0.1, weapon:grenades x0.1, tech:drone x0.1, tech:mines x0.1
+boss: 11 fights, 0 won (  0%), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":51,"night-survived":31,"shop":31}
+
+=== QUIET / AVERAGE  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   49.2          289
+    2       20       17     85%          85%       86%   53.9          281
+    3       17        0      0%           0%       91%   18.5            0
+wall damage/night:  57% (cleared nights  39%); nights wall broke: 32
+pacing: idle   9%   panic   9%   close calls 13 ( 35% of cleared nights)
+fun proxy: score 34.8/100   tension(wall 20-60%)   5%   kills/min 36.9   comebacks/night 0.04
+weapon shots: pistol 99%  shotgun 1%
+weapon time : pistol 97%  shotgun 3%
+economy/career: earned 528.7  spent 499.2  left over 29.5   bought: damage x1.1, reinforce x1, repair x1.6, firerate x1, boots x0.9, ammobelt x0.8, weapon:shotgun x0.3
+boss: 17 fights, 0 won (  0%), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":57,"night-survived":37,"shop":37}
+
+=== QUIET / PRO  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   47.1          283
+    2       20       20    100%         100%       44%   60.4          316
+    3       20        0      0%           0%      100%     17            0
+wall damage/night:  48% (cleared nights  22%); nights wall broke: 23
+pacing: idle   9%   panic   7%   close calls 3 (  8% of cleared nights)
+fun proxy: score 32/100   tension(wall 20-60%)   4%   kills/min 36.9   comebacks/night 0.05
+weapon shots: pistol 100%
+weapon time : pistol 100%
+economy/career: earned 599  spent 465  left over 134   bought: damage x2, firerate x2, repair x1, reinforce x1
+boss: 20 fights, 0 won (  0%), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":60,"night-survived":40,"shop":40}
+
+=== NIGHTSHIFT / NOOB  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%       36%   67.2          340
+    2       20        0      0%           0%       65%     30            0
+wall damage/night:  51% (cleared nights  36%); nights wall broke: 22
+pacing: idle   4%   panic  13%   close calls 2 ( 10% of cleared nights)
+fun proxy: score 43/100   tension(wall 20-60%)  13%   kills/min 47.5   comebacks/night 0.08
+weapon shots: pistol 100%  shotgun 0%
+weapon time : pistol 100%  shotgun 0%
+economy/career: earned 340.5  spent 158.5  left over 182   bought: weapon:shotgun x0.2, tech:turret x0.1, firerate x0.3, boots x0.2, ammobelt x0.1, damage x0.1, weapon:grenades x0.1, tech:drone x0.1, tech:mines x0.1, reinforce x0.1, hire x0.1, repair x0.1
+boss: 0 fights, 0 won (  - ), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":40,"night-survived":20,"shop":20}
+
+=== NIGHTSHIFT / AVERAGE  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        7%   69.7          351
+    2       20        0      0%           0%       97%   39.2            0
+wall damage/night:  52% (cleared nights   7%); nights wall broke: 20
+pacing: idle   4%   panic  10%   close calls 0 (  0% of cleared nights)
+fun proxy: score 35.6/100   tension(wall 20-60%)   3%   kills/min 51.2   comebacks/night 0.1
+weapon shots: pistol 100%
+weapon time : pistol 100%
+economy/career: earned 351.1  spent 329.1  left over 22   bought: repair x0.9, damage x1, reinforce x1, firerate x1, ammobelt x1, boots x1
+boss: 0 fights, 0 won (  - ), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":40,"night-survived":20,"shop":20}
+
+=== NIGHTSHIFT / PRO  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        2%   70.6          354
+    2       20        0      0%           0%      100%   55.8            0
+wall damage/night:  51% (cleared nights   2%); nights wall broke: 20
+pacing: idle   3%   panic  10%   close calls 0 (  0% of cleared nights)
+fun proxy: score 36.6/100   tension(wall 20-60%)   3%   kills/min 55.8   comebacks/night 0.18
+weapon shots: pistol 100%
+weapon time : pistol 100%
+economy/career: earned 353.5  spent 303.5  left over 50   bought: damage x2, firerate x1, reinforce x1, repair x1
+boss: 0 fights, 0 won (  - ), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":40,"night-survived":20,"shop":20}
+
+=== BLACKFRIDAY / NOOB  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20        0      0%           0%      100%   53.8            0
+wall damage/night: 100% (cleared nights   0%); nights wall broke: 20
+pacing: idle   2%   panic  21%   close calls 0 (  0% of cleared nights)
+fun proxy: score 41.1/100   tension(wall 20-60%)   6%   kills/min 56.9   comebacks/night 0.1
+weapon shots: pistol 100%
+weapon time : pistol 100%
+economy/career: earned 0  spent 0  left over 0   bought: nothing
+boss: 0 fights, 0 won (  - ), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":20}
+
+=== BLACKFRIDAY / AVERAGE  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20        0      0%           0%      100%   70.8            0
+wall damage/night: 100% (cleared nights   0%); nights wall broke: 20
+pacing: idle   2%   panic  20%   close calls 0 (  0% of cleared nights)
+fun proxy: score 41.8/100   tension(wall 20-60%)   6%   kills/min 64.8   comebacks/night 0.2
+weapon shots: pistol 100%
+weapon time : pistol 100%
+economy/career: earned 0  spent 0  left over 0   bought: nothing
+boss: 0 fights, 0 won (  - ), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":20}
+
+=== BLACKFRIDAY / PRO  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20        0      0%           0%      100%   77.2            0
+wall damage/night: 100% (cleared nights   0%); nights wall broke: 20
+pacing: idle   2%   panic  20%   close calls 0 (  0% of cleared nights)
+fun proxy: score 38.8/100   tension(wall 20-60%)   5%   kills/min 66.8   comebacks/night 0.1
+weapon shots: pistol 100%
+weapon time : pistol 100%
+economy/career: earned 0  spent 0  left over 0   bought: nothing
+boss: 0 fights, 0 won (  - ), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":20}
