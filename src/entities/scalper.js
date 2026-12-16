@@ -15,7 +15,7 @@
 
 import { CONFIG } from '../config.js';
 import { random } from '../rng.js';
-import { runHook, reduceHook } from '../features/registry.js';
+import { runHook, reduceHook, firstHook } from '../features/registry.js';
 import { addShake, spawnDeathBurst, spawnSplinters } from '../juice.js';
 import { damageBarricade } from './barricade.js';
 import { playScalperDown, playBarricadeHit, playBarricadeBreak } from '../audio.js';
@@ -104,8 +104,14 @@ export function spawnScalper(world, speedMultiplier = 1, forcedTypeId = null) {
 
     x: CONFIG.screen.width + spawnMargin,
     y: walkTopY + random() * (walkBottomY - walkTopY),
-    width: Math.round(width * type.sizeScale),
-    height: Math.round(height * type.sizeScale),
+    // A type may state its exact body size (the enemies feature does, because
+    // its sprites are not the 18x36 hoodie shape); otherwise scale the default.
+    width: type.width || Math.round(width * type.sizeScale),
+    height: type.height || Math.round(height * type.sizeScale),
+
+    // How far off the floor the body is (drones, vaulting thieves). The
+    // shadow stays on the floor; the hit box rises with the body.
+    lift: 0,
     speed: ownSpeed * speedMultiplier,
     health,
     maxHealth: health,
@@ -216,6 +222,10 @@ function updateOneScalper(scalper, world, deltaSeconds) {
   if (scalper.hitFlash > 0) scalper.hitFlash -= deltaSeconds;
   applyKnockback(scalper, deltaSeconds);
 
+  // A feature may take over a scalper's whole turn (return true) or just
+  // tweak it before the normal behaviour runs (return anything else).
+  if (firstHook('updateScalper', scalper, world, deltaSeconds) === true) return;
+
   switch (scalper.state) {
     case SCALPER_STATE.APPROACHING:
       approachBarricade(scalper, world, deltaSeconds);
@@ -303,7 +313,7 @@ function headForMachine(scalper, deltaSeconds) {
 
 // A spot on the floor in front of the machine — spread across its face and
 // scattered forward, so the crowd fills the space rather than forming a line.
-function pickSpotInFrontOfMachine() {
+export function pickSpotInFrontOfMachine() {
   const machine = CONFIG.machine;
 
   return {
@@ -335,7 +345,7 @@ export function isInFrontOfMachine(scalper) {
 // The machine is solid, so anyone still level with it stops at its flank and
 // has to keep coming forward before they can round the corner to the front.
 // That's exactly the rule the guard plays by.
-function walkToward(scalper, target, deltaSeconds) {
+export function walkToward(scalper, target, deltaSeconds) {
   const toTargetX = target.x - scalper.x;
   const toTargetY = target.y - scalper.y;
   const distance = Math.hypot(toTargetX, toTargetY);
@@ -391,8 +401,8 @@ export function getScalperHitBox(scalper) {
   return {
     left: scalper.x - halfWidth,
     right: scalper.x + halfWidth,
-    top: scalper.y - scalper.height,
-    bottom: scalper.y,
+    top: scalper.y - scalper.height - (scalper.lift || 0),
+    bottom: scalper.y - (scalper.lift || 0),
   };
 }
 
