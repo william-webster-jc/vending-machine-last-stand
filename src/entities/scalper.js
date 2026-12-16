@@ -18,6 +18,7 @@ import { random } from '../rng.js';
 import { runHook, reduceHook, firstHook } from '../features/registry.js';
 import { addShake, spawnDeathBurst, spawnSplinters } from '../juice.js';
 import { damageBarricade } from './barricade.js';
+import { addCorpse, corpseFromScalper } from './corpses.js';
 import { playScalperDown, playBarricadeHit, playBarricadeBreak } from '../audio.js';
 
 export const SCALPER_STATE = {
@@ -157,6 +158,7 @@ export function updateScalpers(world, deltaSeconds) {
 
     if (scalper.health <= 0) {
       spawnDeathBurst(world, scalper.x, scalper.y);
+      addCorpse(world, corpseFromScalper(scalper));
       addShake(world, CONFIG.juice.shakeOnScalperDeath);
       playScalperDown();
 

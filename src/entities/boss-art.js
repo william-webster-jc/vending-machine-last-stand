@@ -1,113 +1,57 @@
 // =============================================================================
-// boss-art.js — what THE RESELLER looks like.
+// boss-art.js — chooses which picture of THE RESELLER to show.
 //
-// Drawn in a 20x34 sprite space and scaled up, same trick as the scalpers.
-//
-// The important job here isn't the figure — it's the WEAK POINT. It has to be
-// obviously shut most of the time and obviously open during a wind-up, from
-// across a busy screen, with no text. That's the whole fight.
+// The pictures are in boss-sprites.js. What matters here is the TELEGRAPH:
+//   shut    chest is a dull steel slot; he strides or chews the wall
+//   open    he rears back, coat flung wide, chest BLAZING with halo and stolen
+//           packs — impossible to miss from across the screen
+//   dizzy   staggered: on his knees, X-ed out eyes, chest still open
+// The weak point is drawn dead-centre in the sprite, which is where boss.js
+// puts its hitbox, so "shoot the glow" is literally true.
 // =============================================================================
 
-import { CONFIG } from '../config.js';
+import { drawSprite } from '../sprites.js';
 import { drawFootShadow } from '../pixel.js';
-import { BOSS_STATE, isWeakPointOpen, getSpriteSize } from './boss.js';
+import { BOSS_STATE } from './boss.js';
+import './boss-sprites.js';
+
+const SPRITE_ID = 'boss-reseller';
+const WALK_FRAMES = ['walk0', 'walk1', 'walk2', 'walk3'];
+
+export function chooseBossFrame(boss) {
+  switch (boss.state) {
+    case BOSS_STATE.WINDING_UP:
+      return Math.floor(boss.stateTimer * 9) % 2 === 0 ? 'windup0' : 'windup1';
+    case BOSS_STATE.STAGGERED:
+      return Math.floor(boss.stateTimer * 4) % 2 === 0 ? 'stagger0' : 'stagger1';
+    case BOSS_STATE.CHARGING:
+      return 'charge';
+    case BOSS_STATE.SLAMMING:
+      return 'slam';
+    case BOSS_STATE.ATTACKING:
+      return Math.floor(boss.stateTimer * 3) % 2 === 0 ? 'attack0' : 'attack1';
+    default:
+      // Footsteps are tied to distance walked, so his feet never skate.
+      return WALK_FRAMES[Math.floor(boss.x / 7) & 3];
+  }
+}
 
 export function drawBoss(ctx, boss) {
-  const c = CONFIG.colors;
-  const sprite = getSpriteSize();
-  const scale = boss.width / sprite.width;
+  drawFootShadow(ctx, boss.x, boss.y, Math.round(boss.width * 0.85));
 
-  const left = Math.round(boss.x - boss.width / 2);
-  const top = Math.round(boss.y - boss.height);
+  const frame = chooseBossFrame(boss);
+  const flash = boss.hitFlash > 0;
 
-  // Winding up, he rears BACK — leaning away, which is the silhouette cue
-  // that something is coming even before you spot the glow.
-  const lean = boss.state === BOSS_STATE.WINDING_UP ? 3 : 0;
-  const crouch = boss.state === BOSS_STATE.STAGGERED ? 6 : 0;
+  // Shaking with rage while winding up, and enraged ones twitch all the time.
+  const shake = boss.state === BOSS_STATE.WINDING_UP || boss.enraged
+    ? (Math.floor(boss.stateTimer * 30) % 2 === 0 ? 1 : 0)
+    : 0;
 
-  const put = (x, y, w, h, color) => {
-    ctx.fillStyle = color;
-    ctx.fillRect(
-      left + Math.round((x + lean) * scale),
-      top + Math.round((y + crouch) * scale),
-      Math.max(1, Math.round(w * scale)),
-      Math.max(1, Math.round(h * scale)),
-    );
-  };
+  drawSprite(ctx, SPRITE_ID, frame, boss.x + shake, boss.y, { flash });
 
-  const flashing = boss.hitFlash > 0;
-  const paint = (color) => (flashing ? '#ffffff' : color);
-
-  drawFootShadow(ctx, boss.x, boss.y, Math.round(24 * scale));
-
-  drawLegs(put, paint);
-  drawCase(put, paint);
-  drawCoat(put, paint);
-  drawWeakPoint(put, boss);
-  drawHead(put, paint, boss);
-}
-
-function drawLegs(put, paint) {
-  const c = CONFIG.colors;
-
-  put(4, 25, 4, 7, paint(c.bossCoatDark));
-  put(12, 25, 4, 7, paint(c.bossCoatDark));
-  put(3, 32, 6, 2, paint(c.scalperShoe));
-  put(11, 32, 6, 2, paint(c.scalperShoe));
-}
-
-// A briefcase in the trailing hand. Sells 'reseller' in one object.
-function drawCase(put, paint) {
-  const c = CONFIG.colors;
-
-  put(16, 18, 6, 7, paint(c.bossCase));
-  put(16, 20, 6, 1, paint(c.bossCoatDark));
-  put(18, 16, 2, 2, paint(c.bossCoatDark));
-}
-
-function drawCoat(put, paint) {
-  const c = CONFIG.colors;
-
-  // Long coat over plated shoulders.
-  put(2, 11, 16, 15, paint(c.bossCoat));
-  put(2, 11, 16, 2, paint(c.bossPlateDark));
-  put(1, 12, 4, 6, paint(c.bossPlate));
-  put(15, 12, 4, 6, paint(c.bossPlate));
-  put(2, 24, 16, 2, paint(c.bossCoatDark));
-
-  // Forward arm, reaching for your barricade.
-  put(-2, 15, 5, 4, paint(c.bossCoat));
-  put(-4, 15, 3, 4, paint(c.bossSkin));
-}
-
-// The chest plate. Shut it's a dull dark slot; open it's a bright glowing
-// target with a ring around it. Deliberately the loudest thing on screen.
-function drawWeakPoint(put, boss) {
-  const c = CONFIG.colors;
-  const open = isWeakPointOpen(boss);
-
-  if (!open) {
-    put(7, 15, 6, 4, c.weakPointIdle);
-    put(7, 15, 6, 1, c.bossPlateDark);
-    return;
-  }
-
-  put(6, 14, 8, 6, c.weakPointGlow);
-  put(7, 15, 6, 4, c.weakPointOpen);
-  put(8, 16, 4, 2, c.weakPointGlow);
-}
-
-function drawHead(put, paint, boss) {
-  const c = CONFIG.colors;
-
-  put(6, 3, 8, 8, paint(c.bossSkin));
-
-  // Slicked hair and shades. No cap — he's management.
-  put(5, 1, 10, 3, paint(c.bossCoatDark));
-  put(5, 5, 9, 2, paint(c.bossShades));
-
-  // Face down while staggered.
-  if (boss.state === BOSS_STATE.STAGGERED) {
-    put(6, 8, 8, 2, paint(c.bossCoatDark));
+  // Enraged: a pulsing red wash over the whole figure.
+  if (boss.enraged && !flash) {
+    const pulse = 0.12 + 0.1 * Math.sin(boss.stateTimer * 10);
+    drawSprite(ctx, SPRITE_ID, frame, boss.x + shake, boss.y, { flash: '#ff2040', alpha: pulse });
   }
 }

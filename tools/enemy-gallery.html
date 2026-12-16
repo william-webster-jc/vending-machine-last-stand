@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>enemy gallery</title>
+<body style="background:#1c1a26;margin:0"><canvas id="c"></canvas>
+<script type="module">
+// Contact sheet: every frame of every scalper/boss sprite, scaled up, one row per sprite.
+// Use:  node tools/browser.mjs shot out.png --page tools/enemy-gallery.html?prefix=scalper-shopper --size 1400x700
+import '../src/entities/scalper-art.js';
+import '../src/entities/boss-art.js';
+import { listSprites, drawSprite } from '../src/sprites.js';
+const prefix = new URLSearchParams(location.search).get('prefix') || '';
+const scale = Number(new URLSearchParams(location.search).get('scale') || 3);
+const list = listSprites().filter((s) => s.id.startsWith(prefix));
+const cell = (s) => ({ w: (s.width + 4) * scale, h: (s.height + 12) * scale });
+const canvas = document.getElementById('c');
+const rowH = list.map((s) => cell(s).h);
+canvas.width = 2000; canvas.height = rowH.reduce((a, b) => a + b, 0) + 10;
+const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#3a3448'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.font = '10px monospace';
+let y = 0;
+list.forEach((s, i) => {
+  const c = cell(s); let x = 4;
+  ctx.fillStyle = '#fff'; ctx.fillText(s.id, 4, y + 10);
+  for (const f of s.frames) {
+    ctx.fillStyle = '#4a4460'; ctx.fillRect(x, y + 14, c.w - 4, c.h - 16);
+    ctx.fillStyle = '#9ad'; ctx.fillText(f, x + 2, y + 24);
+    drawSprite(ctx, s.id, f, x + (c.w - 4) / 2, y + c.h - 4 * scale, { scale });
+    x += c.w; if (x > 2000 - c.w) break;
+  }
+  y += c.h;
+});
+document.title = 'ready';
+</script>

@@ -119,6 +119,9 @@ export function createWorld(profile) {
     // Every scalper on the floor right now.
     scalpers: [],
 
+    // Death animations still playing (pure decoration; see corpses.js).
+    corpses: [],
+
     // Running tally of how many you've put down tonight.
     scalpersStopped: 0,
 
