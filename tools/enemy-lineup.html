@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>enemy lineup</title>
+<body style="margin:0;background:#000"><canvas id="c" width="320" height="216" style="width:960px;height:648px;image-rendering:pixelated"></canvas><pre id="r" style="color:#0f0;margin:0"></pre>
+<script type="module">
+// Drops every scalper type in a row on the real floor, for eyeballing the art.
+import { CONFIG } from '../src/config.js';
+import { drawScene } from '../src/render.js';
+import { initGame, updateGame, getWorld, startShift } from '../src/game.js';
+import { spawnScalper } from '../src/entities/scalper.js';
+import { featureErrors } from '../src/features/registry.js';
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+initGame(); startShift();
+const world = getWorld();
+for (let i = 0; i < 20; i++) updateGame(1 / 60);
+const play = location.search.includes('play');
+world.scalpers.length = 0;
+const ids = CONFIG.scalperTypes.map((t) => t.id);
+ids.forEach((id, i) => {
+  const s = spawnScalper(world, 1, id);
+  s.x = 20 + (i % 5) * 62 + 30; s.y = 120 + Math.floor(i / 5) * 48 + 20;
+  s.speed = 0; s.state = 'at-machine'; s.fx.enemies && (s.fx.enemies.phase = 'none');
+});
+if (play) {
+  // Live mode: let them loose and run 5 seconds so you see them acting.
+  world.scalpers.length = 0;
+  for (const id of ['cutter', 'drone', 'thief', 'ram', 'medic', 'kid', 'shopper', 'shopper']) spawnScalper(world, 1, id);
+  world.scalpers.forEach((s, i) => { s.x = 215 + (i % 3) * 22; s.y = 120 + i * 10; });
+  const dead = world.scalpers[6]; dead.health = 0;
+  for (let i = 0; i < 60 * 5; i++) updateGame(1 / 60);
+} else world.scalpers.forEach((s) => { s.lift = s.typeId === 'drone' ? 12 : 0; });
+drawScene(ctx, world, 60);
+document.getElementById('r').textContent = ids.join(' ') + ' errors:' + featureErrors.length;
+</script>

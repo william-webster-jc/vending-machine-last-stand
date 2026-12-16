@@ -17,7 +17,7 @@ import { drawBullets } from './entities/bullet.js';
 import { drawGrenades, drawExplosions } from './entities/grenade.js';
 import { getShakeOffset, drawParticles } from './juice.js';
 import { GAME_STATE, getFeatureScreenId } from './world.js';
-import { runHook, collectHook, getScreen, featureErrors } from './features/registry.js';
+import { runHook, collectHook, firstHook, getScreen, featureErrors } from './features/registry.js';
 import { getNightProgress } from './night.js';
 import { drawBackWall, drawFloor, drawDawnWash } from './environment-art.js';
 import { drawHud, drawWeaponBar, drawBossBar, drawNightBanner, drawDebugReadout, drawCrosshair } from './hud.js';
@@ -149,7 +149,7 @@ function drawCharacters(ctx, world) {
   }
 
   for (const scalper of world.scalpers) {
-    everyone.push({ y: scalper.y, draw: () => drawScalper(ctx, scalper) });
+    everyone.push({ y: scalper.y, draw: () => { if (firstHook('drawScalper', ctx, scalper) !== true) drawScalper(ctx, scalper); } });
   }
 
   // Features can add their own depth-sorted things: { y, draw() }.
