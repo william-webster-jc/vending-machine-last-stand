@@ -11,14 +11,14 @@
 
 import { CONFIG } from './config.js';
 import { wakeAudio } from './audio.js';
+import { isRebindable, getKeys } from './keybindings.js';
+import { createGamepadState, stepGamepad, readSnapshot } from './gamepad.js';
 
 // Each action lists every key that triggers it, so WASD and the arrow keys both
 // work without the rest of the game needing to care which one you used.
 const KEY_BINDINGS = {
-  moveLeft: ['KeyA', 'ArrowLeft'],
-  moveRight: ['KeyD', 'ArrowRight'],
-  moveUp: ['KeyW', 'ArrowUp'],
-  moveDown: ['KeyS', 'ArrowDown'],
+  // Movement and reload are remappable, so their keys come from keybindings.js
+  // (see keysFor below). They are not listed here.
 
   // Menu confirm.
   confirm: ['Enter', 'NumpadEnter', 'Space'],
@@ -31,14 +31,27 @@ const KEY_BINDINGS = {
   menuRight: ['ArrowRight', 'KeyD'],
   back: ['Escape'],
 
-  // Manual reload. You rarely need it, because running dry reloads for you,
-  // but topping up during a lull is the mark of someone who's paying attention.
-  reload: ['KeyR'],
-
   // Opens the developer panel, when developer mode is switched on. F1 is what
   // the game tells you to press; backtick also works for anyone used to it.
   devPanel: ['Backquote', 'F1'],
 };
+
+// The keys for an action, honouring any remapping the player has done.
+function keysFor(action) {
+  return isRebindable(action) ? getKeys(action) : KEY_BINDINGS[action] || [];
+}
+
+// While the controls screen is waiting for "press the new key", the very next
+// keypress belongs to it and must not also walk the guard or press confirm.
+let keyCaptureCallback = null;
+
+export function beginKeyCapture(callback) {
+  keyCaptureCallback = callback;
+}
+
+export function isCapturingKey() {
+  return keyCaptureCallback !== null;
+}
 
 // Every key currently being held down, by its physical position on the keyboard.
 const heldKeys = new Set();
@@ -106,6 +119,14 @@ if (HAS_WINDOW) window.addEventListener('keydown', (event) => {
   // the page, so this is the earliest honest moment to start the audio.
   wakeAudio();
 
+  if (keyCaptureCallback) {
+    const callback = keyCaptureCallback;
+    keyCaptureCallback = null;
+    event.preventDefault();
+    callback(event.code);
+    return;
+  }
+
   if (KEYS_TO_SWALLOW.has(event.code)) {
     event.preventDefault();
   }
@@ -118,15 +139,15 @@ if (HAS_WINDOW) window.addEventListener('keydown', (event) => {
     if (digit >= 1 && digit <= 9) pendingDigits.push(digit);
   }
 
-  if (KEY_BINDINGS.confirm.includes(event.code)) {
+  if (keysFor('confirm').includes(event.code)) {
     confirmPresses += 1;
   }
 
-  if (KEY_BINDINGS.reload.includes(event.code)) {
+  if (keysFor('reload').includes(event.code)) {
     reloadPresses += 1;
   }
 
-  if (KEY_BINDINGS.devPanel.includes(event.code)) {
+  if (keysFor('devPanel').includes(event.code)) {
     devPanelPresses += 1;
     event.preventDefault();
   }
@@ -134,7 +155,7 @@ if (HAS_WINDOW) window.addEventListener('keydown', (event) => {
   // Menus need the MOMENT a key goes down, so they're queued up here rather
   // than read from the held-keys set.
   for (const action of MENU_ACTIONS) {
-    if (KEY_BINDINGS[action].includes(event.code)) {
+    if (keysFor(action).includes(event.code)) {
       pendingMenuActions.push(action);
     }
   }
@@ -154,8 +175,7 @@ if (HAS_WINDOW) window.addEventListener('blur', () => {
 // Ask whether an action is being held right now, e.g. isHeld('moveLeft').
 export function isHeld(action) {
   if (fromOverride('isHeld')) return override.isHeld(action);
-  const keys = KEY_BINDINGS[action];
-  if (!keys) return false;
+  const keys = keysFor(action);
 
   return keys.some((key) => heldKeys.has(key));
 }
@@ -171,6 +191,10 @@ export function getMoveDirection() {
   if (isHeld('moveRight')) x += 1;
   if (isHeld('moveUp')) y -= 1;
   if (isHeld('moveDown')) y += 1;
+
+  // A controller stick adds to the keyboard rather than replacing it, so
+  // plugging one in never takes anything away.
+  if (padFrame && x === 0 && y === 0) return { x: padFrame.move.x, y: padFrame.move.y };
 
   return { x, y };
 }
@@ -221,6 +245,9 @@ export function attachMouseTo(canvas) {
 }
 
 function updateMousePosition(canvas, event) {
+  // Moving the mouse hands aiming back to it.
+  padAimActive = false;
+
   // How big the canvas currently is on your actual screen.
   const bounds = canvas.getBoundingClientRect();
 
@@ -236,12 +263,58 @@ function updateMousePosition(canvas, event) {
 
 export function getMousePosition() {
   if (fromOverride('getMousePosition')) return override.getMousePosition();
-  return mouse;
+  return padAimActive ? padCursor : mouse;
 }
 
 export function isFireHeld() {
   if (fromOverride('isFireHeld')) return override.isFireHeld();
-  return mouse.isDown;
+  return mouse.isDown || Boolean(padFrame && padFrame.fire);
+}
+
+// =============================================================================
+// GAMEPAD
+//
+// Once a frame the game calls pollGamepad(). The right stick places the
+// crosshair on a ring around the guard (a stick has no "position", only a
+// direction, so the crosshair sits that far out in the direction you push).
+// Button presses are fed into the same queues the keyboard uses, so every menu
+// works with a controller without knowing one exists.
+// =============================================================================
+
+const PAD_AIM_DISTANCE = 80;
+const padState = createGamepadState();
+let padFrame = null;
+let padAimActive = false;
+const padCursor = { x: CONFIG.screen.width / 2, y: CONFIG.screen.height / 2, isDown: false };
+
+// `anchor` is where aiming is measured from (the guard's shoulder). Returns
+// the one-shot events the caller has to act on itself: weapon switching.
+// `snapshot` lets tests supply a pretend controller.
+export function pollGamepad(deltaSeconds, anchor, snapshot) {
+  padFrame = stepGamepad(padState, snapshot === undefined ? readSnapshot() : snapshot, deltaSeconds);
+  const events = padFrame.events;
+
+  if (events.anyPress) anyPressSinceLastCheck = true;
+  confirmPresses += events.confirm;
+  reloadPresses += events.reload;
+  for (let i = 0; i < events.back; i++) pendingMenuActions.push('back');
+  pendingMenuActions.push(...events.menu);
+
+  if (padFrame.aim && anchor) {
+    padAimActive = true;
+    padCursor.x = Math.max(0, Math.min(CONFIG.screen.width, anchor.x + padFrame.aim.x * PAD_AIM_DISTANCE));
+    padCursor.y = Math.max(0, Math.min(CONFIG.screen.height, anchor.y + padFrame.aim.y * PAD_AIM_DISTANCE));
+  }
+  return events;
+}
+
+export function isGamepadConnected() {
+  return padState.connected;
+}
+
+// Used for weapon cycling from a controller: acts as if a number key was hit.
+export function queueDigit(digit) {
+  pendingDigits.push(digit);
 }
 
 // =============================================================================

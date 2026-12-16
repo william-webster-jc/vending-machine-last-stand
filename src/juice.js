@@ -11,6 +11,7 @@
 // =============================================================================
 
 import { CONFIG } from './config.js';
+import { settings } from './settings.js';
 
 export function createJuice() {
   return {
@@ -32,7 +33,11 @@ export function addShake(world, amount) {
 // How far to shove the whole picture this frame. A fresh random offset every
 // frame is what reads as a rattle rather than a slide.
 export function getShakeOffset(world) {
-  const shake = world.juice.shake;
+  // The player's screen-shake slider (and reduced-flashing mode, which
+  // also calms the shake) scales everything. Set up by features/access.js.
+  const comfort = (settings.shakeScale === undefined ? 1 : settings.shakeScale)
+    * (settings.reducedFlashing ? 0.4 : 1);
+  const shake = world.juice.shake * comfort;
   if (shake <= 0.05) return { x: 0, y: 0 };
 
   return {
