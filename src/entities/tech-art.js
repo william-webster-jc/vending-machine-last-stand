@@ -10,6 +10,8 @@
 import { CONFIG } from '../config.js';
 import { drawPixelLine } from '../pixel.js';
 
+const INK = '#12101a';
+
 export function drawTech(ctx, world) {
   drawMines(ctx, world);
   drawTurrets(ctx, world);
@@ -17,40 +19,67 @@ export function drawTech(ctx, world) {
   drawMineBlasts(ctx, world);
 }
 
-// Squat housings bolted along the top of the wall, with a barrel that tracks
-// whatever they're shooting at.
+// Sentry guns clamped to the wall: a steel base plate, a domed housing with a
+// glowing green eye, and a twin barrel that swings to track its target. A
+// little ammo belt hangs off the back so it reads as a GUN, not a lump.
 function drawTurrets(ctx, world) {
   const c = CONFIG.colors;
+  const blink = Math.floor(Date.now() / 300) % 2 === 0;
 
   for (const turret of world.tech.turrets) {
     const x = Math.round(turret.x);
     const y = Math.round(turret.y);
-
-    // Mount.
-    ctx.fillStyle = c.turretBodyDark;
-    ctx.fillRect(x - 5, y - 3, 10, 7);
-    ctx.fillStyle = c.turretBody;
-    ctx.fillRect(x - 4, y - 2, 8, 5);
-
-    // Barrel, pointing wherever it's aiming.
     const aimX = Math.cos(turret.aimAngle);
     const aimY = Math.sin(turret.aimAngle);
 
-    drawPixelLine(
-      ctx,
-      { x: turret.x, y: turret.y },
-      { x: turret.x + aimX * 9, y: turret.y + aimY * 9 },
-      c.turretBarrel,
-    );
+    // Base plate bolted to the pallets.
+    ctx.fillStyle = INK;
+    ctx.fillRect(x - 7, y - 1, 14, 6);
+    ctx.fillStyle = c.turretBodyDark;
+    ctx.fillRect(x - 6, y, 12, 4);
+    ctx.fillStyle = '#c8cedc';
+    ctx.fillRect(x - 5, y + 1, 1, 1);
+    ctx.fillRect(x + 4, y + 1, 1, 1);
 
-    // Housing highlight.
+    // Twin barrels (two lines, nudged apart), drawn under the dome.
+    const nudgeX = -aimY * 1.6;
+    const nudgeY = aimX * 1.6;
+    for (const sign of [-1, 1]) {
+      drawPixelLine(
+        ctx,
+        { x: turret.x + nudgeX * sign, y: turret.y - 2 + nudgeY * sign },
+        { x: turret.x + nudgeX * sign + aimX * 11, y: turret.y - 2 + nudgeY * sign + aimY * 11 },
+        sign < 0 ? c.turretBarrel : '#9aa4bc',
+      );
+    }
+    // Muzzle brake.
+    ctx.fillStyle = INK;
+    ctx.fillRect(Math.round(turret.x + aimX * 11) - 1, Math.round(turret.y - 2 + aimY * 11) - 1, 2, 2);
+
+    // Dome housing.
+    ctx.fillStyle = INK;
+    ctx.fillRect(x - 5, y - 6, 10, 7);
+    ctx.fillRect(x - 3, y - 7, 6, 1);
+    ctx.fillStyle = c.turretBody;
+    ctx.fillRect(x - 4, y - 5, 8, 5);
+    ctx.fillRect(x - 2, y - 6, 4, 1);
     ctx.fillStyle = c.turretBarrel;
-    ctx.fillRect(x - 3, y - 2, 6, 1);
+    ctx.fillRect(x - 3, y - 5, 3, 1);
+
+    // The eye: a glowing slit that blinks, so you can see it's awake.
+    ctx.fillStyle = blink ? '#5fe0b0' : '#2a7a5a';
+    ctx.fillRect(x - 1, y - 3, 4, 1);
+
+    // Ammo belt dangling behind.
+    ctx.fillStyle = '#d8b04a';
+    ctx.fillRect(x - 7, y + 4, 1, 1);
+    ctx.fillRect(x - 8, y + 5, 1, 1);
+    ctx.fillRect(x - 7, y + 6, 1, 1);
   }
 }
 
-// A dark puck with a blinking light. The blink is the whole design: a mine
-// you can't see is a mine that feels unfair when it goes off.
+// A round pressure plate wrapped in hazard stripes, with a light on top. The
+// blink is the whole design: a mine you can't see feels unfair when it goes off.
 function drawMines(ctx, world) {
   const c = CONFIG.colors;
 
@@ -59,20 +88,30 @@ function drawMines(ctx, world) {
     const y = Math.round(mine.y);
 
     ctx.fillStyle = c.floorContactShadow;
-    ctx.fillRect(x - 4, y, 8, 2);
+    ctx.fillRect(x - 5, y, 10, 2);
 
+    // Disc: ink outline, dark red body, yellow hazard band round the middle.
+    ctx.fillStyle = INK;
+    ctx.fillRect(x - 5, y - 3, 10, 4);
+    ctx.fillRect(x - 3, y - 4, 6, 1);
     ctx.fillStyle = c.mineBody;
-    ctx.fillRect(x - 3, y - 3, 7, 4);
-    ctx.fillStyle = c.turretBodyDark;
-    ctx.fillRect(x - 3, y - 1, 7, 1);
+    ctx.fillRect(x - 4, y - 3, 8, 3);
+    ctx.fillRect(x - 2, y - 4, 4, 1);
+    ctx.fillStyle = '#f2c230';
+    for (let i = -4; i < 4; i += 2) ctx.fillRect(x + i, y - 1, 1, 1);
+    ctx.fillStyle = '#9a4a4a';
+    ctx.fillRect(x - 3, y - 3, 2, 1);
 
     // Armed mines blink slowly. A triggered one blinks fast, which is your
     // half-second of warning to get clear.
     const rate = mine.armed ? 1 : 6;
     const lit = Math.sin(mine.blinkPhase * rate) > 0;
-
     ctx.fillStyle = lit ? c.mineLight : c.mineLightDim;
-    ctx.fillRect(x - 1, y - 5, 2, 2);
+    ctx.fillRect(x - 1, y - 6, 2, 2);
+    if (lit) {
+      ctx.fillStyle = 'rgba(255,90,74,0.25)';
+      ctx.fillRect(x - 3, y - 8, 6, 5);
+    }
   }
 }
 
@@ -92,8 +131,9 @@ function drawMineBlasts(ctx, world) {
   }
 }
 
-// A small quadcopter bobbing behind the wall, with a repair beam down to it
-// whenever it's actually working.
+// A little repair drone: a rounded blue body with a big friendly camera eye,
+// spinning rotors and a welding arm. When it is mending the wall it shoots a
+// dotted beam down to it and throws sparks.
 function drawDrone(ctx, world) {
   const drone = world.tech.drone;
   if (!drone) return;
@@ -103,7 +143,6 @@ function drawDrone(ctx, world) {
   const x = Math.round(drone.x);
   const y = Math.round(drone.y + bob);
 
-  // The beam, only while it has something to mend.
   const barricade = world.barricade;
   const working = !barricade.isBroken && barricade.health < barricade.maxHealth;
 
@@ -111,23 +150,45 @@ function drawDrone(ctx, world) {
     ctx.fillStyle = c.droneBeam;
     for (let step = 0; step < 10; step++) {
       if (step % 2 === 0) continue;
-      ctx.fillRect(x + 4 + step, y + 2 + step, 2, 1);
+      ctx.fillRect(x + 5 + step, y + 3 + step, 2, 1);
+    }
+    // Weld sparks at the end of the arm.
+    if (Math.floor(drone.driftPhase * 12) % 2 === 0) {
+      ctx.fillStyle = '#fff4a0';
+      ctx.fillRect(x + 15, y + 13, 2, 2);
     }
   }
 
-  // Body.
-  ctx.fillStyle = c.droneBodyDark;
-  ctx.fillRect(x - 4, y - 2, 9, 5);
-  ctx.fillStyle = c.droneBody;
-  ctx.fillRect(x - 3, y - 1, 7, 3);
-
-  // A lit eye, so you can tell it apart from a floating box.
-  ctx.fillStyle = c.droneBeam;
-  ctx.fillRect(x + 2, y, 2, 1);
-
-  // Rotors, flickering between two poses so they look like they're spinning.
-  ctx.fillStyle = c.droneRotor;
+  // Rotor arms and spinning blades; the blades alternate width to look spun.
   const spin = Math.floor(drone.driftPhase * 9) % 2 === 0;
-  ctx.fillRect(x - 6, y - 3, spin ? 5 : 3, 1);
-  ctx.fillRect(x + 2, y - 3, spin ? 5 : 3, 1);
+  ctx.fillStyle = INK;
+  ctx.fillRect(x - 7, y - 3, 3, 2);
+  ctx.fillRect(x + 4, y - 3, 3, 2);
+  ctx.fillStyle = c.droneRotor;
+  ctx.fillRect(x - (spin ? 8 : 7), y - 4, spin ? 6 : 4, 1);
+  ctx.fillRect(x + (spin ? 3 : 4), y - 4, spin ? 6 : 4, 1);
+
+  // Body: outline, shell, belly shadow.
+  ctx.fillStyle = INK;
+  ctx.fillRect(x - 5, y - 2, 11, 7);
+  ctx.fillRect(x - 4, y - 3, 9, 1);
+  ctx.fillRect(x - 4, y + 5, 9, 1);
+  ctx.fillStyle = c.droneBody;
+  ctx.fillRect(x - 4, y - 2, 9, 6);
+  ctx.fillRect(x - 3, y - 3, 7, 1);
+  ctx.fillStyle = c.droneBodyDark;
+  ctx.fillRect(x - 4, y + 3, 9, 1);
+  ctx.fillStyle = '#8ac4e8';
+  ctx.fillRect(x - 3, y - 2, 3, 1);
+
+  // Camera eye: white lens, bright pupil looking toward the wall.
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(x - 1, y - 1, 4, 3);
+  ctx.fillStyle = c.droneBeam;
+  ctx.fillRect(x + 1, y, 2, 2);
+
+  // Welding arm.
+  ctx.fillStyle = INK;
+  ctx.fillRect(x + 4, y + 3, 3, 1);
+  ctx.fillRect(x + 6, y + 3, 1, 3);
 }
