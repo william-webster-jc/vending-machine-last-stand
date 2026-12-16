@@ -1092,7 +1092,7 @@ export const CONFIG = {
   // Set showDebug to false to hide the corner readouts.
   // ---------------------------------------------------------------------------
   debug: {
-    showDebug: true,
+    showDebug: false,
     fpsSampleSeconds: 0.5,
     buildLabel: 'WEAPONS + RELOAD',
 
