@@ -401,8 +401,10 @@ export function getScalperHitBox(scalper) {
 // the big one is the easy shot and the small one isn't.
 export function getScalperHeadBox(scalper) {
   const body = getScalperHitBox(scalper);
-  const headHeight = scalper.height * 0.35;
-  const headInset = scalper.width * 0.2;
+  // headScale lets a feature (the BIG HEADS mutator) enlarge the target.
+  const headScale = scalper.headScale || 1;
+  const headHeight = scalper.height * 0.35 * headScale;
+  const headInset = scalper.width * 0.2 / headScale;
 
   return {
     left: body.left + headInset,

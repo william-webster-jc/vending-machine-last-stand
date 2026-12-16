@@ -111,6 +111,9 @@ export function drawScene(ctx, world, fps) {
   if (CONFIG.debug.showDebug && world.state === GAME_STATE.PLAYING) {
     drawDebugReadout(ctx, world, fps);
   }
+
+  // Always last, so pop-ups (achievement toasts) sit above every screen.
+  runHook('onDrawOverlay', ctx, world);
 }
 
 // A full-screen screen owned by a feature. If it throws, the failure is
