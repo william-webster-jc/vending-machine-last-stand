@@ -11,7 +11,7 @@ Config tunables live in `src/config.js`. Engine (`src/game.js`) has no browser d
 
 ## Art direction
 DOOM x Plants-vs-Zombies. Dark store, hard silhouettes, olive-green marine-style guard, enemies readable by
-silhouette and prop. Screen is 320x216 logical px, scaled by whole numbers.
+silhouette and prop. Screen is 384x216 logical px, scaled by whole numbers.
 **Collectible creatures ("GLIMMERBEASTS")**: monster-collector vibe in the spirit of the genre (like Palworld
 vs. Pokemon: same appeal, clearly different designs). GO WILD: invent strange, funny, over-the-top original
 creatures. HARD RULES: no real franchise characters, names, signature silhouettes or colour schemes, no red/white
