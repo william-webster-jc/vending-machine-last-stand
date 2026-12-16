@@ -21,6 +21,7 @@ import { settings } from './settings.js';
 
 let context = null;
 let masterGain = null;
+let musicGain = null;
 let noiseBuffer = null;
 
 // Wake the audio up. Safe to call as often as you like — it only does
@@ -32,6 +33,9 @@ export function wakeAudio() {
     return;
   }
 
+  // Node (the bot players and tools/check.mjs) has no `window` and no sound
+  // card. Every sound function below quietly does nothing in that case.
+  if (typeof window === 'undefined') return;
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) return;
 
@@ -40,7 +44,48 @@ export function wakeAudio() {
   masterGain.gain.value = settings.volume;
   masterGain.connect(context.destination);
 
+  // Music gets its own volume knob, sitting between the music and the master.
+  musicGain = context.createGain();
+  musicGain.gain.value = musicLevel();
+  musicGain.connect(masterGain);
+
   noiseBuffer = makeNoiseBuffer();
+}
+
+// -----------------------------------------------------------------------------
+// MUSIC VOLUME + HANDLES FOR THE MUSIC ENGINE
+// -----------------------------------------------------------------------------
+
+// Music volume lives on `settings` next to the main volume, 0 to 1. It is
+// created here (not in settings.js) so this feature stays self-contained.
+if (settings.musicVolume === undefined) settings.musicVolume = 0.6;
+
+// Music sits underneath the effects, otherwise a busy night drowns the guns.
+const MUSIC_HEADROOM = 0.55;
+function musicLevel() {
+  return settings.musicVolume * MUSIC_HEADROOM;
+}
+
+export function setMusicVolume(value) {
+  settings.musicVolume = Math.min(1, Math.max(0, Math.round(value * 10) / 10));
+  if (musicGain) musicGain.gain.value = musicLevel();
+}
+
+export function getAudioContext() {
+  return context;
+}
+export function getMusicOutput() {
+  return musicGain;
+}
+export function getSfxOutput() {
+  return masterGain;
+}
+export function getNoiseBuffer() {
+  return noiseBuffer;
+}
+// True only when sound can actually come out right now (browser unlocked it).
+export function isAudioRunning() {
+  return context !== null && context.state === 'running' && settings.volume > 0;
 }
 
 export function setVolume(value) {
@@ -70,7 +115,7 @@ function makeNoiseBuffer() {
 // -----------------------------------------------------------------------------
 
 // A pitch that slides from one frequency to another while fading out.
-function tone({ from, to, seconds, volume = 0.3, shape = 'square', delay = 0 }) {
+export function tone({ from, to, seconds, volume = 0.3, shape = 'square', delay = 0 }) {
   if (!canPlay()) return;
 
   const start = context.currentTime + delay;
@@ -95,7 +140,7 @@ function tone({ from, to, seconds, volume = 0.3, shape = 'square', delay = 0 }) 
 
 // A burst of static, shaped by a filter. This is where the body of a gunshot
 // comes from — the bang, as opposed to the crack.
-function noise({
+export function noise({
   seconds,
   volume = 0.3,
   filterFrom = 4000,
@@ -129,7 +174,7 @@ function noise({
 
 // A little random wobble on pitch. Without it, an uzi firing eighteen rounds a
 // second sounds like one long buzz instead of eighteen shots.
-function jitter(amount = 0.12) {
+export function jitter(amount = 0.12) {
   return 1 + (Math.random() - 0.5) * 2 * amount;
 }
 
