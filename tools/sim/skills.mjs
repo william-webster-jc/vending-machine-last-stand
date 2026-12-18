@@ -57,6 +57,51 @@ export const SKILLS = {
     shopping: 'optimal',
     skipsRepairChance: 0,
   },
+
+  // ---- HUMAN-LIKE TIER -------------------------------------------------------
+  // These two do what real players do and the crude bots never did: walk the
+  // guard to loot, aim at heads, use Q/E/F, buy traps, draft perks by merit.
+  human: {
+    thinkSeconds: 0.16,
+    aimSpeed: 800,
+    aimErrorPixels: 2.5,
+    leadFactor: 0.85,
+    fireTolerancePixels: 6,
+    reloadWhenCalmBelow: 0.6,
+    swapsWeapons: true,
+    smartWeaponChoice: true,
+    usesBossWeakPoint: 0.85,
+    targeting: 'threat',
+    shopping: 'human',
+    skipsRepairChance: 0.05,
+    // --- new human behaviours ---
+    humanLike: true,
+    headAim: 'armored',        // 'never' | 'armored' | 'always'
+    lootReach: 95,             // only notices loot this close (px); undefined = whole strip
+    lootMinScore: 1.2,         // ignores crumbs not worth the walk
+    perkPolicy: 'human',       // noisy scoring; 'expert' = clean scoring
+    abilities: { repairBelow: 0.4, alarmBelow: 0.3, alarmCrowd: 7, saleClump: 5 },
+  },
+  expert: {
+    thinkSeconds: 0.08,
+    aimSpeed: 1400,
+    aimErrorPixels: 1.2,
+    leadFactor: 1,
+    fireTolerancePixels: 4,
+    reloadWhenCalmBelow: 0.7,
+    swapsWeapons: true,
+    smartWeaponChoice: true,
+    usesBossWeakPoint: 1,
+    targeting: 'threat',
+    shopping: 'expert',
+    skipsRepairChance: 0,
+    humanLike: true,
+    headAim: 'always',
+    lootReach: undefined,
+    lootMinScore: 0.8,
+    perkPolicy: 'expert',
+    abilities: { repairBelow: 0.55, alarmBelow: 0.4, alarmCrowd: 5, saleClump: 4 },
+  },
 };
 
-export const SKILL_ORDER = ['noob', 'average', 'pro'];
+export const SKILL_ORDER = ['noob', 'average', 'pro', 'human', 'expert'];

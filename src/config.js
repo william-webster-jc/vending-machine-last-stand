@@ -182,7 +182,7 @@ export const CONFIG = {
 
     // Scalpers get tougher every night: night 2 takes 4 bullets, night 3
     // takes 5, and so on. Buying HEAVIER ROUNDS is what claws that back.
-    extraBulletsPerNight: 1,
+    extraBulletsPerNight: 1.15,
 
     // Each scalper gets its own walking speed somewhere in this range, in
     // pixels per second. A WIDE range is what makes a crowd read as a crowd:
@@ -309,14 +309,14 @@ export const CONFIG = {
       magazineSize: 6,
       reloadSeconds: 1.9,
       fireIntervalSeconds: 0.62,
-      damage: 8,
+      damage: 9,
       pelletsPerShot: 6,
       spreadDegrees: 18,
       bulletSpeed: 370,
       autoFire: false,
-      cost: 220,
+      cost: 190,
       kind: 'gun',
-      reserveAmmo: 30,
+      reserveAmmo: 48,
     },
     {
       id: 'uzi',
@@ -330,9 +330,9 @@ export const CONFIG = {
       spreadDegrees: 11,
       bulletSpeed: 460,
       autoFire: true,
-      cost: 260,
+      cost: 220,
       kind: 'gun',
-      reserveAmmo: 160,
+      reserveAmmo: 240,
     },
     {
       id: 'grenades',
@@ -345,9 +345,9 @@ export const CONFIG = {
       pelletsPerShot: 1,
       spreadDegrees: 0,
       autoFire: false,
-      cost: 300,
+      cost: 260,
       kind: 'grenade',
-      reserveAmmo: 6,
+      reserveAmmo: 9,
 
       // Grenade-only. It's lobbed rather than fired, so it travels at a
       // throwable pace, arcs through the air, and goes off on a fuse.
@@ -371,9 +371,9 @@ export const CONFIG = {
       spreadDegrees: 0,
       bulletSpeed: 780,
       autoFire: false,
-      cost: 420,
+      cost: 360,
       kind: 'gun',
-      reserveAmmo: 12,
+      reserveAmmo: 16,
 
       // How many scalpers one shot can pass through before it stops.
       pierceCount: 6,
@@ -703,7 +703,7 @@ export const CONFIG = {
 
     // Added to the assault for every night you survive. Tuned down after the
     // bot playtests found night two was a cliff (everyone died there).
-    assaultGrowthPerNight: 10,
+    assaultGrowthPerNight: 12,
 
     // How much denser the end of the night is than the start. At 3, the last
     // scalpers pour in three times as fast as the first ones trickled.
@@ -712,8 +712,9 @@ export const CONFIG = {
     // into something you're barely holding as the sun comes up.
     pressureBuildUp: 2.2,
 
-    // Scalpers get faster every night.
-    speedGrowthPerNight: 0.05,
+    // Scalpers get faster every night. (0.05 -> 0.095 in the human-bot pass:
+    // players who loot and use abilities were never running out of road.)
+    speedGrowthPerNight: 0.095,
 
     // How long the "NIGHT 3" banner stays up when a shift begins.
     nightBannerSeconds: 2.4,
@@ -760,9 +761,9 @@ export const CONFIG = {
         id: 'quiet',
         name: 'QUIET SHIFT',
         blurb: 'FEWER, SLOWER, STURDIER WALL',
-        assaultScale: 0.65,
-        speedScale: 0.85,
-        wallScale: 1.35,
+        assaultScale: 0.8,
+        speedScale: 0.9,
+        wallScale: 1.25,
       },
       {
         id: 'nightshift',
@@ -776,9 +777,9 @@ export const CONFIG = {
         id: 'blackfriday',
         name: 'BLACK FRIDAY',
         blurb: 'MORE, FASTER, WEAKER WALL',
-        assaultScale: 1.45,
-        speedScale: 1.15,
-        wallScale: 0.8,
+        assaultScale: 1.2,
+        speedScale: 1.08,
+        wallScale: 0.95,
       },
     ],
   },
@@ -977,13 +978,13 @@ export const CONFIG = {
       name: 'TRIP MINES',
       blurb: 'LAID IN THE APPROACH',
       maxLevel: 4,
-      baseCost: 160,
-      costGrowth: 110,
+      baseCost: 120,
+      costGrowth: 80,
 
       // How many are laid at the start of each night, per level.
       perLevel: 2,
 
-      damage: 42,
+      damage: 55,
       blastRadius: 30,
       triggerRadius: 9,
 
