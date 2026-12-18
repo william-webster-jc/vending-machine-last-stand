@@ -23,7 +23,7 @@ import { collectHook } from './features/registry.js';
 export function getTitleMenu() {
   return [
     { id: 'start', label: 'START SHIFT' },
-    { id: 'instructions', label: 'INSTRUCTIONS' },
+    { id: 'guide', label: 'GAME GUIDE' },
     { id: 'options', label: 'OPTIONS' },
     ...collectHook('titleMenuItems'),
   ];
@@ -40,8 +40,10 @@ export function getTitleMenuLayout(count) {
 // PAUSE
 // -----------------------------------------------------------------------------
 
-export const PAUSE_MENU = ['RESUME SHIFT', 'OPTIONS', 'ABANDON SHIFT'];
-export const PAUSE_MENU_TOP_Y = 104;
+export const PAUSE_MENU = ['RESUME SHIFT', 'OPTIONS', 'GAME GUIDE', 'ABANDON SHIFT'];
+export const PAUSE_MENU_TOP_Y = 102;
+// Four rows now, so they sit a little tighter to clear the warning text below.
+export const PAUSE_MENU_ROW_HEIGHT = 13;
 
 // -----------------------------------------------------------------------------
 // DEVELOPER PANEL

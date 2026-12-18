@@ -27,6 +27,7 @@ import {
   getDevRowBox,
   PAUSE_MENU,
   PAUSE_MENU_TOP_Y,
+  PAUSE_MENU_ROW_HEIGHT,
   getTitleMenu,
   getTitleMenuLayout,
   getOptionsMenuItems,
@@ -269,7 +270,7 @@ function pauseShift() {
 // Nothing in the world updates while paused, so the shift is exactly where you
 // left it.
 function updatePaused() {
-  const { chosen, wentBack } = runMenu(PAUSE_MENU.length, PAUSE_MENU_TOP_Y);
+  const { chosen, wentBack } = runMenu(PAUSE_MENU.length, PAUSE_MENU_TOP_Y, undefined, PAUSE_MENU_ROW_HEIGHT);
 
   if (wentBack) {
     resumeShift();
@@ -282,6 +283,9 @@ function updatePaused() {
     world.optionsCameFrom = GAME_STATE.PAUSED;
     goToMenu(GAME_STATE.OPTIONS);
   } else if (chosen === 2) {
+    // The guide is a feature screen; when it closes we land back on pause.
+    queueScreens(['guide.book'], GAME_STATE.PAUSED);
+  } else if (chosen === 3) {
     // Walking out mid-shift earns nothing — no payslip, no cash, career over.
     returnToTitle();
   }
@@ -308,8 +312,8 @@ function updateTitle() {
   const item = items[chosen];
   if (item.id === 'start') {
     startFreshCareer();
-  } else if (item.id === 'instructions') {
-    goToMenu(GAME_STATE.INSTRUCTIONS);
+  } else if (item.id === 'guide') {
+    queueScreens(['guide.book'], 'title');
   } else if (item.id === 'options') {
     world.optionsCameFrom = GAME_STATE.TITLE;
     goToMenu(GAME_STATE.OPTIONS);
