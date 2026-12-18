@@ -49,6 +49,16 @@ const VOICES = {
   arp: { shape: 'square', volume: 0.045, release: 0.8, cutoff: 1400 },
   // A distorted-guitar-ish sawtooth. Short release so fast chugging stays tight.
   riff: { shape: 'sawtooth', volume: 0.07, release: 0.7, cutoff: 1100 },
+  // A pure sine sub-bass: you feel it more than hear it, and it has no bite at all.
+  sub: { shape: 'sine', volume: 0.26, release: 0.95, cutoff: 220 },
+  // Palm-muted low guitar chug. Short, heavy, and filtered hard below the "itchy" zone.
+  chug: { shape: 'sawtooth', volume: 0.10, release: 0.5, cutoff: 800 },
+  // Bouncy arcade bass: a saw cut down to the low mids so it bounces without buzzing.
+  bounce: { shape: 'sawtooth', volume: 0.12, release: 0.55, cutoff: 600 },
+  // Chiptune lead: a short, plucky square, kept under 1.5 kHz so it is cheerful, not piercing.
+  chip: { shape: 'square', volume: 0.065, release: 0.65, cutoff: 1400 },
+  // Dark synth-brass for the big payoff melody.
+  horn: { shape: 'sawtooth', volume: 0.06, release: 1.0, cutoff: 900 },
 };
 
 // A master "brightness" knob. 1 = as written above, 0.5 = much rounder and darker,
@@ -58,12 +68,14 @@ let brightness = 1;
 export function setMusicBrightness(value) { brightness = Math.min(2, Math.max(0.3, value)); }
 export function getMusicBrightness() { return brightness; }
 
-function playPitched(bus, voice, frequency, start, seconds, volumeScale = 1, shapeOverride = null) {
+function playPitched(bus, voice, frequency, start, seconds, volumeScale = 1, shapeOverride = null, detuneCents = 0) {
   const context = getAudioContext();
   const oscillator = context.createOscillator();
   const gain = context.createGain();
   oscillator.type = shapeOverride || voice.shape;
   oscillator.frequency.setValueAtTime(frequency, start);
+  // Detuning is how two copies of one note become a thick, "wide" industrial chug.
+  if (detuneCents && oscillator.detune) oscillator.detune.setValueAtTime(detuneCents, start);
   const peak = voice.volume * volumeScale;
   // Quick attack then fade: a note that starts instantly clicks.
   gain.gain.setValueAtTime(0.0001, start);
@@ -79,6 +91,22 @@ function playPitched(bus, voice, frequency, start, seconds, volumeScale = 1, sha
   gain.connect(bus);
   oscillator.start(start);
   oscillator.stop(start + seconds * voice.release + 0.03);
+}
+
+// A falling sine "thump": the body of toms and the deep impact booms.
+function playThump(bus, start, fromHz, toHz, volume, seconds) {
+  const context = getAudioContext();
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(fromHz, start);
+  oscillator.frequency.exponentialRampToValueAtTime(toHz, start + seconds * 0.8);
+  gain.gain.setValueAtTime(volume, start);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + seconds);
+  oscillator.connect(gain);
+  gain.connect(bus);
+  oscillator.start(start);
+  oscillator.stop(start + seconds + 0.03);
 }
 
 // Drums are static through a filter (hats, snare) or a falling pitch (kick).
@@ -98,6 +126,11 @@ function playDrum(bus, kind, start) {
     oscillator.stop(start + 0.2);
     return;
   }
+  // t = low tom, i = big impact boom, x = industrial hit (dull metal clank + thump).
+  // All low-passed: weight, not sizzle.
+  if (kind === 't') { playThump(bus, start, 150, 70, 0.3, 0.22); return; }
+  if (kind === 'i') { playThump(bus, start, 85, 28, 0.42, 0.75); }
+  if (kind === 'x') { playThump(bus, start, 95, 45, 0.3, 0.2); }
   const noiseBuffer = getNoiseBuffer();
   if (!noiseBuffer) return;
   const source = context.createBufferSource();
@@ -108,6 +141,8 @@ function playDrum(bus, kind, start) {
     c: { type: 'bandpass', frequency: 4200, volume: 0.07, seconds: 0.5 },
     h: { type: 'bandpass', frequency: 5200, volume: 0.05, seconds: 0.03 },
     o: { type: 'bandpass', frequency: 4600, volume: 0.06, seconds: 0.14 },
+    x: { type: 'lowpass', frequency: 1500, volume: 0.2, seconds: 0.2 },
+    i: { type: 'lowpass', frequency: 700, volume: 0.22, seconds: 0.8 },
   };
   const drum = settingsByKind[kind];
   if (!drum) return;
@@ -130,7 +165,7 @@ function holdLength(tokens, index) {
   return length;
 }
 
-function scheduleStep(bus, track, stepIndex, stepSeconds, intensity, danger) {
+function scheduleStep(bus, drumBus, track, stepIndex, stepSeconds, intensity, danger) {
   const bar = Math.floor(stepIndex / STEPS_PER_BAR);
   const stepInBar = stepIndex % STEPS_PER_BAR;
   const start = current.nextTime;
@@ -144,7 +179,13 @@ function scheduleStep(bus, track, stepIndex, stepSeconds, intensity, danger) {
     if (!token || token === '.' || token === '-') continue;
 
     if (layer.voice === 'drums') {
-      playDrum(bus, token, start);
+      // Sidechain-style ducking: every kick briefly dips the pitched layers so the
+      // kick punches through instead of everything piling up (also saves headroom).
+      if (token === 'k' && track.duck) {
+        current.duck.gain.setValueAtTime(1 - track.duck, start);
+        current.duck.gain.linearRampToValueAtTime(1, start + 0.12);
+      }
+      playDrum(drumBus, token, start);
       continue;
     }
     const frequency = noteToFrequency(token);
@@ -153,7 +194,14 @@ function scheduleStep(bus, track, stepIndex, stepSeconds, intensity, danger) {
     const seconds = holdLength(tokens, stepInBar) * stepSeconds * (layer.voice === 'arp' ? 0.9 : 0.95);
     const octaveMultiplier = layer.octaveUp ? 2 : 1;
     const scale = layer.octaveUp ? 0.5 : 1;
-    playPitched(bus, voice, frequency * octaveMultiplier, start, seconds, scale, layer.heavy ? 'sawtooth' : null);
+    const shape = layer.heavy ? 'sawtooth' : null;
+    if (layer.detune) {
+      // Two slightly out-of-tune copies; each is quieter so the pair isn't louder.
+      playPitched(bus, voice, frequency * octaveMultiplier, start, seconds, scale * 0.65, shape, -layer.detune);
+      playPitched(bus, voice, frequency * octaveMultiplier, start, seconds, scale * 0.65, shape, layer.detune);
+    } else {
+      playPitched(bus, voice, frequency * octaveMultiplier, start, seconds, scale, shape);
+    }
     // A power chord is the note plus the note a fifth above it.
     if (layer.fifth) playPitched(bus, voice, frequency * octaveMultiplier * 1.5, start, seconds, scale * 0.8, null);
   }
@@ -177,7 +225,19 @@ function startTrack(trackId) {
   bus.gain.setValueAtTime(0.0001, context.currentTime);
   bus.gain.setTargetAtTime(1, context.currentTime, FADE_SECONDS / 3);
   bus.connect(getMusicOutput());
-  current = { id: trackId, track, bus, step: 0, nextTime: context.currentTime + 0.06, finished: false };
+  // Signal path: pitched layers -> duck -> compressor -> bus; drums skip the duck.
+  // The compressor is a safety net: it squashes peaks so many layers can't clip.
+  const duck = context.createGain();
+  let mix = bus;
+  if (context.createDynamicsCompressor) {
+    const compressor = context.createDynamicsCompressor();
+    compressor.threshold.value = -16; compressor.knee.value = 14; compressor.ratio.value = 4;
+    compressor.attack.value = 0.004; compressor.release.value = 0.18;
+    compressor.connect(bus);
+    mix = compressor;
+  }
+  duck.connect(mix);
+  current = { id: trackId, track, bus, duck, mix, step: 0, nextTime: context.currentTime + 0.06, finished: false };
 }
 
 export function getCurrentTrackId() {
@@ -224,7 +284,7 @@ export function updateMusic(deltaSeconds, mood) {
       if (!track.loop) { current.finished = true; return; }
       current.step = 0;
     }
-    scheduleStep(current.bus, track, current.step, stepSeconds, smoothIntensity, mood.danger);
+    scheduleStep(current.duck, current.mix, track, current.step, stepSeconds, smoothIntensity, mood.danger);
     current.step++;
     current.nextTime += stepSeconds;
   }

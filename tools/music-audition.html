@@ -25,8 +25,8 @@
 <label>Intensity (a night starts around 0.30 and climbs to 1.00 at sunrise): <input id="intensity" type="range" min="0" max="1" step="0.05" value="0.3"> <b id="iv">0.30</b></label>
 <label><input id="danger" type="checkbox"> Wall almost gone (adds the siren)</label>
 <div class="row" style="margin-top:12px">
-  <button data-track="night">NIGHT<small>the main shooting music</small></button>
-  <button data-track="boss">BOSS: THE RESELLER<small>everything at once</small></button>
+  <button data-track="night">NIGHT<small>chiptune-meets-metal: catchy hook, bouncy bass, builds to sunrise</small></button>
+  <button data-track="boss">BOSS: THE RESELLER<small>faster, nastier arcade-metal</small></button>
 </div>
 <div class="row"><button class="stop" id="stop">STOP</button></div>
 
@@ -35,7 +35,7 @@ import { wakeAudio } from '../src/audio.js';
 import { updateMusic, stopMusic, setMusicBrightness } from '../src/music-engine.js';
 import { TITLE_OPTION_IDS, TITLE_OPTION_NAMES } from '../src/music-metal.js';
 
-const blurbs = { 'title-a': 'mid-tempo gallop, classic opening-riff feel', 'title-b': 'slow, huge, menacing', 'title-c': 'full thrash, fast double-kick', 'title-d': 'heroic metal, soaring lead' };
+const blurbs = { 'title-doom': 'NEW DEFAULT: industrial metal, low stop-start chugs, sub-bass, slow build, big payoff (~29s)', 'title-a': 'mid-tempo gallop, classic opening-riff feel', 'title-b': 'slow, huge, menacing', 'title-c': 'full thrash, fast double-kick', 'title-d': 'heroic metal, soaring lead' };
 let track = null;
 const titles = document.getElementById('titles');
 for (const id of TITLE_OPTION_IDS) {

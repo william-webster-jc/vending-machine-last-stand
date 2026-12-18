@@ -16,8 +16,9 @@ const node = (extra = {}) => ({ connect() {}, disconnect() {}, start() {}, stop(
 class FakeContext {
   constructor() { this.currentTime = 1; this.sampleRate = 8000; this.state = 'running'; this.destination = node(); }
   createGain() { return node({ gain: param() }); }
-  createOscillator() { const o = node({ frequency: param(), type: 'square' }); o.start = (t) => log.oscillators.push({ t, type: o.type }); return o; }
+  createOscillator() { const o = node({ frequency: param(), detune: param(), type: 'square' }); o.start = (t) => log.oscillators.push({ t, type: o.type }); return o; }
   createBufferSource() { const s = node({ playbackRate: { value: 1 }, buffer: null }); s.start = () => { log.noises++; }; return s; }
+  createDynamicsCompressor() { return node({ threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }); }
   createBiquadFilter() { return node({ frequency: param(), type: 'lowpass' }); }
   createBuffer(c, len) { return { getChannelData: () => new Float32Array(len) }; }
   resume() {}
@@ -35,7 +36,9 @@ engine.updateMusic(0.016, { trackId: 'night', intensity: 1, danger: false, ducke
 check(engine.getCurrentTrackId() === null, 'music engine idle without audio');
 
 // ---- song data sanity ----
-const { TRACKS } = await load('src/music-tracks.js');
+const { TRACKS: BASE_TRACKS } = await load('src/music-tracks.js');
+const { METAL_TRACKS } = await load('src/music-metal.js');
+const TRACKS = { ...BASE_TRACKS, ...METAL_TRACKS };
 let badSteps = 0;
 for (const track of Object.values(TRACKS)) {
   for (const layer of track.layers) {
@@ -43,13 +46,14 @@ for (const track of Object.values(TRACKS)) {
       const tokens = bar.split(' ');
       if (tokens.length !== 16) { badSteps++; console.error(`  ${track.id}/${layer.name} bar ${i}: ${tokens.length} steps`); }
       for (const t of tokens) {
-        const valid = t === '.' || t === '-' || (layer.voice === 'drums' ? /^[ksho]$/.test(t) : engine.noteToFrequency(t) !== null);
+        const valid = t === '.' || t === '-' || (layer.voice === 'drums' ? /^[kshocxit]$/.test(t) : engine.noteToFrequency(t) !== null);
         if (!valid) { badSteps++; console.error(`  ${track.id}/${layer.name} bad token "${t}"`); }
       }
     });
   }
 }
 check(badSteps === 0, 'every bar has 16 valid steps');
+check(Boolean(TRACKS['title-doom']) && TRACKS['title-doom'].bars === 16 && TRACKS['title-doom'].layers.every((l) => l.pattern.length === 16), 'title-doom is 16 bars on every layer');
 
 // ---- run the engine on the fake device ----
 globalThis.window = { AudioContext: FakeContext };
