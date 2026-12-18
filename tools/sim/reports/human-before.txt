@@ -1,0 +1,367 @@
+=== BOT PLAYTEST REPORT ===
+seeds/cell: 20   max nights: 20   difficulties: quiet, nightshift, blackfriday   skills: noob, average, pro, human, expert
+speed: 300 careers, 136475 sim-seconds in 67s wall  =  2037x real time (122214 frames/s)
+
+--- OVERVIEW: nights cleared (mean / median / max)  |  night-1 clear  |  fun score ---
+quiet       noob      2.20 /  2 /  5   night1 100%   fun  36.9   boss defeat  29%   problems: 0 softlock, 0 thrown, 0 feature
+quiet       average   3.70 /  3 / 13   night1 100%   fun  37.2   boss defeat  82%   problems: 0 softlock, 0 thrown, 0 feature
+quiet       pro       4.30 /  3 / 18   night1 100%   fun  37.4   boss defeat  86%   problems: 0 softlock, 0 thrown, 0 feature
+quiet       human    14.20 / 20 / 20   night1 100%   fun    32   boss defeat  98%   problems: 0 softlock, 0 thrown, 0 feature
+quiet       expert   17.00 / 20 / 20   night1 100%   fun  30.9   boss defeat  99%   problems: 0 softlock, 0 thrown, 0 feature
+nightshift  noob      1.40 /  1 /  4   night1 100%   fun  36.2   boss defeat  17%   problems: 0 softlock, 0 thrown, 0 feature
+nightshift  average   1.90 /  2 /  3   night1 100%   fun  36.7   boss defeat  29%   problems: 0 softlock, 0 thrown, 0 feature
+nightshift  pro       2.25 /  2 /  7   night1 100%   fun  37.2   boss defeat  72%   problems: 0 softlock, 0 thrown, 0 feature
+nightshift  human    10.15 /  4 / 20   night1 100%   fun  32.6   boss defeat  97%   problems: 0 softlock, 0 thrown, 0 feature
+nightshift  expert   11.55 / 13 / 20   night1 100%   fun  31.7   boss defeat 100%   problems: 0 softlock, 0 thrown, 0 feature
+blackfriday noob      0.80 /  1 /  1   night1  80%   fun  37.9   boss defeat   -    problems: 0 softlock, 0 thrown, 0 feature
+blackfriday average   1.25 /  1 /  2   night1 100%   fun  42.3   boss defeat   0%   problems: 0 softlock, 0 thrown, 0 feature
+blackfriday pro       1.40 /  1 /  3   night1 100%   fun  42.4   boss defeat  33%   problems: 0 softlock, 0 thrown, 0 feature
+blackfriday human     2.25 /  2 /  3   night1 100%   fun  39.7   boss defeat  89%   problems: 0 softlock, 0 thrown, 0 feature
+blackfriday expert    3.45 /  2 / 17   night1 100%   fun  36.6   boss defeat  92%   problems: 0 softlock, 0 thrown, 0 feature
+
+=== QUIET / NOOB  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   40.1          384
+    2       20       20    100%         100%       41%   57.3          552
+    3       20        2     10%          10%       60%   26.8          905
+    4        2        1     50%           5%       67%     58          635
+    5        1        1    100%           5%      124%     91          647
+    6        1        0      0%           0%       23%     25            0
+wall damage/night:  36% (cleared nights  24%); nights wall broke: 24
+pacing: idle  10%   panic  14%   close calls 6 ( 14% of cleared nights)
+fun proxy: score 36.9/100   tension(wall 20-60%)   9%   kills/min 37.1   comebacks/night 0.13
+weapon shots: pistol 100%  shotgun 1%  railgun 0%
+weapon time : pistol 99%  shotgun 1%  railgun 0%
+economy/career: earned 1090.5  spent 519.8  left over 570.7   bought: weapon:grenades x0.1, reinforce x0.3, boots x0.4, ammobelt x0.3, tactics:barrel x0.3, hire x0.3, firerate x0.3, weapon:shotgun x0.3, tactics:wet x0.6, weapon:railgun x0.2, tech:turret x0.4, tech:drone x0.2, tactics:tacks x0.1, tech:mines x0.2, damage x0.1, weapon:uzi x0.1
+loot share of income:  35%   human actions/career: abilities {"q":0,"e":0,"f":0}, pickups targeted 0
+boss: 21 fights, 6 won ( 29%), 2 boss nights cleared
+screens/states seen: {"title":20,"playing":64,"night-survived":44,"feature:perks.draft":44,"shop":44,"feature:events.briefing":29}
+
+=== QUIET / AVERAGE  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   40.2          413
+    2       20       20    100%         100%        4%   56.3          620
+    3       20       13     65%          65%       99%   51.9          940
+    4       13        8     62%          40%       63%   55.5          585
+    5        8        5     63%          25%       78%   65.1          630
+    6        5        1     20%           5%      103%     57         1679
+    7        1        1    100%           5%        0%     96          692
+    8        1        1    100%           5%       43%    120          787
+    9        1        1    100%           5%       16%    108         1937
+   10        1        1    100%           5%        0%    108          781
+   11        1        1    100%           5%       12%    125          693
+   12        1        1    100%           5%        0%    120         1151
+   13        1        1    100%           5%        7%    132          892
+   14        1        0      0%           0%      129%    136            0
+wall damage/night:  45% (cleared nights  29%); nights wall broke: 27
+pacing: idle  10%   panic   8%   close calls 8 ( 11% of cleared nights)
+fun proxy: score 37.2/100   tension(wall 20-60%)   5%   kills/min 48.3   comebacks/night 0.11
+weapon shots: pistol 86%  uzi 11%  shotgun 3%
+weapon time : pistol 87%  shotgun 8%  uzi 5%
+economy/career: earned 2466.2  spent 2419.1  left over 47.1   bought: damage x1.6, reinforce x1.8, repair x2.4, firerate x1.2, ammobelt x1.2, boots x1.4, tactics:wet x3.2, weapon:shotgun x1, tech:turret x1.1, weapon:uzi x0.7, tech:drone x0.9, tech:mines x0.9, hire x1, weapon:railgun x0.5, weapon:grenades x0.2, tactics:tacks x0.3, tactics:barrel x0.2
+loot share of income:  33%   human actions/career: abilities {"q":0,"e":0,"f":0}, pickups targeted 0
+boss: 27 fights, 22 won ( 82%), 16 boss nights cleared
+screens/states seen: {"title":20,"playing":94,"night-survived":74,"feature:perks.draft":74,"shop":74,"feature:events.briefing":48}
+
+=== QUIET / PRO  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   39.3          413
+    2       20       20    100%         100%       10%   61.3          578
+    3       20       14     70%          70%       76%   50.3          939
+    4       14        9     64%          45%       71%   62.2          679
+    5        9        5     56%          25%       87%   61.1          659
+    6        5        5    100%          25%      113%   82.4         1338
+    7        5        2     40%          10%       63%   75.8          719
+    8        2        1     50%           5%       51%  102.5          643
+    9        1        1    100%           5%        1%    114         1771
+   10        1        1    100%           5%       10%    138          897
+   11        1        1    100%           5%        0%    121          693
+   12        1        1    100%           5%        0%    130         1132
+   13        1        1    100%           5%        3%    158          766
+   14        1        1    100%           5%        6%    138          631
+   15        1        1    100%           5%       60%    162         2089
+   16        1        1    100%           5%      107%    168         1039
+   17        1        1    100%           5%       71%    175         1524
+   18        1        1    100%           5%      148%    161         1299
+   19        1        0      0%           0%      217%    140            0
+wall damage/night:  48% (cleared nights  33%); nights wall broke: 29
+pacing: idle   8%   panic   6%   close calls 13 ( 15% of cleared nights)
+fun proxy: score 37.4/100   tension(wall 20-60%)   5%   kills/min 54.9   comebacks/night 0.1
+weapon shots: pistol 90%  uzi 7%  shotgun 2%  grenades 0%  railgun 0%
+weapon time : pistol 91%  shotgun 5%  uzi 2%  grenades 1%  railgun 1%
+economy/career: earned 3148.8  spent 2729.5  left over 419.4   bought: damage x2.2, firerate x2.2, reinforce x1.3, repair x3.2, weapon:shotgun x1, tech:turret x1.1, weapon:railgun x0.7, tech:drone x0.8, ammobelt x0.9, weapon:grenades x0.5, weapon:uzi x0.4, tech:mines x0.6, boots x0.6, hire x0.9, tactics:wet x1.4, tactics:tacks x0.9, tactics:barrel x0.8
+loot share of income:  33%   human actions/career: abilities {"q":0,"e":0,"f":0}, pickups targeted 0
+boss: 29 fights, 25 won ( 86%), 23 boss nights cleared
+screens/states seen: {"title":20,"playing":106,"night-survived":86,"feature:perks.draft":86,"shop":86,"feature:events.briefing":69}
+
+=== QUIET / HUMAN  (20 careers; ends: {"cap":10,"died":10}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   39.6          437
+    2       20       20    100%         100%        1%   60.7          693
+    3       20       20    100%         100%        7%   67.3         1250
+    4       20       19     95%          95%       14%   72.9          773
+    5       19       18     95%          90%       22%   81.3          805
+    6       18       18    100%          90%       42%   82.9         1183
+    7       18       17     94%          85%       16%   96.4          840
+    8       17       15     88%          75%       49%   96.8          763
+    9       15       13     87%          65%       70%  103.7         1490
+   10       13       12     92%          60%       37%  114.6         1015
+   11       12       12    100%          60%       26%  130.2         1065
+   12       12       12    100%          60%       29%  131.1         1890
+   13       12       12    100%          60%        4%    143         1145
+   14       12       12    100%          60%       13%  155.8         1299
+   15       12       12    100%          60%       19%  153.2         1804
+   16       12       12    100%          60%       17%  167.3         1444
+   17       12       10     83%          50%       32%  166.5         1367
+   18       10       10    100%          50%       17%  179.2         1925
+   19       10       10    100%          50%        1%  182.2         1378
+   20       10       10    100%          50%       38%  213.2         1739
+wall damage/night:  22% (cleared nights  18%); nights wall broke: 16
+pacing: idle   4%   panic   1%   close calls 8 (  3% of cleared nights)
+fun proxy: score 32/100   tension(wall 20-60%)   1%   kills/min 88.9   comebacks/night 0.02
+weapon shots: pistol 83%  uzi 15%  shotgun 1%  grenades 1%  railgun 0%
+weapon time : pistol 86%  uzi 7%  grenades 3%  railgun 3%  shotgun 1%
+economy/career: earned 16158.9  spent 10363.8  left over 4925.6   bought: damage x3.9, firerate x3.8, weapon:shotgun x1, reinforce x4, repair x6.3, tech:turret x2.4, tactics:wet x23.5, weapon:railgun x1, tech:drone x2.2, tactics:barrel x23.7, ammobelt x2.9, tactics:tacks x22.7, weapon:grenades x1, weapon:uzi x1, boots x3.1, tech:mines x3.2, hire x3.3
+loot share of income:  41%   human actions/career: abilities {"q":3.9,"e":1.6,"f":22.7}, pickups targeted 981.2
+boss: 87 fights, 85 won ( 98%), 85 boss nights cleared
+screens/states seen: {"title":20,"playing":294,"night-survived":274,"feature:perks.draft":274,"shop":274,"feature:events.briefing":197}
+
+=== QUIET / EXPERT  (20 careers; ends: {"cap":12,"died":8}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   39.4          449
+    2       20       20    100%         100%        0%   56.8          613
+    3       20       20    100%         100%        7%   66.9         1200
+    4       20       20    100%         100%        7%   78.3          780
+    5       20       20    100%         100%       12%   85.9          821
+    6       20       20    100%         100%       22%   87.6         1392
+    7       20       20    100%         100%       16%   96.5          847
+    8       20       20    100%         100%       14%  103.7          807
+    9       20       20    100%         100%       41%  108.7         1488
+   10       20       20    100%         100%       43%  119.8          915
+   11       20       17     85%          85%       38%  115.1          974
+   12       17       16     94%          80%       17%  127.5         1739
+   13       16       15     94%          75%       14%  142.1         1155
+   14       15       15    100%          75%        3%  159.9         1319
+   15       15       15    100%          75%        8%  153.9         1899
+   16       15       14     93%          70%       29%  163.8         1287
+   17       14       12     86%          60%       38%  166.8         1428
+   18       12       12    100%          60%       17%  186.8         2235
+   19       12       12    100%          60%        2%  190.3         1445
+   20       12       12    100%          60%        3%  191.8         1464
+wall damage/night:  17% (cleared nights  14%); nights wall broke: 17
+pacing: idle   4%   panic   1%   close calls 12 (  4% of cleared nights)
+fun proxy: score 30.9/100   tension(wall 20-60%)   1%   kills/min 92.2   comebacks/night 0.03
+weapon shots: pistol 84%  uzi 14%  shotgun 1%  grenades 1%  railgun 0%
+weapon time : pistol 87%  uzi 6%  grenades 3%  railgun 2%  shotgun 2%
+economy/career: earned 19652.4  spent 12546  left over 6228.3   bought: damage x4.4, firerate x4.4, weapon:shotgun x1, tech:turret x3, reinforce x4.8, repair x7.5, tactics:barrel x29.7, weapon:railgun x1, tech:drone x2.8, weapon:grenades x1, tactics:tacks x27.9, hire x3.9, ammobelt x3.4, tactics:wet x21.9, tech:mines x4, weapon:uzi x1, boots x3.5
+loot share of income:  42%   human actions/career: abilities {"q":5.6,"e":1.5,"f":30.9}, pickups targeted 2343.4
+boss: 104 fights, 103 won ( 99%), 103 boss nights cleared
+screens/states seen: {"title":20,"playing":348,"night-survived":328,"feature:perks.draft":328,"shop":328,"feature:events.briefing":240}
+
+=== NIGHTSHIFT / NOOB  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   60.5          517
+    2       20        6     30%          30%       94%   55.2          550
+    3        6        1     17%           5%       22%   35.5          885
+    4        1        1    100%           5%      124%    107          748
+    5        1        0      0%           0%        0%     30            0
+wall damage/night:  44% (cleared nights  19%); nights wall broke: 23
+pacing: idle   5%   panic  13%   close calls 5 ( 18% of cleared nights)
+fun proxy: score 36.2/100   tension(wall 20-60%)   4%   kills/min 49.5   comebacks/night 0.13
+weapon shots: pistol 100%  uzi 0%
+weapon time : pistol 100%  uzi 0%
+economy/career: earned 763.1  spent 400.3  left over 362.8   bought: boots x0.3, weapon:grenades x0.1, tactics:tacks x0.2, tactics:barrel x0.3, reinforce x0.5, tactics:wet x0.3, damage x0.2, tech:drone x0.2, weapon:uzi x0.2, tech:turret x0.4, hire x0.2, tech:mines x0.2, repair x0.1, firerate x0.1, ammobelt x0.2, weapon:shotgun x0.1
+loot share of income:  36%   human actions/career: abilities {"q":0,"e":0,"f":0}, pickups targeted 0
+boss: 6 fights, 1 won ( 17%), 1 boss nights cleared
+screens/states seen: {"title":20,"playing":48,"night-survived":28,"feature:perks.draft":28,"shop":28,"feature:events.briefing":19}
+
+=== NIGHTSHIFT / AVERAGE  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%     61          515
+    2       20       17     85%          85%       58%   80.7          654
+    3       17        1      6%           5%       95%   36.6          969
+    4        1        0      0%           0%      100%     57            0
+wall damage/night:  50% (cleared nights  23%); nights wall broke: 24
+pacing: idle   5%   panic   9%   close calls 4 ( 11% of cleared nights)
+fun proxy: score 36.7/100   tension(wall 20-60%)   4%   kills/min 54.4   comebacks/night 0.11
+weapon shots: pistol 87%  uzi 8%  shotgun 6%
+weapon time : pistol 84%  shotgun 13%  uzi 3%
+economy/career: earned 1119.1  spent 1108.2  left over 11   bought: damage x1.1, reinforce x1.1, repair x1.6, firerate x1, weapon:shotgun x1, boots x0.9, tech:turret x0.9, ammobelt x1, weapon:uzi x0.8, tactics:wet x1, tech:drone x0.1, tech:mines x0.1, weapon:railgun x0.1, hire x0.1, tactics:tacks x0.1
+loot share of income:  38%   human actions/career: abilities {"q":0,"e":0,"f":0}, pickups targeted 0
+boss: 17 fights, 5 won ( 29%), 1 boss nights cleared
+screens/states seen: {"title":20,"playing":58,"night-survived":38,"feature:perks.draft":38,"shop":38,"feature:events.briefing":29}
+
+=== NIGHTSHIFT / PRO  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   59.8          503
+    2       20       17     85%          85%       42%     80          650
+    3       17        4     24%          20%       95%   64.6         1294
+    4        4        1     25%           5%      109%   75.5          700
+    5        1        1    100%           5%       27%    111          834
+    6        1        1    100%           5%       65%    140         1089
+    7        1        1    100%           5%       11%    163          700
+    8        1        0      0%           0%      102%    131            0
+wall damage/night:  48% (cleared nights  20%); nights wall broke: 24
+pacing: idle   4%   panic   9%   close calls 4 (  9% of cleared nights)
+fun proxy: score 37.2/100   tension(wall 20-60%)   3%   kills/min 62.4   comebacks/night 0.19
+weapon shots: pistol 94%  shotgun 4%  uzi 2%  grenades 0%  railgun 0%
+weapon time : pistol 91%  shotgun 8%  uzi 1%  grenades 0%  railgun 0%
+economy/career: earned 1480.4  spent 1325.3  left over 155.1   bought: damage x2, firerate x2, reinforce x1.2, repair x2.1, weapon:shotgun x0.9, tech:turret x1, weapon:railgun x0.2, tech:drone x0.3, ammobelt x0.2, weapon:grenades x0.2, weapon:uzi x0.1, tech:mines x0.2, boots x0.1, hire x0.2, tactics:wet x0.3, tactics:tacks x0.1
+loot share of income:  37%   human actions/career: abilities {"q":0,"e":0,"f":0}, pickups targeted 0
+boss: 18 fights, 13 won ( 72%), 5 boss nights cleared
+screens/states seen: {"title":20,"playing":65,"night-survived":45,"feature:perks.draft":45,"shop":45,"feature:events.briefing":34}
+
+=== NIGHTSHIFT / HUMAN  (20 careers; ends: {"cap":8,"died":12}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   60.4          550
+    2       20       20    100%         100%       15%   88.1          839
+    3       20       17     85%          85%       59%   92.4         1524
+    4       17       11     65%          55%       62%   95.5          970
+    5       11        9     82%          45%       39%    118         1005
+    6        9        9    100%          45%       22%  130.3         1613
+    7        9        9    100%          45%       54%  159.3         1263
+    8        9        9    100%          45%       56%  157.6         1149
+    9        9        9    100%          45%       12%  164.4         1856
+   10        9        9    100%          45%        3%  182.3         1284
+   11        9        9    100%          45%        8%  197.4         1338
+   12        9        8     89%          40%       42%    189         2050
+   13        8        8    100%          40%        6%  211.6         1648
+   14        8        8    100%          40%       18%  223.4         1931
+   15        8        8    100%          40%       64%  241.9         2650
+   16        8        8    100%          40%        9%  267.3         2341
+   17        8        8    100%          40%        8%  270.4         1924
+   18        8        8    100%          40%       78%  272.3         2868
+   19        8        8    100%          40%       28%  306.1         2393
+   20        8        8    100%          40%       37%  302.9         2202
+wall damage/night:  31% (cleared nights  25%); nights wall broke: 17
+pacing: idle   2%   panic   1%   close calls 9 (  4% of cleared nights)
+fun proxy: score 32.6/100   tension(wall 20-60%)   2%   kills/min 131.5   comebacks/night 0.02
+weapon shots: pistol 85%  uzi 13%  shotgun 1%  grenades 1%  railgun 0%
+weapon time : pistol 84%  uzi 6%  grenades 5%  railgun 3%  shotgun 3%
+economy/career: earned 15498.6  spent 7551.4  left over 7066.3   bought: damage x3.4, firerate x3.3, weapon:shotgun x1, reinforce x3.3, repair x5.5, tech:turret x1.9, tactics:wet x17.8, weapon:railgun x0.9, tactics:barrel x16.3, tech:drone x1.9, weapon:grenades x0.9, ammobelt x2.3, tactics:tacks x16, boots x2.1, weapon:uzi x0.7, tech:mines x2, hire x1.9
+loot share of income:  42%   human actions/career: abilities {"q":4.7,"e":1.7,"f":18.1}, pickups targeted 958.2
+boss: 63 fights, 61 won ( 97%), 59 boss nights cleared
+screens/states seen: {"title":20,"playing":215,"night-survived":195,"feature:perks.draft":195,"shop":195,"feature:events.briefing":132}
+
+=== NIGHTSHIFT / EXPERT  (20 careers; ends: {"died":13,"cap":7}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        0%   60.5          567
+    2       20       20    100%         100%        7%   91.9          874
+    3       20       19     95%          95%       31%   92.3         1335
+    4       19       16     84%          80%       42%  100.9          958
+    5       16       14     88%          70%       44%  117.4          890
+    6       14       13     93%          65%       56%  129.6         1722
+    7       13       11     85%          55%       37%  141.8         1234
+    8       11       10     91%          50%       42%  146.3         1096
+    9       10       10    100%          50%       34%  168.7         1822
+   10       10       10    100%          50%        5%  197.6         1520
+   11       10       10    100%          50%       18%  197.9         1509
+   12       10       10    100%          50%       21%  196.1         2072
+   13       10       10    100%          50%       14%  221.5         1672
+   14       10        9     90%          45%       22%  229.6         1696
+   15        9        9    100%          45%       64%  231.7         2572
+   16        9        9    100%          45%       22%  252.9         1859
+   17        9        9    100%          45%       20%  276.4         2135
+   18        9        8     89%          40%       60%  269.3         2879
+   19        8        7     88%          35%       79%  290.1         2367
+   20        7        7    100%          35%       47%    296         2543
+wall damage/night:  31% (cleared nights  24%); nights wall broke: 19
+pacing: idle   2%   panic   1%   close calls 10 (  4% of cleared nights)
+fun proxy: score 31.7/100   tension(wall 20-60%)   1%   kills/min 130.9   comebacks/night 0.05
+weapon shots: pistol 86%  uzi 12%  shotgun 1%  grenades 1%  railgun 0%
+weapon time : pistol 85%  uzi 6%  grenades 5%  shotgun 2%  railgun 2%
+economy/career: earned 17329.3  spent 8743.2  left over 7696.2   bought: damage x3.5, firerate x3.5, weapon:shotgun x1, tech:turret x2.3, reinforce x3.5, repair x6.1, weapon:railgun x1, tactics:barrel x19.3, tech:drone x2, weapon:grenades x1, tactics:tacks x18.4, hire x3.2, ammobelt x2.4, tactics:wet x16.1, tech:mines x2.4, weapon:uzi x0.7, boots x2.3
+loot share of income:  43%   human actions/career: abilities {"q":7.5,"e":1.9,"f":22.5}, pickups targeted 2190.6
+boss: 72 fights, 72 won (100%), 69 boss nights cleared
+screens/states seen: {"title":20,"playing":244,"night-survived":224,"feature:perks.draft":224,"shop":224,"feature:events.briefing":146}
+
+=== BLACKFRIDAY / NOOB  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       16     80%          80%      104%   73.6          518
+    2       16        0      0%           0%       16%   33.6            0
+wall damage/night:  65% (cleared nights 103%); nights wall broke: 35
+pacing: idle   2%   panic  35%   close calls 15 ( 94% of cleared nights)
+fun proxy: score 37.9/100   tension(wall 20-60%)   4%   kills/min 56.8   comebacks/night 0.17
+weapon shots: pistol 100%
+weapon time : pistol 100%
+economy/career: earned 414.1  spent 222.5  left over 191.6   bought: boots x0.2, weapon:grenades x0.1, tactics:tacks x0.2, tactics:barrel x0.3, reinforce x0.2, tactics:wet x0.2, damage x0.2, tech:drone x0.1, firerate x0.1, weapon:uzi x0.2, ammobelt x0.2, tech:mines x0.1, tech:turret x0.2, repair x0.1, hire x0.1
+loot share of income:  38%   human actions/career: abilities {"q":0,"e":0,"f":0}, pickups targeted 0
+boss: 0 fights, 0 won (  - ), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":36,"night-survived":16,"feature:perks.draft":16,"shop":16,"feature:events.briefing":13}
+
+=== BLACKFRIDAY / AVERAGE  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%       83%     80          558
+    2       20        5     25%          25%       90%   78.9          732
+    3        5        0      0%           0%      110%   30.6            0
+wall damage/night:  89% (cleared nights  85%); nights wall broke: 34
+pacing: idle   2%   panic  17%   close calls 14 ( 56% of cleared nights)
+fun proxy: score 42.3/100   tension(wall 20-60%)   7%   kills/min 68.6   comebacks/night 0.29
+weapon shots: pistol 91%  shotgun 7%  uzi 2%
+weapon time : pistol 83%  shotgun 17%  uzi 1%
+economy/career: earned 740.9  spent 729.7  left over 11.2   bought: repair x1.1, damage x1, reinforce x1, firerate x1, weapon:shotgun x1, ammobelt x0.7, tactics:wet x0.6, boots x0.5, tech:turret x0.3, tech:drone x0.2, weapon:uzi x0.2, tactics:tacks x0.1
+loot share of income:  35%   human actions/career: abilities {"q":0,"e":0,"f":0}, pickups targeted 0
+boss: 5 fights, 0 won (  0%), 0 boss nights cleared
+screens/states seen: {"title":20,"playing":45,"night-survived":25,"feature:perks.draft":25,"shop":25,"feature:events.briefing":16}
+
+=== BLACKFRIDAY / PRO  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%       49%     82          583
+    2       20        6     30%          30%      101%     99          811
+    3        6        2     33%          10%      115%     66         1331
+    4        2        0      0%           0%      135%   70.5            0
+wall damage/night:  83% (cleared nights  60%); nights wall broke: 28
+pacing: idle   2%   panic  12%   close calls 9 ( 32% of cleared nights)
+fun proxy: score 42.4/100   tension(wall 20-60%)   6%   kills/min 77.8   comebacks/night 0.27
+weapon shots: pistol 99%  shotgun 1%  railgun 0%
+weapon time : pistol 95%  shotgun 3%  railgun 2%
+economy/career: earned 959.4  spent 841.2  left over 118.3   bought: repair x1.4, damage x2, firerate x2, reinforce x1, weapon:shotgun x0.4, tech:turret x0.3, weapon:railgun x0.2, tech:drone x0.1, ammobelt x0.1, weapon:grenades x0.1, weapon:uzi x0.1, tech:mines x0.1, boots x0.1, hire x0.1, tactics:wet x0.1
+loot share of income:  35%   human actions/career: abilities {"q":0,"e":0,"f":0}, pickups targeted 0
+boss: 6 fights, 2 won ( 33%), 2 boss nights cleared
+screens/states seen: {"title":20,"playing":48,"night-survived":28,"feature:perks.draft":28,"shop":28,"feature:events.briefing":21}
+
+=== BLACKFRIDAY / HUMAN  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%        7%   85.5          683
+    2       20       18     90%          90%       86%  120.3         1052
+    3       18        7     39%          35%      139%   93.5         1652
+    4        7        0      0%           0%      155%   84.4            0
+wall damage/night:  84% (cleared nights  56%); nights wall broke: 25
+pacing: idle   2%   panic   5%   close calls 6 ( 13% of cleared nights)
+fun proxy: score 39.7/100   tension(wall 20-60%)   6%   kills/min 84.3   comebacks/night 0.04
+weapon shots: pistol 92%  shotgun 7%  railgun 1%  grenades 0%
+weapon time : pistol 80%  shotgun 14%  railgun 5%  grenades 1%
+economy/career: earned 2208.4  spent 2182.7  left over 25.7   bought: damage x1.9, firerate x1.9, weapon:shotgun x1, reinforce x1.5, repair x2.1, tech:turret x1.1, tactics:wet x3.9, weapon:railgun x0.9, tech:drone x0.7, tactics:barrel x1.8, tactics:tacks x1.4, weapon:grenades x0.4, ammobelt x0.4, weapon:uzi x0.4, boots x0.4, tech:mines x0.3, hire x0.4
+loot share of income:  42%   human actions/career: abilities {"q":2.3,"e":1.8,"f":4.8}, pickups targeted 226.3
+boss: 18 fights, 16 won ( 89%), 7 boss nights cleared
+screens/states seen: {"title":20,"playing":65,"night-survived":45,"feature:perks.draft":45,"shop":45,"feature:events.briefing":31}
+
+=== BLACKFRIDAY / EXPERT  (20 careers; ends: {"died":20}) ===
+night  reached  cleared  clear%  from-start%  wall-dmg  kills  cash-earned
+    1       20       20    100%         100%       11%     85          682
+    2       20       17     85%          85%       87%  115.8         1002
+    3       17        8     47%          40%      127%  108.7         1568
+    4        8        5     63%          25%       74%  120.8         1014
+    5        5        3     60%          15%       96%  129.2         1068
+    6        3        3    100%          15%      123%    174         1518
+    7        3        2     67%          10%      141%  167.7         1356
+    8        2        2    100%          10%      115%  206.5         1273
+    9        2        1     50%           5%       64%    207         3110
+   10        1        1    100%           5%        0%    262         1658
+   11        1        1    100%           5%        0%    268         1830
+   12        1        1    100%           5%       32%    308         3553
+   13        1        1    100%           5%       75%    379         2739
+   14        1        1    100%           5%      150%    379         2630
+   15        1        1    100%           5%      169%    364         4223
+   16        1        1    100%           5%        9%    350         3361
+   17        1        1    100%           5%        0%    439         3954
+   18        1        0      0%           0%      151%    192            0
+wall damage/night:  78% (cleared nights  60%); nights wall broke: 36
+pacing: idle   2%   panic   5%   close calls 16 ( 23% of cleared nights)
+fun proxy: score 36.6/100   tension(wall 20-60%)   3%   kills/min 114.8   comebacks/night 0.11
+weapon shots: pistol 89%  shotgun 5%  uzi 4%  railgun 1%  grenades 1%
+weapon time : pistol 80%  shotgun 12%  grenades 3%  railgun 3%  uzi 2%
+economy/career: earned 4418.3  spent 3082.9  left over 1335.5   bought: damage x2.2, firerate x2, weapon:shotgun x1, repair x2.9, tech:turret x1.2, reinforce x1.6, weapon:railgun x0.9, tactics:barrel x4.8, tech:drone x0.8, weapon:grenades x0.4, tactics:tacks x3.3, hire x1.1, ammobelt x0.5, tactics:wet x2.7, tech:mines x0.7, weapon:uzi x0.2, boots x0.4
+loot share of income:  43%   human actions/career: abilities {"q":3.8,"e":2.1,"f":7.8}, pickups targeted 712.1
+boss: 25 fights, 23 won ( 92%), 14 boss nights cleared
+screens/states seen: {"title":20,"playing":89,"night-survived":69,"feature:perks.draft":69,"shop":69,"feature:events.briefing":44}

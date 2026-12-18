@@ -82,6 +82,10 @@ export function createObserver(world, profile) {
         bossDefeated: Boolean(world.bossDefeated),
         brokenWall: wall.isBroken,
         earned: survived && world.payslip ? world.payslip.total : 0,
+        // Money that came from picking things up (cash, combo, cards), to judge how much loot matters.
+        lootIncome: survived && world.payslip
+          ? world.payslip.lines.filter(([name]) => /^(LOOT CASH|COMBO|CARD BINDER|COMPLETE SET)/.test(name)).reduce((s, [, v]) => s + v, 0)
+          : 0,
         tension: night.seconds > 0 ? night.tensionSeconds / night.seconds : 0,
         idleFraction: night.seconds > 0 ? night.idleSeconds / night.seconds : 0,
         panicFraction: night.seconds > 0 ? night.panicSeconds / night.seconds : 0,

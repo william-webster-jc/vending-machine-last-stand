@@ -7,7 +7,10 @@ import { createBotInput } from '../../src/botinput.js';
 import { setSeed } from '../../src/rng.js';
 import { settings } from '../../src/settings.js';
 import { GAME_STATE } from '../../src/world.js';
-import { featureErrors } from '../../src/features/registry.js';
+import { featureErrors, setFeatureEnabled } from '../../src/features/registry.js';
+import { requestMode } from '../../src/features/modes-run.js';
+import { FEATURES } from '../../src/features/index.js';
+import { addPerk } from '../../src/features/perk-state.js';
 import { SKILLS } from './skills.mjs';
 import { createBotRng } from './botrng.mjs';
 import { createBrain } from './brain.mjs';
@@ -18,7 +21,13 @@ const DT = 1 / 60;
 const SOFTLOCK_SECONDS = 20;   // "nothing has changed for this long"
 const ABORT_SECONDS = 70;      // give up on a career that is truly stuck
 
-export function runCareer({ seed, difficultyId, skillId, maxNights, grantCash = 0 }) {
+// Experiment switches (all optional):
+//   botOff       habits to switch off: 'loot' 'abilities' 'q' 'e' 'f' 'heads'
+//   grantPerks   perk ids owned from the very first night (per-perk ablation)
+//   grantWeapons weapon ids owned from the very first night
+//   disable      feature ids switched off for this career (feature ablation)
+//   noTraps / noHire / noCrew  shop items the bot refuses to buy
+export function runCareer({ seed, difficultyId, skillId, maxNights, grantCash = 0, botOff = [], grantPerks = [], grantWeapons = [], disable = [], shopBan = [], mode = 'standard' }) {
   const skill = SKILLS[skillId];
   const rng = createBotRng(seed);
 
@@ -29,11 +38,18 @@ export function runCareer({ seed, difficultyId, skillId, maxNights, grantCash = 
 
   const bot = createBotInput();
   setInputOverride(bot);
-  const brain = createBrain(bot, skill, rng);
-  const flow = createFlow(bot, skill, rng, { grantCash });
+  const off = new Set(botOff);
+  const brain = createBrain(bot, skill, rng, off);
+  const flow = createFlow(bot, skill, rng, { grantCash, shopBan });
+  for (const id of disable) setFeatureEnabled(id, false);
+  const grantFeature = (grantPerks.length || grantWeapons.length)
+    ? { id: 'simgrant', onProfileCreate: (profile) => { for (const id of grantPerks) addPerk(profile, id); profile.ownedWeapons.push(...grantWeapons); } }
+    : null;
+  if (grantFeature) FEATURES.push(grantFeature);
   const errorsBefore = featureErrors.length;
 
   initGame();
+  if (mode === 'endless') requestMode('endless'); // picked up when START creates the career
 
   const career = {
     seed, difficultyId, skillId,
@@ -49,7 +65,9 @@ export function runCareer({ seed, difficultyId, skillId, maxNights, grantCash = 
   let lastSignature = '';
   let stuckSeconds = 0;
   let softlockLogged = false;
-  const maxSimSeconds = (maxNights + 2) * (CONFIG.night.durationSeconds + 60);
+  // Endless has no sunrise, so it is capped by total time instead (30 sim-minutes).
+  const maxSimSeconds = mode === 'endless' ? 1800 : (maxNights + 2) * (CONFIG.night.durationSeconds + 60);
+  let endlessWave = 0;
 
   while (!career.endReason) {
     const world = getWorld();
@@ -68,6 +86,7 @@ export function runCareer({ seed, difficultyId, skillId, maxNights, grantCash = 
     career.simSeconds += DT;
 
     const now = getWorld();
+    if (mode === 'endless' && now.fx.modes && now.fx.modes.endless) endlessWave = now.fx.modes.endless.wave;
 
     // A fresh night just began: start a new scorecard.
     if (now.state === GAME_STATE.PLAYING && now !== observedWorld) {
@@ -92,7 +111,7 @@ export function runCareer({ seed, difficultyId, skillId, maxNights, grantCash = 
 
     // Softlock watch: is anything changing at all?
     const signature = now.state === GAME_STATE.PLAYING
-      ? 'playing:' + now.elapsedSeconds.toFixed(2)
+      ? 'playing:' + now.elapsedSeconds.toFixed(2) + (mode === 'endless' && now.fx.modes ? ':' + now.fx.modes.endless.seconds.toFixed(2) : '')  // endless pins the night clock
       : now.state + ':' + (now.screenData ? 'data' : '');
     if (signature === lastSignature) stuckSeconds += DT;
     else { stuckSeconds = 0; softlockLogged = false; lastSignature = signature; }
@@ -104,6 +123,10 @@ export function runCareer({ seed, difficultyId, skillId, maxNights, grantCash = 
     if (career.simSeconds > maxSimSeconds && !career.endReason) career.endReason = 'time-cap';
   }
 
+  if (grantFeature) FEATURES.splice(FEATURES.indexOf(grantFeature), 1);
+  for (const id of disable) setFeatureEnabled(id, true);
+  if (mode === 'endless') career.endlessWave = endlessWave;
+  career.humanStats = brain.human ? brain.human.memory.stats : null;
   career.featureErrors = featureErrors.slice(errorsBefore);
   const profile = getProfile();
   career.finalCash = profile ? profile.cash : 0;

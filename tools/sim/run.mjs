@@ -8,6 +8,8 @@
 //   npm run sim -- --grant-cash 1500        DRILL: free cash every shop visit, to reach late nights + the boss
 //   npm run sim -- --set night.assaultGrowthPerNight=15 --set scalper.extraBulletsPerNight=0.5
 //                                           WHAT-IF: override any CONFIG number for this run only
+//   npm run sim -- --skills human,expert --bot-off loot      EXPERIMENT: switch a bot habit off (loot,abilities,q,e,f,heads)
+//   npm run sim -- --disable loot --grant-perk prime_time --shop-ban tactics:   feature / perk / shop ablations
 //   npm run sim -- --json out.json --text out.txt
 //
 // Exit code is 1 if any bot crashed, threw, softlocked or tripped a feature
@@ -21,7 +23,7 @@ import { SKILL_ORDER } from './skills.mjs';
 import { CONFIG } from '../../src/config.js';
 
 function readArgs(argv) {
-  const args = { seeds: 10, maxNights: 12, seedBase: 1000, difficulties: ['quiet', 'nightshift', 'blackfriday'], skills: SKILL_ORDER, grantCash: 0, json: null, overrides: [], text: null, quiet: false };
+  const args = { seeds: 10, maxNights: 12, seedBase: 1000, difficulties: ['quiet', 'nightshift', 'blackfriday'], skills: SKILL_ORDER, grantCash: 0, json: null, overrides: [], text: null, quiet: false, botOff: [], grantPerks: [], disable: [], shopBan: [], mode: 'standard' };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = () => argv[++i];
@@ -34,6 +36,11 @@ function readArgs(argv) {
     else if (flag === '--grant-cash') args.grantCash = Number(value());
     else if (flag === '--json') args.json = value();
     else if (flag === '--text') args.text = value();
+    else if (flag === '--bot-off') args.botOff = value().split(',');       // loot,abilities,q,e,f,heads
+    else if (flag === '--grant-perk') args.grantPerks = value().split(',');
+    else if (flag === '--disable') args.disable = value().split(',');       // feature ids: loot, tactics, perks, ...
+    else if (flag === '--shop-ban') args.shopBan = value().split(',');      // e.g. tactics:,hire,tech:turret
+    else if (flag === '--mode') args.mode = value();                         // standard | endless
     else if (flag === '--quiet') args.quiet = true;
     else if (flag === '--quick') { args.seeds = 3; args.maxNights = 5; }
     else { console.error(`unknown option ${flag}`); process.exit(2); }
@@ -59,7 +66,7 @@ for (const difficultyId of args.difficulties) {
   for (const skillId of args.skills) {
     for (let i = 0; i < args.seeds; i++) {
       // Same seed list for every skill, so skills face identical crowds.
-      careers.push(runCareer({ seed: args.seedBase + i, difficultyId, skillId, maxNights: args.maxNights, grantCash: args.grantCash }));
+      careers.push(runCareer({ seed: args.seedBase + i, difficultyId, skillId, maxNights: args.maxNights, grantCash: args.grantCash, botOff: args.botOff, grantPerks: args.grantPerks, disable: args.disable, shopBan: args.shopBan, mode: args.mode }));
     }
     if (!args.quiet) process.stderr.write(`  ${difficultyId}/${skillId} done\n`);
   }

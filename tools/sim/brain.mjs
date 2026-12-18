@@ -3,7 +3,8 @@
 // this file just turns those numbers into mouse movement and key presses.
 import { CONFIG } from '../../src/config.js';
 import { getOwnedWeapons, getWeapon } from '../../src/weapons.js';
-import { getScalperHitBox, SCALPER_STATE } from '../../src/entities/scalper.js';
+import { getScalperHitBox, getScalperHeadBox, SCALPER_STATE } from '../../src/entities/scalper.js';
+import { createHuman } from './human.mjs';
 import { getBossHitBox, getWeakPointBox, BOSS_STATE } from '../../src/entities/boss.js';
 
 const SHOULDER_HEIGHT = () => CONFIG.guard.shoulderHeight;
@@ -12,7 +13,8 @@ function centreOf(box) {
   return { x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 };
 }
 
-export function createBrain(bot, skill, rng) {
+export function createBrain(bot, skill, rng, botOff = new Set()) {
+  const human = skill.humanLike ? createHuman(bot, skill, rng, botOff) : null;
   // Everything the bot "remembers" between frames.
   const memory = {
     thinkTimer: 0,
@@ -105,7 +107,12 @@ export function createBrain(bot, skill, rng) {
     if (target.kind === 'boss-weak') centre = centreOf(getWeakPointBox(target.ref));
     else if (target.kind === 'boss') centre = centreOf(getBossHitBox(target.ref));
     else {
-      centre = centreOf(getScalperHitBox(target.ref));
+      // Heads: the only real way through riot plates, and a small bonus elsewhere.
+      // Spread weapons (shotgun, uzi) and lobbed grenades just aim at the body.
+      const precise = weapon.kind !== 'grenade' && weapon.spreadDegrees <= 3;
+      const wantsHead = precise && !botOff.has('heads')
+        && (skill.headAim === 'always' || (skill.headAim === 'armored' && target.ref.armored));
+      centre = centreOf(wantsHead ? getScalperHeadBox(target.ref) : getScalperHitBox(target.ref));
       const velocity = memory.velocities.get(target.ref);
       if (velocity) { vx = velocity.vx; vy = velocity.vy; }
     }
@@ -223,8 +230,15 @@ export function createBrain(bot, skill, rng) {
   }
 
   return {
+    human,
     // Called every frame while a night is being played.
     playFrame(world, profile, dt) {
+      if (human) human.move(world, dt);
+      this.shoot(world, profile, dt);
+      if (human) human.tactics(world);
+    },
+
+    shoot(world, profile, dt) {
       trackVelocities(world, dt);
       memory.thinkTimer -= dt;
       if (memory.thinkTimer <= 0) {
@@ -265,6 +279,7 @@ export function createBrain(bot, skill, rng) {
 
     // Called on frames where we are NOT in a night: let go of the trigger.
     idle() {
+      if (human) human.stop();
       bot.state.fire = false;
       memory.target = null;
       memory.thinkTimer = 0;

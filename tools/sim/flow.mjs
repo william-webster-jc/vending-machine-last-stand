@@ -10,6 +10,7 @@
 import { CONFIG } from '../../src/config.js';
 import { GAME_STATE, getFeatureScreenId } from '../../src/world.js';
 import { getShopRows } from '../../src/shop.js';
+import { HUMAN_SHOP, chooseDraftPerk } from './policy.mjs';
 
 // Found by experiment (see docs/BALANCE_TARGETS.md): with ~350 cash after
 // night one, damage and fire-rate upgrades beat every other purchase for
@@ -24,6 +25,8 @@ const SHOP_PRIORITY = {
 // Optimal shoppers will wait a night rather than buy filler when the next
 // big item is nearly affordable.
 const SAVE_UP_WITHIN = 150;
+SHOP_PRIORITY.human = HUMAN_SHOP.human;
+SHOP_PRIORITY.expert = HUMAN_SHOP.expert;
 
 export function createFlow(bot, skill, rng, options = {}) {
   const memory = {
@@ -66,7 +69,8 @@ export function createFlow(bot, skill, rng, options = {}) {
   function chooseShopRow(profile) {
     const rows = getShopRows(profile).map((row, index) => ({ row, index }));
     const open = rows.filter(({ row }) => !row.maxed && (memory.shopAttempts[row.id] || 0) < 2
-      && !(row.id === 'repair' && memory.skipRepair));
+      && !(row.id === 'repair' && memory.skipRepair)
+      && !(options.shopBan || []).some((ban) => row.id === ban || row.id.startsWith(ban)));
 
     if (skill.shopping === 'random') {
       const affordable = open.filter(({ row }) => row.affordable);
@@ -81,7 +85,7 @@ export function createFlow(bot, skill, rng, options = {}) {
     const order = [];
     for (const id of SHOP_PRIORITY[skill.shopping]) {
       seen[id] = (seen[id] || 0) + 1;
-      if (id === 'repair' || id.startsWith('weapon:') || id === 'hire' || levelOf(id) < seen[id]) order.push(id);
+      if (id === 'repair' || id.startsWith('weapon:') || id.startsWith('tactics:') || id === 'hire' || levelOf(id) < seen[id]) order.push(id);
     }
     const rank = ({ row }) => {
       const at = order.indexOf(row.id);
@@ -92,7 +96,7 @@ export function createFlow(bot, skill, rng, options = {}) {
     for (const entry of sorted) {
       if (entry.row.affordable) return entry;
       const gap = entry.row.cost - profile.cash;
-      if (skill.shopping === 'optimal' && entry.row.id !== 'repair' && rank(entry) < order.length && gap <= SAVE_UP_WITHIN) {
+      if ((skill.shopping === 'optimal' || skill.shopping === 'expert') && entry.row.id !== 'repair' && rank(entry) < order.length && gap <= SAVE_UP_WITHIN) {
         return null; // save up for it
       }
     }
@@ -166,6 +170,12 @@ export function createFlow(bot, skill, rng, options = {}) {
       } else if (state === GAME_STATE.PAUSED || state === GAME_STATE.OPTIONS
         || state === GAME_STATE.INSTRUCTIONS || state === GAME_STATE.DEV_PANEL) {
         if (memory.frame % 10 === 0) bot.pressMenu('back');
+      } else if (skill.perkPolicy && getFeatureScreenId(state) === 'perks.draft'
+        && world.screenData && world.screenData.choices && world.screenData.takenIndex < 0) {
+        // Read the three cards and take the best by our own scoring.
+        if (memory.frame % 12 === 0 && world.screenData.age > 0.5) {
+          bot.pressDigit(chooseDraftPerk(world.screenData.choices, profile, skill, rng) + 1);
+        }
       } else {
         // A feature screen, or something we have never heard of.
         if (memory.frame % 12 === 0) poke(wild);

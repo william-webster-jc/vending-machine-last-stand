@@ -82,6 +82,7 @@ export function summariseCell(careers) {
       earnedPerCareer: perCareer(nights.reduce((s, n) => s + n.earned, 0)),
       spentPerCareer: perCareer(careers.reduce((s, c) => s + c.cashSpent, 0)),
       cashLeftAtEnd: perCareer(careers.reduce((s, c) => s + c.finalCash, 0)),
+      lootShareOfIncome: round(nights.reduce((s, n) => s + (n.lootIncome || 0), 0) / Math.max(1, nights.reduce((s, n) => s + n.earned, 0))),
       purchasesPerCareer: Object.fromEntries(Object.entries(purchases).map(([id, n]) => [id, perCareer(n)])),
     },
     boss: {
@@ -95,6 +96,16 @@ export function summariseCell(careers) {
       killsPerMinute: round(mean(nights.map((n) => n.killsPerMinute)), 1),
       comebacksPerNight: round(mean(nights.map((n) => n.comebacks)), 2),
       score: round(mean(nights.map((n) => n.fun)), 1),
+    },
+    endless: first.endlessWave === undefined ? null : {
+      meanWave: round(mean(careers.map((c) => c.endlessWave)), 1),
+      medianWave: median(careers.map((c) => c.endlessWave)),
+      maxWave: Math.max(...careers.map((c) => c.endlessWave)),
+      reached10: round(careers.filter((c) => c.endlessWave >= 10).length / careers.length),
+    },
+    humanActions: {
+      abilityUsesPerCareer: Object.fromEntries(['q', 'e', 'f'].map((k) => [k, perCareer(careers.reduce((a, c) => a + (c.humanStats ? c.humanStats.abilityUses[k] : 0), 0))])),
+      pickupsTargetedPerCareer: perCareer(careers.reduce((a, c) => a + (c.humanStats ? c.humanStats.pickupsTargeted : 0), 0)),
     },
     health: {
       softlocks: careers.reduce((s, c) => s + c.softlocks.length, 0),

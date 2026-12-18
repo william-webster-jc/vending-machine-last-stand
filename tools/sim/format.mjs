@@ -34,6 +34,8 @@ export function formatReport(report) {
     out.push(`weapon shots: ${shareLine(cell.weapons.shotShare)}`);
     out.push(`weapon time : ${shareLine(cell.weapons.timeShare)}`);
     out.push(`economy/career: earned ${cell.economy.earnedPerCareer}  spent ${cell.economy.spentPerCareer}  left over ${cell.economy.cashLeftAtEnd}   bought: ${Object.entries(cell.economy.purchasesPerCareer).map(([k, v]) => `${k} x${v}`).join(', ') || 'nothing'}`);
+    out.push(`loot share of income: ${percent(cell.economy.lootShareOfIncome)}   human actions/career: abilities ${JSON.stringify(cell.humanActions.abilityUsesPerCareer)}, pickups targeted ${cell.humanActions.pickupsTargetedPerCareer}`);
+    if (cell.endless) out.push(`ENDLESS: wave reached mean ${cell.endless.meanWave} / median ${cell.endless.medianWave} / max ${cell.endless.maxWave}; reached wave 10: ${percent(cell.endless.reached10)}`);
     out.push(`boss: ${cell.boss.encounters} fights, ${cell.boss.defeated} won (${percent(cell.boss.defeatRate)}), ${cell.boss.nightsClearedWithBoss} boss nights cleared`);
     out.push(`screens/states seen: ${JSON.stringify(cell.health.screensSeen)}`);
     for (const e of cell.health.thrownErrors) out.push(`  THROWN x${e.count}: ${e.message}`);

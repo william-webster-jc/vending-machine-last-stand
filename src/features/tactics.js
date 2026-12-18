@@ -39,9 +39,9 @@ export default {
 
     // cost = cash price of ONE trap. effectRadius = how wide it hits when it goes off.
     traps: {
-      wet:    { name: 'WET FLOOR SIGN', blurb: 'SLIPS SCALPERS', cost: 25, triggerRadius: 10, effectRadius: 22, stunSeconds: 2.5, damageInBullets: 0.5 },
-      barrel: { name: 'EXPLOSIVE BARREL', blurb: 'BOOM ON CONTACT', cost: 60, triggerRadius: 12, effectRadius: 38, fuseSeconds: 0.5, damageInBullets: 5 },
-      tacks:  { name: 'THUMBTACKS', blurb: 'SLOWS A WHOLE PACK', cost: 30, triggerRadius: 14, effectRadius: 40, slowSeconds: 6 },
+      wet:    { name: 'WET FLOOR SIGN', blurb: 'SLIPS SCALPERS', cost: 20, triggerRadius: 10, effectRadius: 24, stunSeconds: 3, damageInBullets: 0.5 },
+      barrel: { name: 'EXPLOSIVE BARREL', blurb: 'BOOM ON CONTACT', cost: 40, triggerRadius: 12, effectRadius: 44, fuseSeconds: 0.5, damageInBullets: 8 },
+      tacks:  { name: 'THUMBTACKS', blurb: 'SLOWS A WHOLE PACK', cost: 20, triggerRadius: 14, effectRadius: 46, slowSeconds: 8 },
     },
     tacks: { slowFactor: 0.4 },
   },
