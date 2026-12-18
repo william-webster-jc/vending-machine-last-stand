@@ -243,9 +243,11 @@ export function drawFlankWarning(ctx, elapsed) {
 // A slim bar under the HUD. The message types itself out, holds, then clears.
 export function drawTicker(ctx, ticker, elapsed, y = 29) {
   if (!ticker.current) return;
-  const { width } = CONFIG.screen;
-  const x = 4;
-  const barWidth = width - 8;
+  // The strip sits BETWEEN the wall panel (left) and the loot/combo stack
+  // (right). QA: a full-width bar used to cover the WALL label and the combo
+  // counter. Long lines scroll: the newest letters stay visible at the right.
+  const x = 96;
+  const barWidth = 176;
 
   const fadeOut = Math.min(1, ticker.holdLeft / 0.6);
   ctx.save();
@@ -257,10 +259,16 @@ export function drawTicker(ctx, ticker, elapsed, y = 29) {
   ctx.fillRect(x, y, 2, 11);
 
   const lit = Math.floor(elapsed * 2) % 2 === 0;
-  drawText(ctx, 'RADIO', x + 6, y + 2, { color: lit ? '#4cd86a' : '#256a36' });
+  drawText(ctx, 'RADIO', x + 5, y + 2, { color: lit ? '#4cd86a' : '#256a36' });
 
   const shown = ticker.current.slice(0, Math.floor(ticker.typed));
-  drawText(ctx, shown, x + 40, y + 2, { color: ticker.urgent ? '#ffd0c0' : '#e8f0e0' });
+  const textLeft = x + 36;
+  const textRoom = barWidth - 38;
+  ctx.beginPath();
+  ctx.rect(textLeft, y, textRoom, 11);
+  ctx.clip();
+  const overflow = Math.max(0, measureText(shown) - textRoom);
+  drawText(ctx, shown, textLeft - overflow, y + 2, { color: ticker.urgent ? '#ffd0c0' : '#e8f0e0' });
   ctx.restore();
 }
 

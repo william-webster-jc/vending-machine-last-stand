@@ -71,7 +71,10 @@ export function drawWorldOverlay(ctx, world) {
   for (const p of s.popups) {
     const t = p.age / cfg().popupSeconds;
     ctx.globalAlpha = t > 0.7 ? 1 - (t - 0.7) / 0.3 : 1;
-    drawText(ctx, p.text, p.x, p.y - 8 - p.age * 22, {
+    // Keep wide text on screen (a tier name popped by a scalper at the right edge was cut off).
+    const half = measureText(p.text, p.scale) / 2 + 2;
+    const popupX = Math.max(half, Math.min(CONFIG.screen.width - half, p.x));
+    drawText(ctx, p.text, popupX, p.y - 8 - p.age * 22, {
       color: p.color, scale: p.scale, align: 'center', outlineColor: '#0d0a14',
     });
     ctx.globalAlpha = 1;

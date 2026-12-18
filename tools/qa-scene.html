@@ -1,0 +1,80 @@
+<!doctype html><meta charset="utf-8"><title>qa scene</title>
+<body style="margin:0;background:#000"><canvas id="c" style="width:100vw;image-rendering:pixelated;display:block"></canvas>
+<script type="module">
+// QA scene builder: fast-forwards the REAL engine with a bot, then freezes on a chosen moment.
+//   ?scene=play|title|options|pause|shop|payslip|gameover|records|mutators|briefing|perks|dev|howto|loot|types|summary
+//   &night=N &seconds=S &seed=N &modifier=blackout &mut=tiny,double &mode=endless|daily &weapon=1 &type=ram
+import { CONFIG } from '../src/config.js';
+import { drawScene } from '../src/render.js';
+import { initGame, updateGame, getWorld, getProfile, startNightForTools, enterScreen, startFreshCareer } from '../src/game.js';
+import { setInputOverride } from '../src/input.js';
+import { createBotInput } from '../src/botinput.js';
+import { setSeed } from '../src/rng.js';
+import { settings } from '../src/settings.js';
+import { spawnScalper } from '../src/entities/scalper.js';
+import { spawnPickup } from '../src/features/loot-drops.js';
+import { requestMode } from '../src/features/modes-run.js';
+const q = new URLSearchParams(location.search);
+const scene = q.get('scene') || 'play';
+const canvas = document.getElementById('c');
+canvas.width = CONFIG.screen.width; canvas.height = CONFIG.screen.height;
+const ctx = canvas.getContext('2d');
+const bot = createBotInput(); setInputOverride(bot);
+setSeed(Number(q.get('seed') || 5));
+settings.tutorialDone = true;
+if (q.get('god')) settings.devInvincibleWall = true;
+if (q.get('mut')) { const { getSave } = await import('../src/features/meta-store.js'); getSave().mutators = q.get('mut').split(','); }
+if (q.get('mode')) requestMode(q.get('mode'));
+initGame();
+if (q.get('modifier')) CONFIG.features.events.forceModifier = q.get('modifier');
+const night = Number(q.get('night') || 1);
+if (scene !== 'title') startNightForTools(night);
+const seconds = Number(q.get('seconds') || 0);
+const confirmAll = !['briefing', 'perks', 'mutators', 'records', 'summary'].includes(scene);
+function step(frames) {
+  for (let i = 0; i < frames; i++) {
+    const w = getWorld();
+    if (w.state.startsWith('feature:') && confirmAll) bot.pressConfirm();
+    if (w.state === 'playing') {
+      const t = w.scalpers.slice().sort((a, b) => a.x - b.x)[0];
+      if (t) { bot.aimAt(t.x, t.y - 14); bot.state.fire = i % 14 < 8; } else bot.state.fire = false;
+      bot.state.move.y = Math.sin(w.elapsedSeconds * 0.8) > 0 ? 1 : -1;
+    }
+    updateGame(1 / 60);
+  }
+}
+if (scene === 'types') {
+  step(60 * 3);
+  const w = getWorld(); w.scalpers.length = 0;
+  const ids = CONFIG.scalperTypes.map((t) => t.id);
+  ids.forEach((id, i) => { const s = spawnScalper(w, 1, id); s.x = 40 + (i % 6) * 36; s.y = 100 + Math.floor(i / 6) * 36; s.state = 'approaching'; });
+  step(5);
+} else if (scene === 'loot') {
+  step(60 * 3);
+  const w = getWorld();
+  ['cash', 'card', 'ammo', 'repair', 'powerup'].forEach((k, i) => spawnPickup(w, 180 + i * 6, 130 + i * 8, k));
+  step(60 * 2);
+} else if (scene === 'play') {
+  step(Math.round(seconds * 60));
+} else {
+  step(Math.round((['briefing','perks','mutators','records','summary'].includes(scene) ? seconds : Math.max(seconds, 20)) * 60));
+  const w = getWorld();
+  if (scene === 'pause') { w.state = 'paused'; w.menuIndex = 0; }
+  if (scene === 'options') { w.state = 'options'; w.menuIndex = 0; }
+  if (scene === 'dev') { settings.devMode = true; w.state = 'dev-panel'; }
+  if (scene === 'howto') w.state = 'instructions';
+  if (scene === 'shop') { getProfile().cash = 400; w.state = 'shop'; }
+  if (scene === 'payslip') { w.state = 'night-survived'; }
+  if (scene === 'gameover') { w.barricade.health = 0; w.state = 'game-over'; }
+  if (scene === 'records') enterScreen('meta.records');
+  if (scene === 'mutators') enterScreen('modes.mutators');
+  if (scene === 'summary') enterScreen('modes.summary');
+  if (scene === 'briefing') enterScreen('events.briefing');
+  if (scene === 'perks') enterScreen('perks.draft');
+  if (scene === 'title') { initGame(); }
+}
+if (scene === 'title') initGame();
+step(scene === 'play' || scene === 'types' || scene === 'loot' ? 0 : 2);
+drawScene(ctx, getWorld(), 60);
+document.title = 'ready:' + getWorld().state;
+</script>

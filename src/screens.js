@@ -13,7 +13,7 @@ import { getDifficulty } from './settings.js';
 import { getNightProgress } from './night.js';
 import { getWeapon } from './weapons.js';
 import { getPrimaryKey, keyLabel } from './keybindings.js';
-import { PAUSE_MENU, PAUSE_MENU_TOP_Y, getDevRowBox, getTitleMenu, getTitleMenuLayout, getOptionsMenuItems, getOptionsMenuLayout, getShopRowBox } from './layout.js';
+import { PAUSE_MENU, PAUSE_MENU_TOP_Y, getDevRowBox, getTitleMenu, getTitleMenuLayout, getOptionsMenuItems, getOptionsMenuLayout, getShopRowBox, getShopColumnLength } from './layout.js';
 
 
 // Menu screens get their own backdrop — a checked field, like the reference —
@@ -356,9 +356,9 @@ export function drawShopScreen(ctx, world) {
   });
 
   const rows = getShopRows(profile);
-  rows.forEach((row, index) => drawShopRow(ctx, row, index, world));
+  rows.forEach((row, index) => drawShopRow(ctx, row, index, world, rows.length));
 
-  const lastRow = getShopRowBox(rows.length - 1);
+  const lastRow = getShopRowBox(getShopColumnLength(rows.length) - 1, rows.length);
 
   // The selected row's description gets its own line under the list. With
   // fourteen rows there is no space to put it beside a name — it collided
@@ -379,9 +379,9 @@ export function drawShopScreen(ctx, world) {
   });
 }
 
-function drawShopRow(ctx, row, index, world) {
+function drawShopRow(ctx, row, index, world, rowCount) {
   const c = CONFIG.colors;
-  const box = getShopRowBox(index);
+  const box = getShopRowBox(index, rowCount);
   const isSelected = world.hoveredShopRow === index;
 
   // Selected rows sit on a bright bar; the rest on the dark panel. Same idea
@@ -403,7 +403,7 @@ function drawShopRow(ctx, row, index, world) {
   // With thirteen rows there's no room for a second line on every one, so
   // the detail moves inline beside the name and only the SELECTED row shows
   // it in full underneath.
-  drawText(ctx, row.name, box.x + 17, box.y + 2, {
+  drawText(ctx, row.name, box.x + (index >= 9 ? 21 : 17), box.y + 2, {
     color: nameColor,
     outlineColor: c.inkOutline,
     bold: true,

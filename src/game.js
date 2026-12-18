@@ -580,7 +580,7 @@ function trackHoveredRow(rows) {
 
 function findRowAt(point, rowCount) {
   for (let index = 0; index < rowCount; index++) {
-    const box = getShopRowBox(index);
+    const box = getShopRowBox(index, rowCount);
 
     const inside =
       point.x >= box.x &&
@@ -671,4 +671,11 @@ function updateFeatureScreen(screenId, deltaSeconds) {
 // Shortcut for "choose START SHIFT on the title screen".
 export function startShift() {
   startFreshCareer();
+}
+
+// For the QA / screenshot pages: jump straight to night N of a fresh career.
+export function startNightForTools(day) {
+  profile = createProfile();
+  profile.day = day;
+  beginNight();
 }
