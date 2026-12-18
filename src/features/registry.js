@@ -25,6 +25,7 @@ import { CONFIG } from '../config.js';
 import { FEATURES } from './index.js';
 
 export const featureErrors = [];
+const MAX_RECORDED_ERRORS = 500;
 const alreadyLogged = new Set();
 
 // Each feature may ship default settings in `config`. They land in
@@ -77,7 +78,8 @@ function call(feature, hookName, args) {
   try {
     return feature[hookName](...args);
   } catch (error) {
-    featureErrors.push({
+    // Capped: a hook that throws every frame must not grow this list forever.
+    if (featureErrors.length < MAX_RECORDED_ERRORS) featureErrors.push({
       feature: feature.id,
       hook: hookName,
       message: String(error && error.message),

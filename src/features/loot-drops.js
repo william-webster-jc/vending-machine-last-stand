@@ -144,8 +144,14 @@ function collect(world, p) {
   } else if (p.kind === 'repair') {
     const wall = world.barricade;
     const amount = Math.round(wall.maxHealth * c.repairFractionOfWall);
-    wall.health = Math.min(wall.maxHealth, wall.health + amount);
-    addPopup(world, x, y, `WALL +${amount}`, '#7be07b');
+    if (wall.isBroken) {
+      // A smashed wall stays smashed until morning (see tech.js). Healing it here left a
+      // wall with health but still flagged broken. QUICK REPAIR (E) is the way to revive one.
+      addPopup(world, x, y, 'WALL IS DOWN', '#ff7a5a');
+    } else {
+      wall.health = Math.min(wall.maxHealth, wall.health + amount);
+      addPopup(world, x, y, `WALL +${amount}`, '#7be07b');
+    }
     playMenuConfirm();
   } else if (p.kind === 'powerup') {
     const power = c.powerups[p.data.power];

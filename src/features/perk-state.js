@@ -5,7 +5,7 @@
 //   profile.fx.perks = { owned: { perkId: copies }, order: [perkId, ...] }
 // =============================================================================
 
-import { random } from '../rng.js';
+import { random, runInStream } from '../rng.js';
 import { CONFIG } from '../config.js';
 import { PERKS, PERK_BY_ID, RARITIES, SYNERGIES } from './perk-data.js';
 
@@ -79,6 +79,11 @@ export function canOffer(profile, perk) {
 // Roll `count` different perks, weighted by rarity and favouring synergies.
 // Uses the seeded random() so a given seed always offers the same draft.
 export function rollDraft(profile, count) {
+  // Own dice stream, so the offer depends on the seed and what you own, not on how many shots you fired.
+  return runInStream('draft', () => rollDraftOnStream(profile, count));
+}
+
+function rollDraftOnStream(profile, count) {
   const pool = PERKS.filter((perk) => canOffer(profile, perk));
   const picks = [];
 

@@ -68,7 +68,9 @@ export function updateTutorial(world, prefs, deltaSeconds, finish) {
   const state = world.fx.ui;
   if (world.nightBannerTimer > 0) return; // let the NIGHT 1 banner finish first
 
-  if (!state.tutorial) {
+  // Also rebuild when the last run finished: "replay tutorial" in Options flips it
+  // back on mid-night, and indexing past the last step crashed every frame.
+  if (!state.tutorial || state.tutorial.index >= state.tutorial.steps.length) {
     state.tutorial = {
       steps: buildSteps(world), index: 0, stepTime: 0, shotsFired: 0,
       startX: world.guard.x, startY: world.guard.y, startWeapon: world.guard.weaponId,

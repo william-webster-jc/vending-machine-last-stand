@@ -35,6 +35,12 @@ export default {
     updatePopups(world, dt);
   },
 
+  // WALL SHIELD: no damage at all while it lasts, including the killing blow.
+  barricadeDamage(amount, world) {
+    const state = world.fx.loot;
+    return state && state.effects && state.effects.shield > 0 ? 0 : amount;
+  },
+
   onBossDefeated(world) {
     dropBossLoot(world);
   },

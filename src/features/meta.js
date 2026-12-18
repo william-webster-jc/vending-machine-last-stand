@@ -30,8 +30,13 @@ const config = {
 
 let secondsSinceFlush = 0;
 
+// Dev mode can be flipped on from the pause menu's options, cheated with, and
+// flipped back off before dying. Remember that it was ever on during this career
+// so such a run never counts for achievements or the high score table.
+let cheatedThisCareer = false;
+
 function isTracking() {
-  return !settings.devMode;
+  return !settings.devMode && !cheatedThisCareer;
 }
 
 // Tunables live in CONFIG.features.meta (a copy of `config` below), so a
@@ -114,6 +119,7 @@ export default {
   },
 
   onProfileCreate(profile) {
+    cheatedThisCareer = false;
     profile.fx.meta = { counted: false, unlockedThisRun: [], lastRun: null };
   },
 
@@ -122,6 +128,7 @@ export default {
   },
 
   onFrame(world, deltaSeconds) {
+    if (settings.devMode) cheatedThisCareer = true;
     updateToasts(deltaSeconds, cfg().toastSeconds);
 
     secondsSinceFlush += deltaSeconds;

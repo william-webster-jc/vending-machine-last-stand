@@ -71,12 +71,26 @@ export function updateRevives(world, dt) {
   }
 }
 
+// Puffs and floating words age here, in the game update, NOT while drawing:
+// drawing at 144 Hz used to make them expire 2.4x faster, and a paused or
+// headless game never cleared them at all.
+export function updateEffects(world, dt) {
+  const shared = world.fx.enemies;
+  for (let i = shared.puffs.length - 1; i >= 0; i--) {
+    shared.puffs[i].age += dt;
+    if (shared.puffs[i].age > 0.45) shared.puffs.splice(i, 1);
+  }
+  for (let i = shared.floaters.length - 1; i >= 0; i--) {
+    shared.floaters[i].age += dt;
+    if (shared.floaters[i].age > 1.4) shared.floaters.splice(i, 1);
+  }
+}
+
 // -----------------------------------------------------------------------------
 // DRAWING THE EFFECTS
 // -----------------------------------------------------------------------------
 export function drawEnemyEffects(ctx, world) {
   const shared = world.fx.enemies;
-  const dt = 1 / 60;
 
   // A dotted beam from the medic to the body it is working on, and a ring that
   // closes in as the timer runs down.
@@ -94,10 +108,7 @@ export function drawEnemyEffects(ctx, world) {
     ctx.fillRect(Math.round(revive.x) - 1, Math.round(revive.y) - size - 2, 1, 2);
   }
 
-  for (let i = shared.puffs.length - 1; i >= 0; i--) {
-    const puff = shared.puffs[i];
-    puff.age += dt;
-    if (puff.age > 0.45) { shared.puffs.splice(i, 1); continue; }
+  for (const puff of shared.puffs) {
     ctx.globalAlpha = 1 - puff.age / 0.45;
     ctx.fillStyle = puff.color;
     const r = 3 + Math.round(puff.age * 18);
@@ -106,10 +117,7 @@ export function drawEnemyEffects(ctx, world) {
     ctx.globalAlpha = 1;
   }
 
-  for (let i = shared.floaters.length - 1; i >= 0; i--) {
-    const floater = shared.floaters[i];
-    floater.age += dt;
-    if (floater.age > 1.4) { shared.floaters.splice(i, 1); continue; }
+  for (const floater of shared.floaters) {
     // Keep the words on screen: a floater by the machine used to be cut off at the left edge.
     const half = measureText(floater.text) / 2 + 2;
     const floaterX = Math.max(half, Math.min(CONFIG.screen.width - half, floater.x));

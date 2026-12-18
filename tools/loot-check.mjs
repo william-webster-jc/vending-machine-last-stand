@@ -78,6 +78,8 @@ const hpBefore = w.barricade.health;
 w.barricade.health -= 10;               // simulate a hit, as damageBarricade would
 updateGame(1 / 60);
 check(w.barricade.health >= hpBefore - 0.001, 'shield undoes wall damage');
+// Night modifiers (BLACKOUT, FOG) also slow the crowd, depending on the seed; switch tonight's off so this tests slow-mo alone.
+w.fx.events.modifier = null;
 L.effects.slowmo = 0.01;
 for (let i = 0; i < 5; i++) updateGame(1 / 60);
 check(w.enemyTimeScale === 1, 'slow-mo hands the clock back');

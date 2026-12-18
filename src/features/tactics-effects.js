@@ -55,7 +55,10 @@ export function applyStatusEffects(world, dt) {
 // update. Pay that back so being stunned really does stop them.
 export function refundDamage(world, scalper, dt, fraction) {
   if (scalper.state === SCALPER_STATE.ATTACKING_BARRICADE && !world.barricade.isBroken) {
-    const back = CONFIG.scalper.attackDamagePerSecond * dt * fraction;
+    // The core chewed the wall on the SLOWED clock (dt * enemyTimeScale), so pay
+    // back on that same clock. Refunding full dt under fog / slow-mo / ALARM
+    // handed the wall more health than the scalper had taken off it.
+    const back = CONFIG.scalper.attackDamagePerSecond * dt * world.enemyTimeScale * fraction;
     world.barricade.health = Math.min(world.barricade.maxHealth, world.barricade.health + back);
   }
   if (scalper.state === SCALPER_STATE.AT_MACHINE && isInFrontOfMachine(scalper)) {
