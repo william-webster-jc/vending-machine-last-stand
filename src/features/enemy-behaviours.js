@@ -32,7 +32,9 @@ export function addPuff(world, x, y, color = '#c8b8ff') {
   world.fx.enemies.puffs.push({ x, y, age: 0, color });
 }
 export function addFloater(world, text, x, y, color) {
-  world.fx.enemies.floaters.push({ text, x, y, age: 0, color });
+  // Two words popping at the same spot (PACK STOLEN! then PACK BACK!) used to print on top of each other.
+  const recent = world.fx.enemies.floaters.filter((f) => f.age < 0.8 && Math.abs(f.x - x) < 60).length;
+  world.fx.enemies.floaters.push({ text, x, y: y - recent * 9, age: 0, color });
 }
 
 // -----------------------------------------------------------------------------

@@ -7,7 +7,7 @@
 import { CONFIG } from '../config.js';
 import { spawnScalper } from '../entities/scalper.js';
 import { addPuff } from './enemy-behaviours.js';
-import { drawText } from '../font.js';
+import { drawText, measureText } from '../font.js';
 
 const NEVER_REVIVED = ['medic', 'kid'];
 
@@ -110,7 +110,10 @@ export function drawEnemyEffects(ctx, world) {
     const floater = shared.floaters[i];
     floater.age += dt;
     if (floater.age > 1.4) { shared.floaters.splice(i, 1); continue; }
-    drawText(ctx, floater.text, floater.x, floater.y - floater.age * 14, {
+    // Keep the words on screen: a floater by the machine used to be cut off at the left edge.
+    const half = measureText(floater.text) / 2 + 2;
+    const floaterX = Math.max(half, Math.min(CONFIG.screen.width - half, floater.x));
+    drawText(ctx, floater.text, floaterX, floater.y - floater.age * 14, {
       color: floater.color, align: 'center', outlineColor: '#000000',
     });
   }

@@ -262,8 +262,8 @@ export function drawTicker(ctx, ticker, elapsed, y = 29) {
   drawText(ctx, 'RADIO', x + 5, y + 2, { color: lit ? '#4cd86a' : '#256a36' });
 
   const shown = ticker.current.slice(0, Math.floor(ticker.typed));
-  const textLeft = x + 36;
-  const textRoom = barWidth - 38;
+  const textLeft = x + 40;
+  const textRoom = barWidth - 42;
   ctx.beginPath();
   ctx.rect(textLeft, y, textRoom, 11);
   ctx.clip();

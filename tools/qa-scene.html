@@ -23,11 +23,11 @@ const bot = createBotInput(); setInputOverride(bot);
 setSeed(Number(q.get('seed') || 5));
 settings.tutorialDone = true;
 if (q.get('god')) settings.devInvincibleWall = true;
-if (q.get('mut')) { const { getSave } = await import('../src/features/meta-store.js'); getSave().mutators = q.get('mut').split(','); }
-if (q.get('mode')) requestMode(q.get('mode'));
 initGame();
+if (q.get('mut')) { const { getSave } = await import('../src/features/meta-store.js'); getSave().mutators = q.get('mut').split(','); }
 if (q.get('modifier')) CONFIG.features.events.forceModifier = q.get('modifier');
 const night = Number(q.get('night') || 1);
+if (q.get('mode')) requestMode(q.get('mode'));
 if (scene !== 'title') startNightForTools(night);
 const seconds = Number(q.get('seconds') || 0);
 const confirmAll = !['briefing', 'perks', 'mutators', 'records', 'summary'].includes(scene);
@@ -43,7 +43,12 @@ function step(frames) {
     updateGame(1 / 60);
   }
 }
-if (scene === 'types') {
+if (scene === 'sunrise' || scene === 'realover') {
+  // Play until the night really ends (sunrise or defeat), then linger a little.
+  const endState = scene === 'sunrise' ? 'night-survived' : 'game-over';
+  for (let i = 0; i < 60 * 400 && getWorld().state !== endState && !(scene === 'realover' && getWorld().state.startsWith('feature:modes')); i++) step(1);
+  step(Math.round(seconds * 60));
+} else if (scene === 'types') {
   step(60 * 3);
   const w = getWorld(); w.scalpers.length = 0;
   const ids = CONFIG.scalperTypes.map((t) => t.id);
