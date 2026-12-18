@@ -17,5 +17,6 @@ import modes from './modes.js';
 import access from './access.js';
 import music from './music.js';
 import ui from './ui.js';
+import guide from './guide.js';
 
-export const FEATURES = [loot, perks, events, enemies, tactics, meta, modes, access, music, ui];
+export const FEATURES = [loot, perks, events, enemies, tactics, meta, modes, access, music, ui, guide];

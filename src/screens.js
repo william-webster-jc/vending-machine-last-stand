@@ -13,7 +13,7 @@ import { getDifficulty } from './settings.js';
 import { getNightProgress } from './night.js';
 import { getWeapon } from './weapons.js';
 import { getPrimaryKey, keyLabel } from './keybindings.js';
-import { PAUSE_MENU, PAUSE_MENU_TOP_Y, getDevRowBox, getTitleMenu, getTitleMenuLayout, getOptionsMenuItems, getOptionsMenuLayout, getShopRowBox, getShopColumnLength } from './layout.js';
+import { PAUSE_MENU, PAUSE_MENU_TOP_Y, PAUSE_MENU_ROW_HEIGHT, getDevRowBox, getTitleMenu, getTitleMenuLayout, getOptionsMenuItems, getOptionsMenuLayout, getShopRowBox, getShopColumnLength } from './layout.js';
 
 
 // Menu screens get their own backdrop — a checked field, like the reference —
@@ -148,9 +148,10 @@ export function drawPauseScreen(ctx, world) {
     PAUSE_MENU.map((label) => ({ label })),
     PAUSE_MENU_TOP_Y,
     world.menuIndex,
+    PAUSE_MENU_ROW_HEIGHT,
   );
 
-  drawText(ctx, "ABANDONING LOSES TONIGHT'S PAY", width / 2, 158, {
+  drawText(ctx, "ABANDONING ENDS THE WHOLE RUN", width / 2, 158, {
     color: c.cashShort,
     align: 'center',
   });
