@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>guide shots</title>
+<body style="margin:0;background:#000"><canvas id="c" style="width:1152px;height:648px;image-rendering:pixelated;display:block"></canvas>
+<script type="module">
+// One screenshot of the GAME GUIDE:  guide-shots.html?sheet=3   (1-based)
+//   ?scene=title|pause shows the menu entry instead.
+//   ?scene=guide&click=x,y sends a click first (tests mouse flipping).
+import { CONFIG } from '../src/config.js';
+import { drawScene } from '../src/render.js';
+import { initGame, updateGame, getWorld, enterScreen, startShift } from '../src/game.js';
+import { featureErrors } from '../src/features/registry.js';
+
+const params = new URLSearchParams(location.search);
+const scene = params.get('scene') || 'guide';
+const sheet = Number(params.get('sheet') || 1);
+const canvas = document.getElementById('c');
+canvas.width = CONFIG.screen.width; canvas.height = CONFIG.screen.height;
+const ctx = canvas.getContext('2d');
+
+initGame();
+if (scene === 'pause') { startShift(); for (let i = 0; i < 60; i++) updateGame(1 / 60); getWorld().state = 'paused'; getWorld().menuIndex = 2; }
+else if (scene === 'guide') {
+  enterScreen('guide.book');
+  drawScene(ctx, getWorld(), 60);               // builds the sheets
+  getWorld().screenData.index = sheet - 1;
+}
+for (let i = 0; i < 3; i++) drawScene(ctx, getWorld(), 60);
+document.title = featureErrors.length ? 'ERRORS ' + JSON.stringify(featureErrors) : 'ready';
+</script>

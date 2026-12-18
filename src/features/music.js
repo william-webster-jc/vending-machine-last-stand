@@ -64,7 +64,7 @@ function chooseMood(world) {
 // can be changed from the options screen; the winner becomes the default here.
 function getTitleTrackId() {
   const wanted = CONFIG.features.music.titleTrack;
-  return TITLE_OPTION_IDS.includes(wanted) ? wanted : 'title-a';
+  return TITLE_OPTION_IDS.includes(wanted) ? wanted : 'title-doom';
 }
 
 function stepSettingByTenth(current, direction) {
@@ -79,8 +79,8 @@ export default {
     dangerWallFraction: 0.3,
     // How tense a fresh night starts (0 = just a bass line, 1 = everything).
     startIntensity: 0.3,
-    // Which title song plays: 'title-a' .. 'title-d'.
-    titleTrack: 'title-a',
+    // Which title song plays: 'title-doom' (default) or 'title-a' .. 'title-d'.
+    titleTrack: 'title-doom',
     // Extra tension added while the wall is nearly gone.
     dangerIntensityBoost: 0.35,
     // Seconds between low-wall alarm pips.
@@ -124,7 +124,7 @@ export default {
     return [{
       id: 'titleTheme',
       label: 'TITLE THEME',
-      blurb: 'PICK THE TITLE SCREEN SONG. A STOMP, B HELLMARCH, C BLAST, D BOX ART HERO.',
+      blurb: 'PICK THE TITLE SCREEN SONG. DOOM-STYLE, A STOMP, B HELLMARCH, C BLAST, D BOX ART HERO.',
       getValue: () => TITLE_OPTION_NAMES[getTitleTrackId()],
       onChange: (direction) => {
         const index = TITLE_OPTION_IDS.indexOf(getTitleTrackId());

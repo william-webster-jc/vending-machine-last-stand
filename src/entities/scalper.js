@@ -172,6 +172,18 @@ export function updateScalpers(world, deltaSeconds) {
   }
 
   separateScalpers(scalpers);
+
+  // The crowd shoves from behind, and separation can push a scalper that is
+  // chewing the wall LEFT, straight through it (QA: night 7 had a dozen
+  // shoppers "attacking" from inside the store, even standing past the machine).
+  // Anyone still attacking an intact wall stays on its right-hand side.
+  if (!world.barricade.isBroken) {
+    for (const scalper of scalpers) {
+      if (scalper.state !== SCALPER_STATE.ATTACKING_BARRICADE) continue;
+      const stopLine = getBarricadeStopLine(scalper);
+      if (scalper.x < stopLine) scalper.x = stopLine;
+    }
+  }
 }
 
 // Stop scalpers standing inside each other.

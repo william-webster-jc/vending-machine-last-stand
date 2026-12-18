@@ -31,6 +31,10 @@ export function chooseBossFrame(boss) {
     case BOSS_STATE.ATTACKING:
       return Math.floor(boss.stateTimer * 3) % 2 === 0 ? 'attack0' : 'attack1';
     default:
+      // At the glass he rummages instead of walking.
+      if (boss.state === BOSS_STATE.RAIDING && boss.x <= 80 + boss.width) {
+        return Math.floor(boss.stateTimer * 3) % 2 === 0 ? 'attack0' : 'attack1';
+      }
       // Footsteps are tied to distance walked, so his feet never skate.
       return WALK_FRAMES[Math.floor(boss.x / 7) & 3];
   }

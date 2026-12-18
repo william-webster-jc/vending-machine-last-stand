@@ -893,6 +893,21 @@ export const CONFIG = {
     advanceSpeed: 15,
     chargeSpeed: 135,
 
+    // THE ENTRANCE. He comes from BEHIND: a stockroom door in the back wall
+    // rattles, bursts open, and he steps out into the lane at the very back of
+    // the floor, behind the horde. He never walks through the crowd.
+    doorX: 350,
+    // How far behind the back row of scalpers his feet are. Scalpers can never
+    // stand further back than walkTopY, so this keeps him strictly behind them.
+    laneBehindCrowd: 7,
+    doorRattleSeconds: 2.0,
+    // Out of the door he walks this far left before he starts his advance.
+    exitWalkDistance: 55,
+
+    // Once the wall is down he heads for the machine; at the glass he counts as
+    // this many scalpers buying packs.
+    raidBuyerCount: 3,
+
     // How much of an ordinary shot gets through his plating. Low on purpose:
     // chipping him down is not the plan.
     armorDamageFactor: 0.16,

@@ -23,7 +23,7 @@ import { collectHook } from './features/registry.js';
 export function getTitleMenu() {
   return [
     { id: 'start', label: 'START SHIFT' },
-    { id: 'instructions', label: 'INSTRUCTIONS' },
+    { id: 'guide', label: 'GAME GUIDE' },
     { id: 'options', label: 'OPTIONS' },
     ...collectHook('titleMenuItems'),
   ];
@@ -40,8 +40,10 @@ export function getTitleMenuLayout(count) {
 // PAUSE
 // -----------------------------------------------------------------------------
 
-export const PAUSE_MENU = ['RESUME SHIFT', 'OPTIONS', 'ABANDON SHIFT'];
-export const PAUSE_MENU_TOP_Y = 104;
+export const PAUSE_MENU = ['RESUME SHIFT', 'OPTIONS', 'GAME GUIDE', 'ABANDON SHIFT'];
+export const PAUSE_MENU_TOP_Y = 102;
+// Four rows now, so they sit a little tighter to clear the warning text below.
+export const PAUSE_MENU_ROW_HEIGHT = 13;
 
 // -----------------------------------------------------------------------------
 // DEVELOPER PANEL
@@ -119,12 +121,26 @@ export function formatVolume(volume) {
 
 export const SHOP_ROW_TOP = 28;
 export const SHOP_ROW_SPACING = 12;
+// With more than 13 rows a single column runs off the screen (QA: 17 rows hid
+// the last ones and the "ENTER - START NIGHT" prompt), so the list splits into
+// two columns.
+const SHOP_ONE_COLUMN_MAX = 13;
 
-export function getShopRowBox(index) {
+export function getShopColumnLength(rowCount) {
+  return rowCount > SHOP_ONE_COLUMN_MAX ? Math.ceil(rowCount / 2) : rowCount;
+}
+
+export function getShopRowBox(index, rowCount = SHOP_ONE_COLUMN_MAX) {
+  if (rowCount <= SHOP_ONE_COLUMN_MAX) {
+    return { x: 30, y: SHOP_ROW_TOP + index * SHOP_ROW_SPACING, width: CONFIG.screen.width - 60, height: 10 };
+  }
+  const perColumn = getShopColumnLength(rowCount);
+  const column = Math.floor(index / perColumn);
+  const width = Math.floor((CONFIG.screen.width - 24) / 2);
   return {
-    x: 30,
-    y: SHOP_ROW_TOP + index * SHOP_ROW_SPACING,
-    width: CONFIG.screen.width - 60,
+    x: 8 + column * (width + 8),
+    y: SHOP_ROW_TOP + (index % perColumn) * SHOP_ROW_SPACING,
+    width,
     height: 10,
   };
 }

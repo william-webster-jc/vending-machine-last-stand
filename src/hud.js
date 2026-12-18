@@ -414,6 +414,8 @@ function getBossCaption(boss) {
       return { text: 'INCOMING', color: c.weakPointOpen, loud: true };
     case BOSS_STATE.STAGGERED:
       return { text: 'STAGGERED - HIT HIM', color: c.cash, loud: true };
+    case BOSS_STATE.RAIDING:
+      return { text: 'HE IS AT THE MACHINE', color: c.weakPointOpen, loud: true };
     case BOSS_STATE.ATTACKING:
       return { text: 'HE IS ON THE BARRICADE', color: c.ammoLow, loud: false };
     default:
