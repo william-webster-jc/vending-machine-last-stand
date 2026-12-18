@@ -102,6 +102,8 @@ export function createWorld(profile) {
     // THE RESELLER, once he's turned up. null on ordinary nights.
     boss: null,
     bossDefeated: false,
+    // The stockroom door scene that precedes him (null until it starts).
+    bossEntrance: null,
 
     // Turrets on the wall, mines in the approach, and the repair drone.
     tech: createTech(profile),

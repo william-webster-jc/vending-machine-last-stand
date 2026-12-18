@@ -55,6 +55,13 @@ function countBuyers(world) {
     count++;
   }
 
+  // THE RESELLER, once he has walked through the broken wall, loots it too.
+  const boss = world.boss;
+  if (boss && boss.health > 0 && boss.state === 'raiding') {
+    const atTheGlass = boss.x <= CONFIG.machine.x + CONFIG.machine.width + boss.width / 2 + 1;
+    if (atTheGlass) count += CONFIG.boss.raidBuyerCount;
+  }
+
   return count;
 }
 

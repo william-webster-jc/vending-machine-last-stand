@@ -16,18 +16,20 @@
 
 import { CONFIG } from '../config.js';
 import { spawnScalper } from './scalper.js';
+import { random } from '../rng.js';
 import { addShake, spawnSplinters } from '../juice.js';
 import { damageBarricade } from './barricade.js';
 import { playWeakPointOpen, playBossStaggered, playBossSlam } from '../audio.js';
 
 export const BOSS_STATE = {
-  ARRIVING: 'arriving',       // walking in from off-screen
+  ARRIVING: 'arriving',       // stepping out of the stockroom door, behind the horde
   ADVANCING: 'advancing',     // closing on the barricade, calling in help
   WINDING_UP: 'winding-up',   // reared back, WEAK POINT OPEN
   CHARGING: 'charging',       // the window was missed; here he comes
   SLAMMING: 'slamming',       // hitting the barricade after a charge
   STAGGERED: 'staggered',     // interrupted, face down, fully vulnerable
   ATTACKING: 'attacking',     // stood at the wall tearing at it
+  RAIDING: 'raiding',         // the wall is down: he is at the machine, helping himself
 };
 
 const SPRITE_WIDTH = 20;
@@ -38,8 +40,11 @@ export function createBoss(day) {
   const health = cfg.healthPerNight * day;
 
   return {
-    x: CONFIG.screen.width + 40,
-    y: CONFIG.world.walkBottomY - 8,
+    // Out of the stockroom door in the back wall, in the lane BEHIND the
+    // crowd's back row (see boss-entrance.js). His y never changes, so he can
+    // never be standing inside a scalper.
+    x: cfg.doorX,
+    y: CONFIG.world.walkTopY - cfg.laneBehindCrowd,
 
     width: Math.round(SPRITE_WIDTH * cfg.sizeScale),
     height: Math.round(SPRITE_HEIGHT * cfg.sizeScale),
@@ -156,7 +161,7 @@ export function updateBoss(world, deltaSeconds) {
       advance(boss, world, deltaSeconds);
       break;
     case BOSS_STATE.WINDING_UP:
-      windUp(boss, deltaSeconds);
+      windUp(boss, world, deltaSeconds);
       break;
     case BOSS_STATE.CHARGING:
       charge(boss, world, deltaSeconds);
@@ -169,6 +174,9 @@ export function updateBoss(world, deltaSeconds) {
       break;
     case BOSS_STATE.ATTACKING:
       attackBarricade(boss, world, deltaSeconds);
+      break;
+    case BOSS_STATE.RAIDING:
+      raidMachine(boss, world, deltaSeconds);
       break;
   }
 }
@@ -197,12 +205,17 @@ function checkEnrage(boss) {
 function arrive(boss, deltaSeconds) {
   boss.x -= CONFIG.boss.advanceSpeed * 2 * deltaSeconds;
 
-  if (boss.x <= CONFIG.screen.width - 40) {
+  if (boss.x <= CONFIG.boss.doorX - CONFIG.boss.exitWalkDistance) {
     setState(boss, BOSS_STATE.ADVANCING);
   }
 }
 
 function advance(boss, world, deltaSeconds) {
+  if (world.barricade.isBroken) {
+    setState(boss, BOSS_STATE.RAIDING);
+    return;
+  }
+
   moveToward(boss, getBarricadeStopLine(boss), CONFIG.boss.advanceSpeed, deltaSeconds);
 
   boss.summonCountdown -= deltaSeconds;
@@ -230,7 +243,7 @@ function beginWindup(boss) {
   playWeakPointOpen();
 }
 
-function windUp(boss, deltaSeconds) {
+function windUp(boss, world, deltaSeconds) {
   const cfg = CONFIG.boss;
   const window = boss.enraged ? cfg.windupSecondsEnraged : cfg.windupSeconds;
 
@@ -242,6 +255,12 @@ function windUp(boss, deltaSeconds) {
   }
 
   if (boss.stateTimer >= window) {
+    // Nothing left to charge at: the wall is already down.
+    if (world.barricade.isBroken) {
+      boss.windupCountdown = CONFIG.boss.windupEverySeconds;
+      setState(boss, BOSS_STATE.RAIDING);
+      return;
+    }
     setState(boss, BOSS_STATE.CHARGING, 'INCOMING');
   }
 }
@@ -263,6 +282,15 @@ function charge(boss, world, deltaSeconds) {
 
     setState(boss, BOSS_STATE.SLAMMING);
   }
+}
+
+function raidMachine(boss, world, deltaSeconds) {
+  const machine = CONFIG.machine;
+  moveToward(boss, machine.x + machine.width + boss.width / 2, CONFIG.boss.advanceSpeed, deltaSeconds);
+
+  // He still rears back, so a lost wall is not also a lost fight.
+  boss.windupCountdown -= deltaSeconds;
+  if (boss.windupCountdown <= 0) beginWindup(boss);
 }
 
 function slam(boss, deltaSeconds) {
@@ -298,8 +326,12 @@ function summonHelp(boss, world) {
   const cfg = CONFIG.boss;
   const count = boss.enraged ? cfg.summonCount + 1 : cfg.summonCount;
 
+  // They pour out of the same stockroom door he used, behind the crowd, rather
+  // than appearing from the screen edge in the middle of it.
   for (let i = 0; i < count; i++) {
-    spawnScalper(world, 1);
+    const helper = spawnScalper(world, 1);
+    helper.x = cfg.doorX + i * 10;
+    helper.y = CONFIG.world.walkTopY + random() * 14;
   }
 
   boss.summonCountdown = boss.enraged ? cfg.summonEverySeconds * 0.6 : cfg.summonEverySeconds;

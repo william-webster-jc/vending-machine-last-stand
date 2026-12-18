@@ -16,7 +16,8 @@ import { spawnScalper } from './entities/scalper.js';
 import { GAME_STATE } from './world.js';
 import { calculatePay, getNightlyWages, addFeaturePayLines } from './shop.js';
 import { getDifficulty } from './settings.js';
-import { createBoss, updateBoss } from './entities/boss.js';
+import { updateBoss } from './entities/boss.js';
+import { startBossEntrance, updateBossEntrance, tickBossDoor } from './entities/boss-entrance.js';
 import { playSunrise } from './audio.js';
 import { runHook, reduceHook } from './features/registry.js';
 
@@ -34,6 +35,8 @@ export function updateNight(world, deltaSeconds) {
 
   updateAssault(world, deltaSeconds);
   updateBossArrival(world);
+  updateBossEntrance(world, deltaSeconds);
+  tickBossDoor(world, deltaSeconds);
   updateBoss(world, deltaSeconds);
 
   if (getNightProgress(world) >= 1) {
@@ -99,14 +102,14 @@ export function isBossNight(day) {
   return Boolean(reduceHook('isBossNight', day % CONFIG.boss.everyNights === 0, day));
 }
 
-// He doesn't open the night — he walks in part way through, once you've
-// settled into holding the wall. The interruption is the point.
+// He doesn't open the night — he bursts out of the stockroom part way through,
+// once you've settled into holding the wall. The interruption is the point.
 function updateBossArrival(world) {
-  if (world.boss || world.bossDefeated) return;
+  if (world.boss || world.bossDefeated || world.bossEntrance) return;
   if (!isBossNight(world.day)) return;
   if (getNightProgress(world) < CONFIG.boss.arrivesAtProgress) return;
 
-  world.boss = createBoss(world.day);
+  startBossEntrance(world);
 }
 
 // -----------------------------------------------------------------------------

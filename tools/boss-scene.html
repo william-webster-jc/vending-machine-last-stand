@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>boss scene</title>
+<body style="margin:0;background:#000"><canvas id="c" style="width:100vw;image-rendering:pixelated"></canvas>
+<script type="module">
+// Forces a boss night (night 3) and fast-forwards. Frame-by-frame reading aid.
+// URL options: ?seconds=20&seed=5   (boss arrives ~16.5s into the night)
+import { CONFIG } from '../src/config.js';
+import { drawScene } from '../src/render.js';
+import { initGame, updateGame, getWorld, startShift, getProfile } from '../src/game.js';
+import { setInputOverride } from '../src/input.js';
+import { createBotInput } from '../src/botinput.js';
+import { setSeed } from '../src/rng.js';
+const q = new URLSearchParams(location.search);
+const canvas = document.getElementById('c');
+canvas.width = CONFIG.screen.width; canvas.height = CONFIG.screen.height;
+const ctx = canvas.getContext('2d');
+const bot = createBotInput(); setInputOverride(bot);
+setSeed(Number(q.get('seed') || 5));
+initGame();
+getProfile().day = 3; startShift();
+getWorld().day = 3;
+const seconds = Number(q.get('seconds') || 20);
+const aimAtBoss = q.get('aim') !== '0';
+for (let i = 0; i < seconds * 60; i++) {
+  const w = getWorld();
+  if (w.state.startsWith('feature:')) bot.pressConfirm();
+  const b = w.boss;
+  if (aimAtBoss && b && b.health > 0 && (b.state === 'winding-up' || b.state === 'staggered')) {
+    bot.aimAt(b.x, b.y - b.height * 0.5); bot.state.fire = true;
+  } else {
+    const t = w.scalpers.slice().sort((a, c2) => a.x - c2.x)[0];
+    if (t) { bot.aimAt(t.x, t.y - 14); bot.state.fire = true; } else bot.state.fire = false;
+  }
+  updateGame(1 / 60);
+}
+drawScene(ctx, getWorld(), 60);
+</script>
