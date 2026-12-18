@@ -28,7 +28,14 @@ if (q.get('mut')) { const { getSave } = await import('../src/features/meta-store
 if (q.get('modifier')) CONFIG.features.events.forceModifier = q.get('modifier');
 const night = Number(q.get('night') || 1);
 if (q.get('mode')) requestMode(q.get('mode'));
-if (scene !== 'title') startNightForTools(night);
+const kit = (profile) => {
+  if (!q.get('kit')) return;
+  settings.devMode = true;               // every weapon owned
+  profile.hiredGuards = Number(q.get('crew') || 3);
+  profile.techLevels = { turret: 2, mines: 2, drone: 2 };
+};
+if (scene !== 'title') startNightForTools(night, kit);
+let weaponPending = Number(q.get('weapon') || 0);
 const seconds = Number(q.get('seconds') || 0);
 const confirmAll = !['briefing', 'perks', 'mutators', 'records', 'summary'].includes(scene);
 function step(frames) {
@@ -36,6 +43,7 @@ function step(frames) {
     const w = getWorld();
     if (w.state.startsWith('feature:') && confirmAll) bot.pressConfirm();
     if (w.state === 'playing') {
+      if (weaponPending) { bot.state.digits.push(weaponPending); weaponPending = 0; }
       const t = w.scalpers.slice().sort((a, b) => a.x - b.x)[0];
       if (t) { bot.aimAt(t.x, t.y - 14); bot.state.fire = i % 14 < 8; } else bot.state.fire = false;
       bot.state.move.y = Math.sin(w.elapsedSeconds * 0.8) > 0 ? 1 : -1;

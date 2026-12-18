@@ -674,8 +674,9 @@ export function startShift() {
 }
 
 // For the QA / screenshot pages: jump straight to night N of a fresh career.
-export function startNightForTools(day) {
+export function startNightForTools(day, tweakProfile = null) {
   profile = createProfile();
   profile.day = day;
+  if (tweakProfile) tweakProfile(profile);
   beginNight();
 }

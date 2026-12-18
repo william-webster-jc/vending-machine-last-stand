@@ -191,20 +191,22 @@ function drawTitleLogo(ctx, width) {
   ctx.fillStyle = c.gameOverTitle;
   ctx.fillRect(0, 50, width, 1);
 
-  drawText(ctx, 'VENDING MACHINE', width / 2, 3, {
-    color: '#c8ccd6',
-    outlineColor: c.inkOutline,
-    bold: true,
-    scale: 2,
-    align: 'center',
-  });
-
   drawTextWithShadow(ctx, 'LAST STAND', width / 2, 19, {
     color: c.gameOverTitle,
     shadowColor: '#3a0a10',
     outlineColor: c.inkOutline,
     bold: true,
     scale: 4,
+    align: 'center',
+  });
+
+  // Drawn AFTER the big title: its outline and drop shadow used to paint over the
+  // bottom of these letters (QA: "VENDING" read as "UENNTNG").
+  drawText(ctx, 'VENDING MACHINE', width / 2, 2, {
+    color: '#c8ccd6',
+    outlineColor: c.inkOutline,
+    bold: true,
+    scale: 2,
     align: 'center',
   });
 }
