@@ -60,7 +60,10 @@ export function updateBullets(world, deltaSeconds) {
 
     // The boss is checked first: he's the biggest thing on the floor and
     // standing in front of his own crowd, so shots should land on him.
-    if (hitTheBoss(bullet, world)) {
+    // ...unless a scalper is in the way: he walks BEHIND his crowd now, so the
+    // people in front of him take the shot first (shots over their heads still
+    // reach him).
+    if (!isTouchingAScalper(bullet, world) && hitTheBoss(bullet, world)) {
       bullets.splice(i, 1);
       continue;
     }
@@ -78,6 +81,12 @@ export function updateBullets(world, deltaSeconds) {
   }
 }
 
+function isTouchingAScalper(bullet, world) {
+  return world.scalpers.some(
+    (scalper) => scalper.health > 0 && isOverlapping(bullet, getScalperHitBox(scalper)),
+  );
+}
+
 function hitTheBoss(bullet, world) {
   const boss = world.boss;
   if (!boss || boss.health <= 0) return false;
@@ -88,7 +97,13 @@ function hitTheBoss(bullet, world) {
   // So "was it at chest height?" decides it, not "did it reach the plate?".
   // (The plate only counts while it's open, so the timing is still the skill.)
   const weakBox = getWeakPointBox(boss);
-  const hitWeakPoint = bullet.y >= weakBox.top && bullet.y <= weakBox.bottom;
+  // He now stands behind his crowd and the guard fires UP at him, so a bullet
+  // reaches the front edge of his body well below where it was aimed. Judge it
+  // by where its line of flight crosses his centre line, which is where the
+  // player was actually pointing.
+  const slope = bullet.velocityX !== 0 ? bullet.velocityY / bullet.velocityX : 0;
+  const heightAtCentre = bullet.y + slope * (boss.x - bullet.x);
+  const hitWeakPoint = heightAtCentre >= weakBox.top && heightAtCentre <= weakBox.bottom;
   damageBoss(boss, bullet.damage, hitWeakPoint);
 
   spawnHitSparks(world, bullet.x, bullet.y, getBulletAngle(bullet));

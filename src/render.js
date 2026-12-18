@@ -12,6 +12,7 @@ import { drawBarricade } from './entities/barricade-art.js';
 import { drawGuard, getHirePalette } from './entities/guard-art.js';
 import { drawScalper } from './entities/scalper-art.js';
 import { drawBoss } from './entities/boss-art.js';
+import { drawBossDoor, drawBossWarning } from './entities/boss-entrance.js';
 import { drawCorpse } from './entities/corpses.js';
 import { drawTech } from './entities/tech-art.js';
 import { drawBullets } from './entities/bullet.js';
@@ -69,6 +70,7 @@ export function drawScene(ctx, world, fps) {
       drawBossBar(ctx, world.boss);
     }
 
+    drawBossWarning(ctx, world);
     runHook('onDrawHud', ctx, world);
   }
 
@@ -140,6 +142,11 @@ function drawCharacters(ctx, world) {
   const everyone = [
     { y: world.guard.y, draw: () => drawGuard(ctx, world.guard) },
   ];
+
+  // The stockroom door is part of the back wall, so it sorts behind everyone.
+  if (world.bossEntrance) {
+    everyone.push({ y: CONFIG.world.walkTopY - 60, draw: () => drawBossDoor(ctx, world) });
+  }
 
   if (world.boss && world.boss.health > 0) {
     everyone.push({ y: world.boss.y, draw: () => drawBoss(ctx, world.boss) });
