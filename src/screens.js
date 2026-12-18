@@ -13,7 +13,7 @@ import { getDifficulty } from './settings.js';
 import { getNightProgress } from './night.js';
 import { getWeapon } from './weapons.js';
 import { getPrimaryKey, keyLabel } from './keybindings.js';
-import { PAUSE_MENU, PAUSE_MENU_TOP_Y, getDevRowBox, getTitleMenu, getTitleMenuLayout, getOptionsMenuItems, getOptionsMenuLayout, getShopRowBox } from './layout.js';
+import { PAUSE_MENU, PAUSE_MENU_TOP_Y, getDevRowBox, getTitleMenu, getTitleMenuLayout, getOptionsMenuItems, getOptionsMenuLayout, getShopRowBox, getShopColumnLength } from './layout.js';
 
 
 // Menu screens get their own backdrop — a checked field, like the reference —
@@ -191,20 +191,22 @@ function drawTitleLogo(ctx, width) {
   ctx.fillStyle = c.gameOverTitle;
   ctx.fillRect(0, 50, width, 1);
 
-  drawText(ctx, 'VENDING MACHINE', width / 2, 3, {
-    color: '#c8ccd6',
-    outlineColor: c.inkOutline,
-    bold: true,
-    scale: 2,
-    align: 'center',
-  });
-
   drawTextWithShadow(ctx, 'LAST STAND', width / 2, 19, {
     color: c.gameOverTitle,
     shadowColor: '#3a0a10',
     outlineColor: c.inkOutline,
     bold: true,
     scale: 4,
+    align: 'center',
+  });
+
+  // Drawn AFTER the big title: its outline and drop shadow used to paint over the
+  // bottom of these letters (QA: "VENDING" read as "UENNTNG").
+  drawText(ctx, 'VENDING MACHINE', width / 2, 2, {
+    color: '#c8ccd6',
+    outlineColor: c.inkOutline,
+    bold: true,
+    scale: 2,
     align: 'center',
   });
 }
@@ -356,9 +358,9 @@ export function drawShopScreen(ctx, world) {
   });
 
   const rows = getShopRows(profile);
-  rows.forEach((row, index) => drawShopRow(ctx, row, index, world));
+  rows.forEach((row, index) => drawShopRow(ctx, row, index, world, rows.length));
 
-  const lastRow = getShopRowBox(rows.length - 1);
+  const lastRow = getShopRowBox(getShopColumnLength(rows.length) - 1, rows.length);
 
   // The selected row's description gets its own line under the list. With
   // fourteen rows there is no space to put it beside a name — it collided
@@ -379,9 +381,9 @@ export function drawShopScreen(ctx, world) {
   });
 }
 
-function drawShopRow(ctx, row, index, world) {
+function drawShopRow(ctx, row, index, world, rowCount) {
   const c = CONFIG.colors;
-  const box = getShopRowBox(index);
+  const box = getShopRowBox(index, rowCount);
   const isSelected = world.hoveredShopRow === index;
 
   // Selected rows sit on a bright bar; the rest on the dark panel. Same idea
@@ -403,7 +405,7 @@ function drawShopRow(ctx, row, index, world) {
   // With thirteen rows there's no room for a second line on every one, so
   // the detail moves inline beside the name and only the SELECTED row shows
   // it in full underneath.
-  drawText(ctx, row.name, box.x + 17, box.y + 2, {
+  drawText(ctx, row.name, box.x + (index >= 9 ? 21 : 17), box.y + 2, {
     color: nameColor,
     outlineColor: c.inkOutline,
     bold: true,
@@ -495,9 +497,14 @@ export function drawNightSurvivedScreen(ctx, world) {
 
   // The payslip, itemised, so you can see exactly what playing well earned.
   const payLines = world.payslip.lines.map(([label, amount]) => [label, `${amount}`]);
-  drawStatLines(ctx, payLines);
+  // Perks, card sets and bonuses can add many lines (QA: eleven lines pushed the
+  // total off the bottom and the prompt over the list), so a long slip is
+  // packed tighter and starts higher.
+  const firstY = payLines.length > 6 ? 88 : STAT_FIRST_LINE_Y;
+  const spacing = Math.min(STAT_LINE_SPACING, Math.floor((190 - firstY) / (payLines.length + 1)));
+  drawStatLines(ctx, payLines, firstY, spacing);
 
-  const totalY = STAT_FIRST_LINE_Y + payLines.length * STAT_LINE_SPACING + 6;
+  const totalY = firstY + payLines.length * spacing + (spacing < STAT_LINE_SPACING ? 4 : 6);
   drawText(ctx, `TONIGHT'S PAY`, STAT_LABEL_RIGHT, totalY, {
     color: c.cash,
     align: 'right',
@@ -507,7 +514,7 @@ export function drawNightSurvivedScreen(ctx, world) {
   });
 
   if (world.gameOverCountdown <= 0) {
-    drawText(ctx, 'PRESS ANY KEY TO COLLECT', width / 2, 176, {
+    drawText(ctx, 'PRESS ANY KEY TO COLLECT', width / 2, Math.max(176, totalY + 13), {
       color: c.gameOverHint,
       align: 'center',
     });
@@ -528,11 +535,11 @@ const STAT_FIRST_LINE_Y = 100;
 
 const STAT_LINE_SPACING = 12;
 
-function drawStatLines(ctx, lines) {
+function drawStatLines(ctx, lines, firstY = STAT_FIRST_LINE_Y, spacing = STAT_LINE_SPACING) {
   const color = CONFIG.colors.gameOverDim;
 
   lines.forEach(([label, value], index) => {
-    const y = STAT_FIRST_LINE_Y + index * STAT_LINE_SPACING;
+    const y = firstY + index * spacing;
 
     drawText(ctx, label, STAT_LABEL_RIGHT, y, { color, align: 'right' });
     drawText(ctx, value, STAT_VALUE_LEFT, y, { color });

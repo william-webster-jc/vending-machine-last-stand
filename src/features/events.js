@@ -230,9 +230,8 @@ export default {
     const rush = state.active.find((event) => event.type === 'rush');
     if (rush) drawFlankWarning(ctx, world.elapsedSeconds);
 
-    // The boss bar owns the top-centre strip while he is alive; sit below it.
-    const bossBarUp = world.boss && world.boss.health > 0;
-    drawTicker(ctx, state.ticker, world.elapsedSeconds, bossBarUp ? 42 : 29);
+    // The ticker is a small strip above the boss bar's name (see drawTicker).
+    drawTicker(ctx, state.ticker, world.elapsedSeconds, 29);
   },
 };
 

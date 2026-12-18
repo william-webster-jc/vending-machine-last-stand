@@ -32,6 +32,14 @@ export function lootState(world) {
 
 export function addPopup(world, x, y, text, color = '#ffffff', scale = 1) {
   const s = lootState(world);
+  // Several things often pop at once (a kill, a card, a power-up). Stack them
+  // upward instead of printing text on top of text.
+  const lineHeight = 8 * scale;
+  for (let tries = 0; tries < 4; tries++) {
+    const clash = s.popups.some((p) => p.age < 0.6 && Math.abs(p.x - x) < 50 && Math.abs((p.y - p.age * 22) - y) < lineHeight);
+    if (!clash) break;
+    y -= lineHeight;
+  }
   s.popups.push({ x, y, text, color, scale, age: 0 });
   if (s.popups.length > 14) s.popups.shift();
 }
