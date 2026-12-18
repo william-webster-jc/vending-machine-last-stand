@@ -11,7 +11,7 @@
 
 import { CONFIG } from '../config.js';
 import { settings } from '../settings.js';
-import { runHook } from '../features/registry.js';
+import { runHook, reduceHook } from '../features/registry.js';
 
 
 export function createBarricade(maxHealth, carriedHealth = null) {
@@ -35,6 +35,12 @@ export function createBarricade(maxHealth, carriedHealth = null) {
 // single line, instead of hunting down every place health gets subtracted.
 export function damageBarricade(world, amount) {
   if (settings.devInvincibleWall) return;
+
+  // Features may soften or cancel a hit (the loot shield). Done here, before the
+  // damage lands, so a shield also stops the blow that would have broken the wall
+  // (undoing damage after the fact cannot: the wall is already marked broken).
+  amount = reduceHook('barricadeDamage', amount, world);
+  if (!(amount > 0)) return;
 
   world.barricade.health -= amount;
 

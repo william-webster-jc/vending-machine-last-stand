@@ -5,6 +5,8 @@
   "description": "No dependencies. This file only tells Node to treat .js files as ES modules, so the bot players can run the game's logic without a browser.",
   "scripts": {
     "check": "node tools/check.mjs",
-    "sim": "node tools/sim/run.mjs"
+    "sim": "node tools/sim/run.mjs",
+    "qa": "node tools/sim/qa-regress.mjs && node tools/sim/qa-fuzz.mjs --careers 30 --seconds 240 && node tools/sim/qa-soak.mjs",
+    "qa-adversarial": "node tools/sim/qa-adversarial.mjs"
   }
 }

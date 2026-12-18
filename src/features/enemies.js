@@ -20,7 +20,7 @@
 import { CONFIG } from '../config.js';
 import { spawnScalper } from '../entities/scalper.js';
 import { setUpEnemy, updateEnemy, addFloater } from './enemy-behaviours.js';
-import { updateRevives, queueRevive, drawEnemyEffects } from './enemy-revive.js';
+import { updateRevives, updateEffects, queueRevive, drawEnemyEffects } from './enemy-revive.js';
 import { drawEnemyScalper, ENEMY_SIZES } from './enemy-art.js';
 
 const OUR_TYPES = ['kid', 'cutter', 'drone', 'thief', 'ram', 'medic'];
@@ -140,6 +140,7 @@ export default {
 
   onUpdate(world, deltaSeconds) {
     updateRevives(world, deltaSeconds);
+    updateEffects(world, deltaSeconds);
   },
 
   onDrawWorld(ctx, world) {

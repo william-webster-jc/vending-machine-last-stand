@@ -44,6 +44,10 @@ export function getFeatureScreenId(state) {
 // A night is built FROM your profile. Your day count, your upgrades and how
 // battered the wall is all come from there; everything else starts fresh.
 export function createWorld(profile) {
+  // Lets a daily challenge seed the dice BEFORE any feature rolls anything
+  // (night modifier, event schedule, trap spots) while it builds the night.
+  runHook('beforeWorldCreate', profile);
+
   const stats = getStats(profile);
 
   const world = {

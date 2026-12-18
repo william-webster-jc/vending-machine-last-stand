@@ -155,6 +155,13 @@ function updatePlaying(deltaSeconds) {
 
   updateNight(world, deltaSeconds);
 
+  // Sunrise just came. The night is over: don't let the rest of this same frame
+  // (a last pack bought, say) turn a survived night into a lost one.
+  if (world.state !== GAME_STATE.PLAYING) {
+    clearPendingPress();
+    return;
+  }
+
   // Enemies can be slowed or frozen by features; everything else runs at full
   // speed so you never feel sluggish yourself.
   const enemyTime = deltaSeconds * world.enemyTimeScale;
@@ -388,6 +395,9 @@ function changeOption(item, direction) {
       break;
     case 'devmode':
       settings.devMode = !settings.devMode;
+      // The dev panel's "invincible wall" must not outlive dev mode: with the
+      // panel unreachable it could never be switched off again.
+      if (!settings.devMode) settings.devInvincibleWall = false;
       break;
     default:
       // Rows added by features carry their own change handler.

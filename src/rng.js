@@ -33,6 +33,34 @@ let currentSeed = null;
 export function setSeed(seed) {
   currentSeed = seed;
   state = hashSeed(seed);
+  for (const name of Object.keys(streamStates)) delete streamStates[name];
+}
+
+// SEPARATE STREAMS. Everything on the main stream is shared: every bullet's
+// spread, every loot roll, every scalper spawn draws from the same sequence, so
+// a player who shoots more (or less) shifts every later roll and the crowd turns
+// up differently. A daily challenge is supposed to be "the same game for
+// everyone", so crowd spawns and perk drafts run on their OWN stream, which only
+// they touch. Same seed in, same crowd out, however you play.
+const streamStates = {};
+let streamActive = false;
+
+export function runInStream(name, work) {
+  if (streamActive) return work();            // nested call: stay on the stream we're on
+  const mainState = state;
+  if (!(name in streamStates)) {
+    // Derived from the seed (or, unseeded, from one roll of the main dice).
+    streamStates[name] = hashSeed(currentSeed === null ? `${name}:${Math.floor(random() * 4294967296)}` : `${currentSeed}:${name}`);
+  }
+  state = streamStates[name];
+  streamActive = true;
+  try {
+    return work();
+  } finally {
+    streamStates[name] = state;
+    state = mainState;
+    streamActive = false;
+  }
 }
 
 export function getSeed() {

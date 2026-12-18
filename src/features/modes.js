@@ -88,11 +88,14 @@ export default {
     }
   },
 
+  // Seeding per night keeps a daily reproducible even if you replay a night.
+  // Runs before every other feature's onWorldCreate (they roll dice too).
+  beforeWorldCreate(profile) {
+    if (run.mode === 'daily') setSeed(`${run.seed}:night${profile.day}`);
+  },
+
   onWorldCreate(world) {
     world.fx.modes = { endless: createEndlessState() };
-
-    // Seeding per night keeps a daily reproducible even if you replay a night.
-    if (run.mode === 'daily') setSeed(`${run.seed}:night${world.day}`);
     if (isEndless()) pinTheClock(world);
     applyToNewNight(world);
   },

@@ -11,7 +11,7 @@ import { drawMenu, findMenuRowAt, moveSelection } from '../menu.js';
 import { GAME_STATE } from '../world.js';
 import {
   consumeMenuActions, consumeConfirm, consumeClick, getMousePosition,
-  beginKeyCapture, clearPendingPress, isGamepadConnected,
+  beginKeyCapture, cancelKeyCapture, clearPendingPress, isGamepadConnected,
 } from '../input.js';
 import {
   REBINDABLE, REBINDABLE_ACTIONS, getPrimaryKey, setKeyBinding, resetKeyBindings, keyLabel,
@@ -65,7 +65,11 @@ export function createControlsScreen({ onChanged }) {
   return {
     update(world) {
       // While listening, the keyboard belongs to the capture.
-      if (waitingFor) return;
+      // A click cancels the wait, so someone without a keyboard is never stuck here.
+      if (waitingFor) {
+        if (consumeClick()) { cancelKeyCapture(); waitingFor = null; }
+        return;
+      }
 
       for (const action of consumeMenuActions()) {
         if (action === 'menuUp' || action === 'menuDown') {

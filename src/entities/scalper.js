@@ -14,7 +14,7 @@
 // =============================================================================
 
 import { CONFIG } from '../config.js';
-import { random } from '../rng.js';
+import { random, runInStream } from '../rng.js';
 import { runHook, reduceHook, firstHook } from '../features/registry.js';
 import { addShake, spawnDeathBurst, spawnSplinters } from '../juice.js';
 import { damageBarricade } from './barricade.js';
@@ -87,6 +87,11 @@ function pickType(world) {
 // forcedTypeId is only used by the developer panel, to drop one specific
 // kind of scalper on the floor on demand.
 export function spawnScalper(world, speedMultiplier = 1, forcedTypeId = null) {
+  // Own dice stream: how the crowd looks must not depend on how often you shot.
+  return runInStream('spawn', () => buildScalper(world, speedMultiplier, forcedTypeId));
+}
+
+function buildScalper(world, speedMultiplier, forcedTypeId) {
   const { width, height, spawnMargin } = CONFIG.scalper;
   const { walkTopY, walkBottomY } = CONFIG.world;
 

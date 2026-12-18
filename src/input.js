@@ -45,6 +45,12 @@ function keysFor(action) {
 // keypress belongs to it and must not also walk the guard or press confirm.
 let keyCaptureCallback = null;
 
+// Give up waiting for a key (a click on the controls screen uses this, so a
+// mouse or controller player is never trapped on "PRESS A KEY...").
+export function cancelKeyCapture() {
+  keyCaptureCallback = null;
+}
+
 export function beginKeyCapture(callback) {
   keyCaptureCallback = callback;
 }
