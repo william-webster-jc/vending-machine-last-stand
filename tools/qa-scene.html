@@ -81,5 +81,6 @@ if (scene === 'sunrise' || scene === 'realover') {
 if (scene === 'title') initGame();
 step(scene === 'play' || scene === 'types' || scene === 'loot' ? 0 : 2);
 drawScene(ctx, getWorld(), 60);
+if (q.get('dump')) { const pre = document.createElement('pre'); pre.id='dump'; pre.textContent = JSON.stringify(getWorld().scalpers.filter((e) => e.x < 130).map((e) => ({ t: e.typeId, st: e.state, x: Math.round(e.x), y: Math.round(e.y), f: e.hitFlash, hp: e.health, k: Object.keys(e).join() })), null, 0); document.body.appendChild(pre); }
 document.title = 'ready:' + getWorld().state;
 </script>
