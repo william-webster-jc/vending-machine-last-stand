@@ -24,7 +24,7 @@ export const RARITIES = {
 export const PERKS = [
   // --- common ----------------------------------------------------------------
   { id: 'hollow_points', name: 'HOLLOW POINTS', glyph: 'H', rarity: 'common', stacks: 3,
-    desc: ['+12% DAMAGE', 'PER COPY'], value: 0.12 },
+    desc: ['+10% DAMAGE', 'PER COPY'], value: 0.1 },
   { id: 'quick_hands', name: 'QUICK HANDS', glyph: 'Q', rarity: 'common', stacks: 3,
     desc: ['FIRE 8% FASTER', 'PER COPY'], value: 0.08 },
   { id: 'steel_toes', name: 'STEEL TOES', glyph: 'T', rarity: 'common', stacks: 3,
@@ -45,14 +45,14 @@ export const PERKS = [
     desc: ['WALL STARTS EACH', 'NIGHT +10% HEALTH'], value: 0.1 },
 
   // --- uncommon --------------------------------------------------------------
-  { id: 'piercing_rounds', name: 'PIERCING', glyph: 'I', rarity: 'rare', stacks: 2,
+  { id: 'piercing_rounds', name: 'PIERCING', glyph: 'I', rarity: 'legendary', stacks: 1,
     desc: ['BULLETS PASS', 'THROUGH +1 BODY'], value: 1 },
   { id: 'vampiric_repair', name: 'VAMPIRIC WALL', glyph: 'V', rarity: 'uncommon', stacks: 2,
     desc: ['EACH KILL HEALS', 'THE WALL +2'], value: 2 },
   { id: 'slow_aura', name: 'SLOW AURA', glyph: 'A', rarity: 'uncommon', stacks: 2,
     desc: ['SCALPERS NEAR THE', 'WALL 18% SLOWER'], value: 0.18, radius: 90 },
   { id: 'explosive_kills', name: 'EXPLOSIVE', glyph: 'E', rarity: 'uncommon', stacks: 3,
-    desc: ['15% OF KILLS BLOW', 'UP NEARBY SCALPERS'], value: 0.15, radius: 34, damage: 10 },
+    desc: ['8% OF KILLS BLOW', 'UP NEARBY SCALPERS'], value: 0.08, radius: 34, damage: 8 },
   { id: 'crit_chance', name: 'LUCKY SHOT', glyph: 'K', rarity: 'uncommon', stacks: 3,
     desc: ['10% CHANCE TO', 'DEAL DOUBLE HIT'], value: 0.1 },
   { id: 'bounty_hunter', name: 'BOUNTY HUNTER', glyph: 'U', rarity: 'uncommon', stacks: 2,
@@ -70,7 +70,7 @@ export const PERKS = [
 
   // --- rare ------------------------------------------------------------------
   { id: 'glass_cannon', name: 'GLASS CANNON', glyph: 'X', rarity: 'rare', stacks: 1,
-    desc: ['+40% DAMAGE BUT', 'WALL HEALTH -45%'], value: 0.4, wallPenalty: 0.45 },
+    desc: ['+30% DAMAGE BUT', 'WALL HEALTH -50%'], value: 0.3, wallPenalty: 0.5 },
   { id: 'second_wind', name: 'SECOND WIND', glyph: 'Y', rarity: 'rare', stacks: 1,
     desc: ['A BROKEN WALL RISES', 'AT 40% ONCE A NIGHT'], value: 0.4 },
   { id: 'recruit', name: 'FREE RECRUIT', glyph: 'F', rarity: 'rare', stacks: 1,
@@ -84,7 +84,7 @@ export const PERKS = [
 
   // --- legendary -------------------------------------------------------------
   { id: 'prime_time', name: 'PRIME TIME', glyph: '%', rarity: 'legendary', stacks: 1,
-    desc: ['+30% DAMAGE, +20%', 'FIRE RATE AND SPEED'], value: 0.3 },
+    desc: ['+15% DAMAGE, +20%', 'FIRE RATE AND SPEED'], value: 0.15 },
   { id: 'midas_round', name: 'MIDAS ROUND', glyph: '$', rarity: 'legendary', stacks: 1,
     desc: ['EVERY KILL PAYS', '+$3 AT SUNRISE'], value: 3 },
   { id: 'bullet_time', name: 'BULLET TIME', glyph: 'Z', rarity: 'legendary', stacks: 1,

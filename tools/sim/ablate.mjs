@@ -9,7 +9,7 @@
 import { runCareer } from './career.mjs';
 import { PERKS } from '../../src/features/perk-data.js';
 
-const args = { skill: 'expert', difficulty: 'nightshift', seeds: 16, maxNights: 15, groups: ['habits', 'features', 'shop', 'perks'], seedBase: 1000 };
+const args = { skill: 'expert', difficulty: 'nightshift', seeds: 16, maxNights: 15, groups: ['habits', 'features', 'shop', 'perks'], seedBase: 1000, perks: null };
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   const v = () => argv[++i];
@@ -18,6 +18,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (argv[i] === '--seeds') args.seeds = Number(v());
   else if (argv[i] === '--max-nights') args.maxNights = Number(v());
   else if (argv[i] === '--seed-base') args.seedBase = Number(v());
+  else if (argv[i] === '--perks') args.perks = v().split(',');   // only these perks in the perks group
   else if (argv[i] === '--groups') args.groups = v().split(',');
 }
 
@@ -58,7 +59,7 @@ if (args.groups.includes('weapons')) {
   variations.push({ name: 'no weapons ever bought', group: 'weapons', options: { shopBan: ['weapon:'] } });
 }
 if (args.groups.includes('perks')) {
-  for (const perk of PERKS) variations.push({ name: `free perk: ${perk.id} (${perk.rarity})`, group: 'perks', options: { grantPerks: [perk.id] } });
+  for (const perk of PERKS.filter((p) => !args.perks || args.perks.includes(p.id))) variations.push({ name: `free perk: ${perk.id} (${perk.rarity})`, group: 'perks', options: { grantPerks: [perk.id] } });
 }
 
 const rows = [];

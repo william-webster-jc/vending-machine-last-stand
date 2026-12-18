@@ -2,9 +2,9 @@
   "settings": {
     "overrides": [],
     "grantCash": 0,
-    "seeds": 20,
+    "seeds": 30,
     "maxNights": 20,
-    "seedBase": 1000,
+    "seedBase": 5000,
     "difficulties": [
       "quiet",
       "nightshift",
@@ -19,146 +19,118 @@
     ]
   },
   "speed": {
-    "careers": 300,
-    "simSeconds": 136475,
-    "wallSeconds": 67,
-    "simSecondsPerWallSecond": 2037,
-    "framesPerSecond": 122214
+    "careers": 450,
+    "simSeconds": 267374,
+    "wallSeconds": 138.57,
+    "simSecondsPerWallSecond": 1930,
+    "framesPerSecond": 115771
   },
   "cells": [
     {
       "difficulty": "quiet",
       "skill": "noob",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 20
+        "died": 30
       },
       "nightsCleared": {
-        "mean": 2.2,
+        "mean": 1.9,
         "median": 2,
-        "max": 5
+        "max": 2
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
           "avgWallDamage": 0,
-          "avgKills": 40.1,
-          "avgEarned": 384
+          "avgKills": 40,
+          "avgEarned": 400
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 20,
-          "clearRate": 1,
-          "surviveFromStart": 1,
-          "avgWallDamage": 0.405,
-          "avgKills": 57.3,
-          "avgEarned": 552
+          "reached": 30,
+          "cleared": 27,
+          "clearRate": 0.9,
+          "surviveFromStart": 0.9,
+          "avgWallDamage": 0.409,
+          "avgKills": 54.4,
+          "avgEarned": 523
         },
         {
           "night": 3,
-          "reached": 20,
-          "cleared": 2,
-          "clearRate": 0.1,
-          "surviveFromStart": 0.1,
-          "avgWallDamage": 0.596,
-          "avgKills": 26.8,
-          "avgEarned": 905
-        },
-        {
-          "night": 4,
-          "reached": 2,
-          "cleared": 1,
-          "clearRate": 0.5,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.665,
-          "avgKills": 58,
-          "avgEarned": 635
-        },
-        {
-          "night": 5,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 1.24,
-          "avgKills": 91,
-          "avgEarned": 647
-        },
-        {
-          "night": 6,
-          "reached": 1,
+          "reached": 27,
           "cleared": 0,
           "clearRate": 0,
           "surviveFromStart": 0,
-          "avgWallDamage": 0.229,
-          "avgKills": 25,
+          "avgWallDamage": 0.751,
+          "avgKills": 28.4,
           "avgEarned": 0
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.356,
-        "avgDamageFractionClearedNights": 0.235,
-        "nightsWallBroke": 24
+        "avgDamageFractionPerNight": 0.374,
+        "avgDamageFractionClearedNights": 0.166,
+        "nightsWallBroke": 35
       },
       "pacing": {
-        "idleFraction": 0.095,
-        "panicFraction": 0.139,
-        "closeCalls": 6,
-        "closeCallsPerClearedNight": 0.136
+        "idleFraction": 0.093,
+        "panicFraction": 0.13,
+        "closeCalls": 5,
+        "closeCallsPerClearedNight": 0.088
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.995,
-          "shotgun": 0.005,
-          "railgun": 0
+          "pistol": 0.997,
+          "grenades": 0.001,
+          "shotgun": 0.002
         },
         "timeShare": {
-          "pistol": 0.985,
-          "shotgun": 0.014,
-          "railgun": 0.001
+          "pistol": 0.991,
+          "grenades": 0.003,
+          "shotgun": 0.005
         }
       },
       "economy": {
-        "earnedPerCareer": 1090.5,
-        "spentPerCareer": 519.8,
-        "cashLeftAtEnd": 570.7,
+        "earnedPerCareer": 870.3,
+        "spentPerCareer": 406.6,
+        "cashLeftAtEnd": 463.7,
         "lootShareOfIncome": 0.349,
         "purchasesPerCareer": {
-          "weapon:grenades": 0.1,
-          "reinforce": 0.3,
-          "boots": 0.4,
-          "ammobelt": 0.3,
-          "tactics:barrel": 0.3,
-          "hire": 0.3,
+          "tactics:barrel": 0.4,
+          "damage": 0.2,
+          "ammobelt": 0.4,
+          "hire": 0.2,
           "firerate": 0.3,
-          "weapon:shotgun": 0.3,
-          "tactics:wet": 0.6,
-          "weapon:railgun": 0.2,
-          "tech:turret": 0.4,
-          "tech:drone": 0.2,
-          "tactics:tacks": 0.1,
+          "tactics:tacks": 0.3,
+          "reinforce": 0.3,
+          "repair": 0.1,
           "tech:mines": 0.2,
-          "damage": 0.1,
-          "weapon:uzi": 0.1
+          "weapon:grenades": 0.1,
+          "tech:turret": 0.1,
+          "boots": 0.3,
+          "weapon:shotgun": 0.2,
+          "tactics:wet": 0.3,
+          "weapon:railgun": 0.1,
+          "tech:drone": 0.2,
+          "weapon:uzi": 0
         }
       },
       "boss": {
-        "encounters": 21,
-        "defeated": 6,
-        "defeatRate": 0.286,
-        "nightsClearedWithBoss": 2
+        "encounters": 27,
+        "defeated": 1,
+        "defeatRate": 0.037,
+        "nightsClearedWithBoss": 0
       },
       "fun": {
-        "tension": 0.086,
-        "killsPerMinute": 37.1,
+        "tension": 0.071,
+        "killsPerMinute": 36.6,
         "comebacksPerNight": 0.13,
-        "score": 36.9
+        "score": 36.1
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
           "q": 0,
@@ -173,229 +145,280 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 64,
-          "night-survived": 44,
-          "feature:perks.draft": 44,
-          "shop": 44,
-          "feature:events.briefing": 29
+          "title": 30,
+          "playing": 87,
+          "night-survived": 57,
+          "feature:perks.draft": 57,
+          "shop": 57,
+          "feature:events.briefing": 40
         }
       }
     },
     {
       "difficulty": "quiet",
       "skill": "average",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 20
+        "died": 30
       },
       "nightsCleared": {
-        "mean": 3.7,
+        "mean": 4.37,
         "median": 3,
-        "max": 13
+        "max": 18
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
           "avgWallDamage": 0,
-          "avgKills": 40.2,
+          "avgKills": 40.1,
           "avgEarned": 413
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.044,
-          "avgKills": 56.3,
-          "avgEarned": 620
+          "avgWallDamage": 0.055,
+          "avgKills": 58.5,
+          "avgEarned": 601
         },
         {
           "night": 3,
-          "reached": 20,
-          "cleared": 13,
-          "clearRate": 0.65,
-          "surviveFromStart": 0.65,
-          "avgWallDamage": 0.989,
-          "avgKills": 51.9,
-          "avgEarned": 940
+          "reached": 30,
+          "cleared": 17,
+          "clearRate": 0.567,
+          "surviveFromStart": 0.567,
+          "avgWallDamage": 1.02,
+          "avgKills": 52.4,
+          "avgEarned": 1013
         },
         {
           "night": 4,
-          "reached": 13,
-          "cleared": 8,
-          "clearRate": 0.615,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.632,
-          "avgKills": 55.5,
-          "avgEarned": 585
+          "reached": 17,
+          "cleared": 11,
+          "clearRate": 0.647,
+          "surviveFromStart": 0.367,
+          "avgWallDamage": 0.602,
+          "avgKills": 66.3,
+          "avgEarned": 669
         },
         {
           "night": 5,
-          "reached": 8,
-          "cleared": 5,
-          "clearRate": 0.625,
-          "surviveFromStart": 0.25,
-          "avgWallDamage": 0.784,
-          "avgKills": 65.1,
-          "avgEarned": 630
+          "reached": 11,
+          "cleared": 10,
+          "clearRate": 0.909,
+          "surviveFromStart": 0.333,
+          "avgWallDamage": 0.408,
+          "avgKills": 76.9,
+          "avgEarned": 738
         },
         {
           "night": 6,
-          "reached": 5,
-          "cleared": 1,
-          "clearRate": 0.2,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 1.03,
-          "avgKills": 57,
-          "avgEarned": 1679
+          "reached": 10,
+          "cleared": 5,
+          "clearRate": 0.5,
+          "surviveFromStart": 0.167,
+          "avgWallDamage": 1.041,
+          "avgKills": 73.6,
+          "avgEarned": 977
         },
         {
           "night": 7,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 5,
+          "cleared": 5,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0,
-          "avgKills": 96,
-          "avgEarned": 692
+          "surviveFromStart": 0.167,
+          "avgWallDamage": 0.313,
+          "avgKills": 100,
+          "avgEarned": 769
         },
         {
           "night": 8,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 5,
+          "cleared": 5,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.425,
-          "avgKills": 120,
-          "avgEarned": 787
+          "surviveFromStart": 0.167,
+          "avgWallDamage": 0.074,
+          "avgKills": 92.2,
+          "avgEarned": 653
         },
         {
           "night": 9,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.161,
-          "avgKills": 108,
-          "avgEarned": 1937
+          "reached": 5,
+          "cleared": 3,
+          "clearRate": 0.6,
+          "surviveFromStart": 0.1,
+          "avgWallDamage": 0.878,
+          "avgKills": 102.4,
+          "avgEarned": 1642
         },
         {
           "night": 10,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0,
-          "avgKills": 108,
-          "avgEarned": 781
+          "reached": 3,
+          "cleared": 2,
+          "clearRate": 0.667,
+          "surviveFromStart": 0.067,
+          "avgWallDamage": 0.495,
+          "avgKills": 113.3,
+          "avgEarned": 684
         },
         {
           "night": 11,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 2,
+          "cleared": 2,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.115,
-          "avgKills": 125,
-          "avgEarned": 693
+          "surviveFromStart": 0.067,
+          "avgWallDamage": 0.63,
+          "avgKills": 123.5,
+          "avgEarned": 764
         },
         {
           "night": 12,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 2,
+          "cleared": 2,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0,
-          "avgKills": 120,
-          "avgEarned": 1151
+          "surviveFromStart": 0.067,
+          "avgWallDamage": 1.16,
+          "avgKills": 127.5,
+          "avgEarned": 1047
         },
         {
           "night": 13,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 2,
+          "cleared": 2,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.071,
-          "avgKills": 132,
-          "avgEarned": 892
+          "surviveFromStart": 0.067,
+          "avgWallDamage": 0.416,
+          "avgKills": 138.5,
+          "avgEarned": 908
         },
         {
           "night": 14,
+          "reached": 2,
+          "cleared": 2,
+          "clearRate": 1,
+          "surviveFromStart": 0.067,
+          "avgWallDamage": 0.242,
+          "avgKills": 137,
+          "avgEarned": 1077
+        },
+        {
+          "night": 15,
+          "reached": 2,
+          "cleared": 2,
+          "clearRate": 1,
+          "surviveFromStart": 0.067,
+          "avgWallDamage": 0.961,
+          "avgKills": 143,
+          "avgEarned": 1477
+        },
+        {
+          "night": 16,
+          "reached": 2,
+          "cleared": 1,
+          "clearRate": 0.5,
+          "surviveFromStart": 0.033,
+          "avgWallDamage": 0.654,
+          "avgKills": 106,
+          "avgEarned": 851
+        },
+        {
+          "night": 17,
+          "reached": 1,
+          "cleared": 1,
+          "clearRate": 1,
+          "surviveFromStart": 0.033,
+          "avgWallDamage": 0.413,
+          "avgKills": 145,
+          "avgEarned": 861
+        },
+        {
+          "night": 18,
+          "reached": 1,
+          "cleared": 1,
+          "clearRate": 1,
+          "surviveFromStart": 0.033,
+          "avgWallDamage": 1.295,
+          "avgKills": 142,
+          "avgEarned": 772
+        },
+        {
+          "night": 19,
           "reached": 1,
           "cleared": 0,
           "clearRate": 0,
           "surviveFromStart": 0,
-          "avgWallDamage": 1.288,
-          "avgKills": 136,
+          "avgWallDamage": 0,
+          "avgKills": 104,
           "avgEarned": 0
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.451,
-        "avgDamageFractionClearedNights": 0.286,
-        "nightsWallBroke": 27
+        "avgDamageFractionPerNight": 0.466,
+        "avgDamageFractionClearedNights": 0.325,
+        "nightsWallBroke": 42
       },
       "pacing": {
-        "idleFraction": 0.099,
-        "panicFraction": 0.078,
-        "closeCalls": 8,
-        "closeCallsPerClearedNight": 0.108
+        "idleFraction": 0.08,
+        "panicFraction": 0.085,
+        "closeCalls": 21,
+        "closeCallsPerClearedNight": 0.16
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.855,
-          "shotgun": 0.034,
-          "uzi": 0.111
+          "pistol": 0.851,
+          "shotgun": 0.027,
+          "uzi": 0.122
         },
         "timeShare": {
-          "pistol": 0.874,
-          "shotgun": 0.08,
-          "uzi": 0.045
+          "pistol": 0.88,
+          "shotgun": 0.068,
+          "uzi": 0.052
         }
       },
       "economy": {
-        "earnedPerCareer": 2466.2,
-        "spentPerCareer": 2419.1,
-        "cashLeftAtEnd": 47.1,
-        "lootShareOfIncome": 0.329,
+        "earnedPerCareer": 3123.1,
+        "spentPerCareer": 2931,
+        "cashLeftAtEnd": 192.1,
+        "lootShareOfIncome": 0.32,
         "purchasesPerCareer": {
           "damage": 1.6,
-          "reinforce": 1.8,
-          "repair": 2.4,
-          "firerate": 1.2,
+          "reinforce": 1.9,
+          "repair": 3.2,
+          "firerate": 1.4,
           "ammobelt": 1.2,
           "boots": 1.4,
-          "tactics:wet": 3.2,
+          "tactics:wet": 4.5,
           "weapon:shotgun": 1,
-          "tech:turret": 1.1,
-          "weapon:uzi": 0.7,
-          "tech:drone": 0.9,
-          "tech:mines": 0.9,
-          "hire": 1,
+          "tech:mines": 1.1,
+          "tech:turret": 1.3,
+          "weapon:uzi": 0.6,
+          "tech:drone": 0.8,
           "weapon:railgun": 0.5,
+          "hire": 1.2,
           "weapon:grenades": 0.2,
-          "tactics:tacks": 0.3,
-          "tactics:barrel": 0.2
+          "tactics:tacks": 0.9,
+          "tactics:barrel": 0.7
         }
       },
       "boss": {
-        "encounters": 27,
-        "defeated": 22,
-        "defeatRate": 0.815,
-        "nightsClearedWithBoss": 16
+        "encounters": 50,
+        "defeated": 31,
+        "defeatRate": 0.62,
+        "nightsClearedWithBoss": 30
       },
       "fun": {
-        "tension": 0.049,
-        "killsPerMinute": 48.3,
-        "comebacksPerNight": 0.11,
-        "score": 37.2
+        "tension": 0.077,
+        "killsPerMinute": 55.9,
+        "comebacksPerNight": 0.08,
+        "score": 40.6
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
           "q": 0,
@@ -410,32 +433,33 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 94,
-          "night-survived": 74,
-          "feature:perks.draft": 74,
-          "shop": 74,
-          "feature:events.briefing": 48
+          "title": 30,
+          "playing": 161,
+          "night-survived": 131,
+          "feature:perks.draft": 131,
+          "shop": 131,
+          "feature:events.briefing": 96
         }
       }
     },
     {
       "difficulty": "quiet",
       "skill": "pro",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 20
+        "died": 28,
+        "cap": 2
       },
       "nightsCleared": {
-        "mean": 4.3,
-        "median": 3,
-        "max": 18
+        "mean": 7.27,
+        "median": 4,
+        "max": 20
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
           "avgWallDamage": 0,
@@ -444,249 +468,260 @@
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.102,
-          "avgKills": 61.3,
-          "avgEarned": 578
+          "avgWallDamage": 0.028,
+          "avgKills": 60,
+          "avgEarned": 673
         },
         {
           "night": 3,
-          "reached": 20,
-          "cleared": 14,
-          "clearRate": 0.7,
-          "surviveFromStart": 0.7,
-          "avgWallDamage": 0.759,
-          "avgKills": 50.3,
-          "avgEarned": 939
+          "reached": 30,
+          "cleared": 28,
+          "clearRate": 0.933,
+          "surviveFromStart": 0.933,
+          "avgWallDamage": 0.595,
+          "avgKills": 60.3,
+          "avgEarned": 1063
         },
         {
           "night": 4,
-          "reached": 14,
-          "cleared": 9,
+          "reached": 28,
+          "cleared": 18,
           "clearRate": 0.643,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.713,
-          "avgKills": 62.2,
-          "avgEarned": 679
+          "surviveFromStart": 0.6,
+          "avgWallDamage": 0.775,
+          "avgKills": 63.4,
+          "avgEarned": 685
         },
         {
           "night": 5,
-          "reached": 9,
-          "cleared": 5,
-          "clearRate": 0.556,
-          "surviveFromStart": 0.25,
-          "avgWallDamage": 0.871,
-          "avgKills": 61.1,
-          "avgEarned": 659
+          "reached": 18,
+          "cleared": 14,
+          "clearRate": 0.778,
+          "surviveFromStart": 0.467,
+          "avgWallDamage": 0.583,
+          "avgKills": 69.5,
+          "avgEarned": 683
         },
         {
           "night": 6,
-          "reached": 5,
-          "cleared": 5,
-          "clearRate": 1,
-          "surviveFromStart": 0.25,
-          "avgWallDamage": 1.131,
-          "avgKills": 82.4,
-          "avgEarned": 1338
+          "reached": 14,
+          "cleared": 13,
+          "clearRate": 0.929,
+          "surviveFromStart": 0.433,
+          "avgWallDamage": 0.641,
+          "avgKills": 80.4,
+          "avgEarned": 1113
         },
         {
           "night": 7,
-          "reached": 5,
-          "cleared": 2,
-          "clearRate": 0.4,
-          "surviveFromStart": 0.1,
-          "avgWallDamage": 0.632,
-          "avgKills": 75.8,
-          "avgEarned": 719
+          "reached": 13,
+          "cleared": 12,
+          "clearRate": 0.923,
+          "surviveFromStart": 0.4,
+          "avgWallDamage": 0.478,
+          "avgKills": 87.9,
+          "avgEarned": 687
         },
         {
           "night": 8,
-          "reached": 2,
-          "cleared": 1,
-          "clearRate": 0.5,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.514,
-          "avgKills": 102.5,
-          "avgEarned": 643
+          "reached": 12,
+          "cleared": 12,
+          "clearRate": 1,
+          "surviveFromStart": 0.4,
+          "avgWallDamage": 0.388,
+          "avgKills": 97.2,
+          "avgEarned": 685
         },
         {
           "night": 9,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.005,
-          "avgKills": 114,
-          "avgEarned": 1771
+          "reached": 12,
+          "cleared": 11,
+          "clearRate": 0.917,
+          "surviveFromStart": 0.367,
+          "avgWallDamage": 0.902,
+          "avgKills": 100.6,
+          "avgEarned": 1280
         },
         {
           "night": 10,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.104,
-          "avgKills": 138,
-          "avgEarned": 897
+          "reached": 11,
+          "cleared": 6,
+          "clearRate": 0.545,
+          "surviveFromStart": 0.2,
+          "avgWallDamage": 0.813,
+          "avgKills": 109.4,
+          "avgEarned": 879
         },
         {
           "night": 11,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 6,
+          "cleared": 6,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0,
-          "avgKills": 121,
-          "avgEarned": 693
+          "surviveFromStart": 0.2,
+          "avgWallDamage": 0.303,
+          "avgKills": 133.7,
+          "avgEarned": 790
         },
         {
           "night": 12,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 6,
+          "cleared": 6,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0,
-          "avgKills": 130,
-          "avgEarned": 1132
+          "surviveFromStart": 0.2,
+          "avgWallDamage": 0.428,
+          "avgKills": 124.2,
+          "avgEarned": 1042
         },
         {
           "night": 13,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.027,
-          "avgKills": 158,
-          "avgEarned": 766
+          "reached": 6,
+          "cleared": 5,
+          "clearRate": 0.833,
+          "surviveFromStart": 0.167,
+          "avgWallDamage": 0.513,
+          "avgKills": 129.8,
+          "avgEarned": 875
         },
         {
           "night": 14,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 5,
+          "cleared": 5,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.061,
-          "avgKills": 138,
-          "avgEarned": 631
+          "surviveFromStart": 0.167,
+          "avgWallDamage": 0.088,
+          "avgKills": 143.4,
+          "avgEarned": 875
         },
         {
           "night": 15,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 5,
+          "cleared": 5,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.597,
-          "avgKills": 162,
-          "avgEarned": 2089
+          "surviveFromStart": 0.167,
+          "avgWallDamage": 0.581,
+          "avgKills": 157.6,
+          "avgEarned": 1790
         },
         {
           "night": 16,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 5,
+          "cleared": 5,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 1.069,
-          "avgKills": 168,
-          "avgEarned": 1039
+          "surviveFromStart": 0.167,
+          "avgWallDamage": 0.387,
+          "avgKills": 170,
+          "avgEarned": 1271
         },
         {
           "night": 17,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.709,
-          "avgKills": 175,
-          "avgEarned": 1524
+          "reached": 5,
+          "cleared": 4,
+          "clearRate": 0.8,
+          "surviveFromStart": 0.133,
+          "avgWallDamage": 0.794,
+          "avgKills": 163,
+          "avgEarned": 1259
         },
         {
           "night": 18,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 1.478,
-          "avgKills": 161,
-          "avgEarned": 1299
+          "reached": 4,
+          "cleared": 3,
+          "clearRate": 0.75,
+          "surviveFromStart": 0.1,
+          "avgWallDamage": 0.95,
+          "avgKills": 157.8,
+          "avgEarned": 1417
         },
         {
           "night": 19,
-          "reached": 1,
-          "cleared": 0,
-          "clearRate": 0,
-          "surviveFromStart": 0,
-          "avgWallDamage": 2.173,
-          "avgKills": 140,
-          "avgEarned": 0
+          "reached": 3,
+          "cleared": 3,
+          "clearRate": 1,
+          "surviveFromStart": 0.1,
+          "avgWallDamage": 0.509,
+          "avgKills": 204,
+          "avgEarned": 1494
+        },
+        {
+          "night": 20,
+          "reached": 3,
+          "cleared": 2,
+          "clearRate": 0.667,
+          "surviveFromStart": 0.067,
+          "avgWallDamage": 0.517,
+          "avgKills": 162.7,
+          "avgEarned": 1041
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.482,
-        "avgDamageFractionClearedNights": 0.331,
-        "nightsWallBroke": 29
+        "avgDamageFractionPerNight": 0.464,
+        "avgDamageFractionClearedNights": 0.376,
+        "nightsWallBroke": 50
       },
       "pacing": {
-        "idleFraction": 0.083,
-        "panicFraction": 0.059,
-        "closeCalls": 13,
-        "closeCallsPerClearedNight": 0.151
+        "idleFraction": 0.059,
+        "panicFraction": 0.054,
+        "closeCalls": 28,
+        "closeCallsPerClearedNight": 0.128
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.902,
-          "shotgun": 0.024,
+          "pistol": 0.869,
+          "shotgun": 0.013,
           "railgun": 0.003,
-          "uzi": 0.068,
-          "grenades": 0.004
+          "grenades": 0.006,
+          "uzi": 0.109
         },
         "timeShare": {
-          "pistol": 0.905,
-          "shotgun": 0.048,
-          "railgun": 0.01,
-          "uzi": 0.023,
-          "grenades": 0.014
+          "pistol": 0.885,
+          "shotgun": 0.032,
+          "railgun": 0.011,
+          "grenades": 0.028,
+          "uzi": 0.044
         }
       },
       "economy": {
-        "earnedPerCareer": 3148.8,
-        "spentPerCareer": 2729.5,
-        "cashLeftAtEnd": 419.4,
-        "lootShareOfIncome": 0.326,
+        "earnedPerCareer": 6181.3,
+        "spentPerCareer": 5141.3,
+        "cashLeftAtEnd": 970.6,
+        "lootShareOfIncome": 0.314,
         "purchasesPerCareer": {
-          "damage": 2.2,
-          "firerate": 2.2,
-          "reinforce": 1.3,
-          "repair": 3.2,
+          "damage": 2.8,
+          "firerate": 2.5,
+          "reinforce": 2.2,
+          "repair": 5.9,
           "weapon:shotgun": 1,
-          "tech:turret": 1.1,
-          "weapon:railgun": 0.7,
-          "tech:drone": 0.8,
-          "ammobelt": 0.9,
-          "weapon:grenades": 0.5,
-          "weapon:uzi": 0.4,
-          "tech:mines": 0.6,
-          "boots": 0.6,
-          "hire": 0.9,
-          "tactics:wet": 1.4,
-          "tactics:tacks": 0.9,
-          "tactics:barrel": 0.8
+          "tech:turret": 1.7,
+          "weapon:railgun": 0.9,
+          "tech:drone": 1.5,
+          "ammobelt": 1.5,
+          "weapon:grenades": 0.7,
+          "weapon:uzi": 0.7,
+          "tech:mines": 1.8,
+          "boots": 1.3,
+          "hire": 1.8,
+          "tactics:wet": 4.6,
+          "tactics:tacks": 2.2,
+          "tactics:barrel": 2.1
         }
       },
       "boss": {
-        "encounters": 29,
-        "defeated": 25,
-        "defeatRate": 0.862,
-        "nightsClearedWithBoss": 23
+        "encounters": 71,
+        "defeated": 69,
+        "defeatRate": 0.972,
+        "nightsClearedWithBoss": 66
       },
       "fun": {
-        "tension": 0.054,
-        "killsPerMinute": 54.9,
-        "comebacksPerNight": 0.1,
-        "score": 37.4
+        "tension": 0.072,
+        "killsPerMinute": 68.8,
+        "comebacksPerNight": 0.12,
+        "score": 40
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
           "q": 0,
@@ -701,301 +736,302 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 106,
-          "night-survived": 86,
-          "feature:perks.draft": 86,
-          "shop": 86,
-          "feature:events.briefing": 69
+          "title": 30,
+          "playing": 246,
+          "night-survived": 216,
+          "feature:perks.draft": 216,
+          "shop": 216,
+          "feature:events.briefing": 164
         }
       }
     },
     {
       "difficulty": "quiet",
       "skill": "human",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "cap": 10,
-        "died": 10
+        "cap": 27,
+        "died": 3
       },
       "nightsCleared": {
-        "mean": 14.2,
+        "mean": 19.83,
         "median": 20,
         "max": 20
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
           "avgWallDamage": 0,
-          "avgKills": 39.6,
-          "avgEarned": 437
+          "avgKills": 39.8,
+          "avgEarned": 453
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.008,
-          "avgKills": 60.7,
-          "avgEarned": 693
+          "avgWallDamage": 0.005,
+          "avgKills": 60.3,
+          "avgEarned": 672
         },
         {
           "night": 3,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.069,
-          "avgKills": 67.3,
-          "avgEarned": 1250
+          "avgWallDamage": 0.352,
+          "avgKills": 66.8,
+          "avgEarned": 1226
         },
         {
           "night": 4,
-          "reached": 20,
-          "cleared": 19,
-          "clearRate": 0.95,
-          "surviveFromStart": 0.95,
-          "avgWallDamage": 0.141,
-          "avgKills": 72.9,
-          "avgEarned": 773
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.104,
+          "avgKills": 74,
+          "avgEarned": 822
         },
         {
           "night": 5,
-          "reached": 19,
-          "cleared": 18,
-          "clearRate": 0.947,
-          "surviveFromStart": 0.9,
-          "avgWallDamage": 0.218,
-          "avgKills": 81.3,
-          "avgEarned": 805
-        },
-        {
-          "night": 6,
-          "reached": 18,
-          "cleared": 18,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.9,
-          "avgWallDamage": 0.415,
-          "avgKills": 82.9,
-          "avgEarned": 1183
-        },
-        {
-          "night": 7,
-          "reached": 18,
-          "cleared": 17,
-          "clearRate": 0.944,
-          "surviveFromStart": 0.85,
-          "avgWallDamage": 0.161,
-          "avgKills": 96.4,
-          "avgEarned": 840
-        },
-        {
-          "night": 8,
-          "reached": 17,
-          "cleared": 15,
-          "clearRate": 0.882,
-          "surviveFromStart": 0.75,
-          "avgWallDamage": 0.485,
-          "avgKills": 96.8,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.149,
+          "avgKills": 78.9,
           "avgEarned": 763
         },
         {
+          "night": 6,
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.503,
+          "avgKills": 85.8,
+          "avgEarned": 1369
+        },
+        {
+          "night": 7,
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.086,
+          "avgKills": 97.5,
+          "avgEarned": 831
+        },
+        {
+          "night": 8,
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.212,
+          "avgKills": 107.8,
+          "avgEarned": 914
+        },
+        {
           "night": 9,
-          "reached": 15,
-          "cleared": 13,
-          "clearRate": 0.867,
-          "surviveFromStart": 0.65,
-          "avgWallDamage": 0.697,
-          "avgKills": 103.7,
-          "avgEarned": 1490
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.456,
+          "avgKills": 106.4,
+          "avgEarned": 1392
         },
         {
           "night": 10,
-          "reached": 13,
-          "cleared": 12,
-          "clearRate": 0.923,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.369,
-          "avgKills": 114.6,
-          "avgEarned": 1015
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.175,
+          "avgKills": 120.2,
+          "avgEarned": 948
         },
         {
           "night": 11,
-          "reached": 12,
-          "cleared": 12,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.263,
-          "avgKills": 130.2,
-          "avgEarned": 1065
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.057,
+          "avgKills": 127.3,
+          "avgEarned": 990
         },
         {
           "night": 12,
-          "reached": 12,
-          "cleared": 12,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.292,
-          "avgKills": 131.1,
-          "avgEarned": 1890
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.353,
+          "avgKills": 131.9,
+          "avgEarned": 1681
         },
         {
           "night": 13,
-          "reached": 12,
-          "cleared": 12,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.043,
-          "avgKills": 143,
-          "avgEarned": 1145
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.119,
+          "avgKills": 137.2,
+          "avgEarned": 1114
         },
         {
           "night": 14,
-          "reached": 12,
-          "cleared": 12,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.127,
-          "avgKills": 155.8,
-          "avgEarned": 1299
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.098,
+          "avgKills": 156.6,
+          "avgEarned": 1247
         },
         {
           "night": 15,
-          "reached": 12,
-          "cleared": 12,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.189,
-          "avgKills": 153.2,
-          "avgEarned": 1804
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.398,
+          "avgKills": 149.7,
+          "avgEarned": 1796
         },
         {
           "night": 16,
-          "reached": 12,
-          "cleared": 12,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.172,
-          "avgKills": 167.3,
-          "avgEarned": 1444
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.132,
+          "avgKills": 163,
+          "avgEarned": 1293
         },
         {
           "night": 17,
-          "reached": 12,
-          "cleared": 10,
-          "clearRate": 0.833,
-          "surviveFromStart": 0.5,
-          "avgWallDamage": 0.317,
-          "avgKills": 166.5,
-          "avgEarned": 1367
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.273,
+          "avgKills": 174.8,
+          "avgEarned": 1355
         },
         {
           "night": 18,
-          "reached": 10,
-          "cleared": 10,
-          "clearRate": 1,
-          "surviveFromStart": 0.5,
-          "avgWallDamage": 0.17,
-          "avgKills": 179.2,
-          "avgEarned": 1925
+          "reached": 30,
+          "cleared": 29,
+          "clearRate": 0.967,
+          "surviveFromStart": 0.967,
+          "avgWallDamage": 0.463,
+          "avgKills": 173.2,
+          "avgEarned": 1937
         },
         {
           "night": 19,
-          "reached": 10,
-          "cleared": 10,
+          "reached": 29,
+          "cleared": 29,
           "clearRate": 1,
-          "surviveFromStart": 0.5,
-          "avgWallDamage": 0.011,
-          "avgKills": 182.2,
-          "avgEarned": 1378
+          "surviveFromStart": 0.967,
+          "avgWallDamage": 0.226,
+          "avgKills": 183.2,
+          "avgEarned": 1425
         },
         {
           "night": 20,
-          "reached": 10,
-          "cleared": 10,
-          "clearRate": 1,
-          "surviveFromStart": 0.5,
-          "avgWallDamage": 0.376,
-          "avgKills": 213.2,
-          "avgEarned": 1739
+          "reached": 29,
+          "cleared": 27,
+          "clearRate": 0.931,
+          "surviveFromStart": 0.9,
+          "avgWallDamage": 0.461,
+          "avgKills": 195.2,
+          "avgEarned": 1721
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.22,
-        "avgDamageFractionClearedNights": 0.178,
-        "nightsWallBroke": 16
+        "avgDamageFractionPerNight": 0.231,
+        "avgDamageFractionClearedNights": 0.221,
+        "nightsWallBroke": 4
       },
       "pacing": {
-        "idleFraction": 0.042,
-        "panicFraction": 0.007,
-        "closeCalls": 8,
-        "closeCallsPerClearedNight": 0.028
+        "idleFraction": 0.037,
+        "panicFraction": 0.004,
+        "closeCalls": 9,
+        "closeCallsPerClearedNight": 0.015
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.833,
-          "shotgun": 0.006,
-          "railgun": 0.004,
-          "uzi": 0.151,
-          "grenades": 0.006
+          "pistol": 0.844,
+          "shotgun": 0.005,
+          "railgun": 0.003,
+          "grenades": 0.006,
+          "uzi": 0.142
         },
         "timeShare": {
-          "pistol": 0.857,
-          "shotgun": 0.014,
-          "railgun": 0.026,
-          "uzi": 0.068,
-          "grenades": 0.034
+          "pistol": 0.866,
+          "shotgun": 0.012,
+          "railgun": 0.019,
+          "grenades": 0.035,
+          "uzi": 0.068
         }
       },
       "economy": {
-        "earnedPerCareer": 16158.9,
-        "spentPerCareer": 10363.8,
-        "cashLeftAtEnd": 4925.6,
-        "lootShareOfIncome": 0.411,
+        "earnedPerCareer": 23665.2,
+        "spentPerCareer": 13863.6,
+        "cashLeftAtEnd": 8252.6,
+        "lootShareOfIncome": 0.418,
         "purchasesPerCareer": {
-          "damage": 3.9,
-          "firerate": 3.8,
+          "damage": 5,
+          "firerate": 5,
           "weapon:shotgun": 1,
-          "reinforce": 4,
-          "repair": 6.3,
-          "tech:turret": 2.4,
-          "tactics:wet": 23.5,
+          "reinforce": 5,
+          "repair": 9.6,
+          "tactics:wet": 32.6,
+          "tech:turret": 3,
+          "tactics:barrel": 34.3,
+          "tactics:tacks": 33.1,
           "weapon:railgun": 1,
-          "tech:drone": 2.2,
-          "tactics:barrel": 23.7,
-          "ammobelt": 2.9,
-          "tactics:tacks": 22.7,
+          "tech:drone": 3,
+          "ammobelt": 4,
           "weapon:grenades": 1,
+          "boots": 4,
           "weapon:uzi": 1,
-          "boots": 3.1,
-          "tech:mines": 3.2,
-          "hire": 3.3
+          "tech:mines": 4,
+          "hire": 3.9
         }
       },
       "boss": {
-        "encounters": 87,
-        "defeated": 85,
-        "defeatRate": 0.977,
-        "nightsClearedWithBoss": 85
+        "encounters": 180,
+        "defeated": 178,
+        "defeatRate": 0.989,
+        "nightsClearedWithBoss": 179
       },
       "fun": {
-        "tension": 0.013,
-        "killsPerMinute": 88.9,
+        "tension": 0.014,
+        "killsPerMinute": 97,
         "comebacksPerNight": 0.02,
         "score": 32
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
-          "q": 3.9,
-          "e": 1.6,
-          "f": 22.7
+          "q": 3,
+          "e": 0.8,
+          "f": 31.2
         },
-        "pickupsTargetedPerCareer": 981.2
+        "pickupsTargetedPerCareer": 1423.8
       },
       "health": {
         "softlocks": 0,
@@ -1003,301 +1039,301 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 294,
-          "night-survived": 274,
-          "feature:perks.draft": 274,
-          "shop": 274,
-          "feature:events.briefing": 197
+          "title": 30,
+          "playing": 598,
+          "night-survived": 568,
+          "feature:perks.draft": 568,
+          "shop": 568,
+          "feature:events.briefing": 407
         }
       }
     },
     {
       "difficulty": "quiet",
       "skill": "expert",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "cap": 12,
-        "died": 8
+        "cap": 30
       },
       "nightsCleared": {
-        "mean": 17,
+        "mean": 20,
         "median": 20,
         "max": 20
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
           "avgWallDamage": 0,
-          "avgKills": 39.4,
-          "avgEarned": 449
+          "avgKills": 39.2,
+          "avgEarned": 443
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.003,
-          "avgKills": 56.8,
-          "avgEarned": 613
+          "avgWallDamage": 0,
+          "avgKills": 56,
+          "avgEarned": 620
         },
         {
           "night": 3,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.065,
-          "avgKills": 66.9,
-          "avgEarned": 1200
+          "avgWallDamage": 0.173,
+          "avgKills": 66.8,
+          "avgEarned": 1313
         },
         {
           "night": 4,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.074,
-          "avgKills": 78.3,
-          "avgEarned": 780
+          "avgWallDamage": 0.061,
+          "avgKills": 79,
+          "avgEarned": 846
         },
         {
           "night": 5,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.124,
-          "avgKills": 85.9,
-          "avgEarned": 821
+          "avgWallDamage": 0.101,
+          "avgKills": 82.2,
+          "avgEarned": 751
         },
         {
           "night": 6,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.222,
-          "avgKills": 87.6,
-          "avgEarned": 1392
+          "avgWallDamage": 0.267,
+          "avgKills": 85.1,
+          "avgEarned": 1232
         },
         {
           "night": 7,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.157,
-          "avgKills": 96.5,
-          "avgEarned": 847
+          "avgWallDamage": 0.089,
+          "avgKills": 94.7,
+          "avgEarned": 763
         },
         {
           "night": 8,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.139,
-          "avgKills": 103.7,
-          "avgEarned": 807
+          "avgWallDamage": 0.123,
+          "avgKills": 104.5,
+          "avgEarned": 825
         },
         {
           "night": 9,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.413,
-          "avgKills": 108.7,
-          "avgEarned": 1488
+          "avgWallDamage": 0.329,
+          "avgKills": 106.5,
+          "avgEarned": 1387
         },
         {
           "night": 10,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.43,
-          "avgKills": 119.8,
-          "avgEarned": 915
+          "avgWallDamage": 0.12,
+          "avgKills": 121.8,
+          "avgEarned": 1012
         },
         {
           "night": 11,
-          "reached": 20,
-          "cleared": 17,
-          "clearRate": 0.85,
-          "surviveFromStart": 0.85,
-          "avgWallDamage": 0.378,
-          "avgKills": 115.1,
-          "avgEarned": 974
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.093,
+          "avgKills": 132.5,
+          "avgEarned": 1017
         },
         {
           "night": 12,
-          "reached": 17,
-          "cleared": 16,
-          "clearRate": 0.941,
-          "surviveFromStart": 0.8,
-          "avgWallDamage": 0.167,
-          "avgKills": 127.5,
-          "avgEarned": 1739
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.168,
+          "avgKills": 132.7,
+          "avgEarned": 1616
         },
         {
           "night": 13,
-          "reached": 16,
-          "cleared": 15,
-          "clearRate": 0.938,
-          "surviveFromStart": 0.75,
-          "avgWallDamage": 0.144,
-          "avgKills": 142.1,
-          "avgEarned": 1155
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.037,
+          "avgKills": 147.6,
+          "avgEarned": 1178
         },
         {
           "night": 14,
-          "reached": 15,
-          "cleared": 15,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.75,
-          "avgWallDamage": 0.03,
-          "avgKills": 159.9,
-          "avgEarned": 1319
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.038,
+          "avgKills": 153.8,
+          "avgEarned": 1178
         },
         {
           "night": 15,
-          "reached": 15,
-          "cleared": 15,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.75,
-          "avgWallDamage": 0.082,
-          "avgKills": 153.9,
-          "avgEarned": 1899
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.142,
+          "avgKills": 156.1,
+          "avgEarned": 1954
         },
         {
           "night": 16,
-          "reached": 15,
-          "cleared": 14,
-          "clearRate": 0.933,
-          "surviveFromStart": 0.7,
-          "avgWallDamage": 0.292,
-          "avgKills": 163.8,
-          "avgEarned": 1287
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.08,
+          "avgKills": 172.5,
+          "avgEarned": 1330
         },
         {
           "night": 17,
-          "reached": 14,
-          "cleared": 12,
-          "clearRate": 0.857,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.38,
-          "avgKills": 166.8,
-          "avgEarned": 1428
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.063,
+          "avgKills": 174.7,
+          "avgEarned": 1464
         },
         {
           "night": 18,
-          "reached": 12,
-          "cleared": 12,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.173,
-          "avgKills": 186.8,
-          "avgEarned": 2235
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.25,
+          "avgKills": 174,
+          "avgEarned": 1872
         },
         {
           "night": 19,
-          "reached": 12,
-          "cleared": 12,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.021,
-          "avgKills": 190.3,
-          "avgEarned": 1445
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.133,
+          "avgKills": 187.8,
+          "avgEarned": 1455
         },
         {
           "night": 20,
-          "reached": 12,
-          "cleared": 12,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
-          "surviveFromStart": 0.6,
-          "avgWallDamage": 0.029,
-          "avgKills": 191.8,
-          "avgEarned": 1464
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.057,
+          "avgKills": 202.9,
+          "avgEarned": 1602
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.17,
-        "avgDamageFractionClearedNights": 0.139,
-        "nightsWallBroke": 17
+        "avgDamageFractionPerNight": 0.116,
+        "avgDamageFractionClearedNights": 0.116,
+        "nightsWallBroke": 2
       },
       "pacing": {
-        "idleFraction": 0.04,
-        "panicFraction": 0.007,
-        "closeCalls": 12,
-        "closeCallsPerClearedNight": 0.035
+        "idleFraction": 0.037,
+        "panicFraction": 0.003,
+        "closeCalls": 2,
+        "closeCallsPerClearedNight": 0.003
       },
       "weapons": {
         "shotShare": {
           "pistol": 0.842,
-          "shotgun": 0.007,
-          "railgun": 0.004,
-          "uzi": 0.141,
-          "grenades": 0.006
+          "shotgun": 0.004,
+          "railgun": 0.003,
+          "grenades": 0.005,
+          "uzi": 0.145
         },
         "timeShare": {
-          "pistol": 0.874,
-          "shotgun": 0.015,
-          "railgun": 0.018,
-          "uzi": 0.059,
-          "grenades": 0.034
+          "pistol": 0.881,
+          "shotgun": 0.01,
+          "railgun": 0.016,
+          "grenades": 0.028,
+          "uzi": 0.065
         }
       },
       "economy": {
-        "earnedPerCareer": 19652.4,
-        "spentPerCareer": 12546,
-        "cashLeftAtEnd": 6228.3,
-        "lootShareOfIncome": 0.423,
+        "earnedPerCareer": 23857.8,
+        "spentPerCareer": 13632.2,
+        "cashLeftAtEnd": 8623.2,
+        "lootShareOfIncome": 0.428,
         "purchasesPerCareer": {
-          "damage": 4.4,
-          "firerate": 4.4,
+          "damage": 5,
+          "firerate": 5,
           "weapon:shotgun": 1,
           "tech:turret": 3,
-          "reinforce": 4.8,
+          "reinforce": 5,
           "repair": 7.5,
-          "tactics:barrel": 29.7,
+          "tactics:barrel": 34.7,
           "weapon:railgun": 1,
-          "tech:drone": 2.8,
+          "tech:drone": 3,
           "weapon:grenades": 1,
-          "tactics:tacks": 27.9,
+          "tactics:tacks": 33.2,
           "hire": 3.9,
-          "ammobelt": 3.4,
-          "tactics:wet": 21.9,
+          "ammobelt": 4,
+          "tactics:wet": 25.7,
           "tech:mines": 4,
           "weapon:uzi": 1,
-          "boots": 3.5
+          "boots": 4
         }
       },
       "boss": {
-        "encounters": 104,
-        "defeated": 103,
-        "defeatRate": 0.99,
-        "nightsClearedWithBoss": 103
+        "encounters": 180,
+        "defeated": 180,
+        "defeatRate": 1,
+        "nightsClearedWithBoss": 180
       },
       "fun": {
-        "tension": 0.006,
-        "killsPerMinute": 92.2,
-        "comebacksPerNight": 0.03,
-        "score": 30.9
+        "tension": 0.004,
+        "killsPerMinute": 98.8,
+        "comebacksPerNight": 0.02,
+        "score": 30.5
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
-          "q": 5.6,
-          "e": 1.5,
-          "f": 30.9
+          "q": 3.4,
+          "e": 0.5,
+          "f": 35.7
         },
-        "pickupsTargetedPerCareer": 2343.4
+        "pickupsTargetedPerCareer": 2809.7
       },
       "health": {
         "softlocks": 0,
@@ -1305,136 +1341,118 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 348,
-          "night-survived": 328,
-          "feature:perks.draft": 328,
-          "shop": 328,
-          "feature:events.briefing": 240
+          "title": 30,
+          "playing": 600,
+          "night-survived": 570,
+          "feature:perks.draft": 570,
+          "shop": 570,
+          "feature:events.briefing": 401
         }
       }
     },
     {
       "difficulty": "nightshift",
       "skill": "noob",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 20
+        "died": 30
       },
       "nightsCleared": {
-        "mean": 1.4,
+        "mean": 1.27,
         "median": 1,
-        "max": 4
+        "max": 2
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.002,
+          "avgWallDamage": 0.001,
           "avgKills": 60.5,
-          "avgEarned": 517
+          "avgEarned": 513
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 6,
-          "clearRate": 0.3,
-          "surviveFromStart": 0.3,
-          "avgWallDamage": 0.936,
-          "avgKills": 55.2,
-          "avgEarned": 550
+          "reached": 30,
+          "cleared": 8,
+          "clearRate": 0.267,
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 1.005,
+          "avgKills": 57.4,
+          "avgEarned": 647
         },
         {
           "night": 3,
-          "reached": 6,
-          "cleared": 1,
-          "clearRate": 0.167,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.219,
-          "avgKills": 35.5,
-          "avgEarned": 885
-        },
-        {
-          "night": 4,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 1.239,
-          "avgKills": 107,
-          "avgEarned": 748
-        },
-        {
-          "night": 5,
-          "reached": 1,
+          "reached": 8,
           "cleared": 0,
           "clearRate": 0,
           "surviveFromStart": 0,
-          "avgWallDamage": 0,
-          "avgKills": 30,
+          "avgWallDamage": 0.274,
+          "avgKills": 25.6,
           "avgEarned": 0
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.444,
-        "avgDamageFractionClearedNights": 0.19,
-        "nightsWallBroke": 23
+        "avgDamageFractionPerNight": 0.476,
+        "avgDamageFractionClearedNights": 0.202,
+        "nightsWallBroke": 33
       },
       "pacing": {
-        "idleFraction": 0.045,
-        "panicFraction": 0.133,
+        "idleFraction": 0.04,
+        "panicFraction": 0.126,
         "closeCalls": 5,
-        "closeCallsPerClearedNight": 0.179
+        "closeCallsPerClearedNight": 0.132
       },
       "weapons": {
         "shotShare": {
           "pistol": 0.997,
-          "uzi": 0.003
+          "shotgun": 0.003
         },
         "timeShare": {
-          "pistol": 0.999,
-          "uzi": 0.001
+          "pistol": 0.987,
+          "shotgun": 0.013
         }
       },
       "economy": {
-        "earnedPerCareer": 763.1,
-        "spentPerCareer": 400.3,
-        "cashLeftAtEnd": 362.8,
-        "lootShareOfIncome": 0.361,
+        "earnedPerCareer": 685.7,
+        "spentPerCareer": 280.1,
+        "cashLeftAtEnd": 405.6,
+        "lootShareOfIncome": 0.363,
         "purchasesPerCareer": {
-          "boots": 0.3,
-          "weapon:grenades": 0.1,
-          "tactics:tacks": 0.2,
-          "tactics:barrel": 0.3,
-          "reinforce": 0.5,
-          "tactics:wet": 0.3,
-          "damage": 0.2,
-          "tech:drone": 0.2,
-          "weapon:uzi": 0.2,
-          "tech:turret": 0.4,
-          "hire": 0.2,
-          "tech:mines": 0.2,
-          "repair": 0.1,
-          "firerate": 0.1,
+          "tactics:barrel": 0.1,
+          "damage": 0.3,
           "ammobelt": 0.2,
-          "weapon:shotgun": 0.1
+          "hire": 0.1,
+          "firerate": 0.1,
+          "weapon:uzi": 0.1,
+          "tactics:tacks": 0.2,
+          "tactics:wet": 0.4,
+          "tech:mines": 0.1,
+          "tech:turret": 0.1,
+          "weapon:grenades": 0.1,
+          "weapon:railgun": 0.1,
+          "boots": 0.1,
+          "reinforce": 0.2,
+          "weapon:shotgun": 0.1,
+          "repair": 0,
+          "tech:drone": 0.1
         }
       },
       "boss": {
-        "encounters": 6,
-        "defeated": 1,
-        "defeatRate": 0.167,
-        "nightsClearedWithBoss": 1
+        "encounters": 8,
+        "defeated": 0,
+        "defeatRate": 0,
+        "nightsClearedWithBoss": 0
       },
       "fun": {
-        "tension": 0.035,
-        "killsPerMinute": 49.5,
-        "comebacksPerNight": 0.13,
-        "score": 36.2
+        "tension": 0.076,
+        "killsPerMinute": 48.8,
+        "comebacksPerNight": 0.16,
+        "score": 41.6
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
           "q": 0,
@@ -1449,307 +1467,138 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 48,
-          "night-survived": 28,
-          "feature:perks.draft": 28,
-          "shop": 28,
-          "feature:events.briefing": 19
+          "title": 30,
+          "playing": 68,
+          "night-survived": 38,
+          "feature:perks.draft": 38,
+          "shop": 38,
+          "feature:events.briefing": 27
         }
       }
     },
     {
       "difficulty": "nightshift",
       "skill": "average",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 20
+        "died": 30
       },
       "nightsCleared": {
-        "mean": 1.9,
+        "mean": 2.1,
         "median": 2,
-        "max": 3
+        "max": 4
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
           "avgWallDamage": 0,
-          "avgKills": 61,
-          "avgEarned": 515
+          "avgKills": 60.5,
+          "avgEarned": 512
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 17,
-          "clearRate": 0.85,
-          "surviveFromStart": 0.85,
-          "avgWallDamage": 0.577,
-          "avgKills": 80.7,
-          "avgEarned": 654
+          "reached": 30,
+          "cleared": 28,
+          "clearRate": 0.933,
+          "surviveFromStart": 0.933,
+          "avgWallDamage": 0.554,
+          "avgKills": 85.9,
+          "avgEarned": 756
         },
         {
           "night": 3,
-          "reached": 17,
-          "cleared": 1,
-          "clearRate": 0.059,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.954,
-          "avgKills": 36.6,
-          "avgEarned": 969
-        },
-        {
-          "night": 4,
-          "reached": 1,
-          "cleared": 0,
-          "clearRate": 0,
-          "surviveFromStart": 0,
-          "avgWallDamage": 1.005,
-          "avgKills": 57,
-          "avgEarned": 0
-        }
-      ],
-      "wall": {
-        "avgDamageFractionPerNight": 0.496,
-        "avgDamageFractionClearedNights": 0.231,
-        "nightsWallBroke": 24
-      },
-      "pacing": {
-        "idleFraction": 0.054,
-        "panicFraction": 0.088,
-        "closeCalls": 4,
-        "closeCallsPerClearedNight": 0.105
-      },
-      "weapons": {
-        "shotShare": {
-          "pistol": 0.867,
-          "shotgun": 0.056,
-          "uzi": 0.078
-        },
-        "timeShare": {
-          "pistol": 0.842,
-          "shotgun": 0.13,
-          "uzi": 0.029
-        }
-      },
-      "economy": {
-        "earnedPerCareer": 1119.1,
-        "spentPerCareer": 1108.2,
-        "cashLeftAtEnd": 11,
-        "lootShareOfIncome": 0.375,
-        "purchasesPerCareer": {
-          "damage": 1.1,
-          "reinforce": 1.1,
-          "repair": 1.6,
-          "firerate": 1,
-          "weapon:shotgun": 1,
-          "boots": 0.9,
-          "tech:turret": 0.9,
-          "ammobelt": 1,
-          "weapon:uzi": 0.8,
-          "tactics:wet": 1,
-          "tech:drone": 0.1,
-          "tech:mines": 0.1,
-          "weapon:railgun": 0.1,
-          "hire": 0.1,
-          "tactics:tacks": 0.1
-        }
-      },
-      "boss": {
-        "encounters": 17,
-        "defeated": 5,
-        "defeatRate": 0.294,
-        "nightsClearedWithBoss": 1
-      },
-      "fun": {
-        "tension": 0.04,
-        "killsPerMinute": 54.4,
-        "comebacksPerNight": 0.11,
-        "score": 36.7
-      },
-      "humanActions": {
-        "abilityUsesPerCareer": {
-          "q": 0,
-          "e": 0,
-          "f": 0
-        },
-        "pickupsTargetedPerCareer": 0
-      },
-      "health": {
-        "softlocks": 0,
-        "softlockDetails": [],
-        "thrownErrors": [],
-        "featureErrors": [],
-        "screensSeen": {
-          "title": 20,
-          "playing": 58,
-          "night-survived": 38,
-          "feature:perks.draft": 38,
-          "shop": 38,
-          "feature:events.briefing": 29
-        }
-      }
-    },
-    {
-      "difficulty": "nightshift",
-      "skill": "pro",
-      "careers": 20,
-      "endReasons": {
-        "died": 20
-      },
-      "nightsCleared": {
-        "mean": 2.25,
-        "median": 2,
-        "max": 7
-      },
-      "survival": [
-        {
-          "night": 1,
-          "reached": 20,
-          "cleared": 20,
-          "clearRate": 1,
-          "surviveFromStart": 1,
-          "avgWallDamage": 0,
-          "avgKills": 59.8,
-          "avgEarned": 503
-        },
-        {
-          "night": 2,
-          "reached": 20,
-          "cleared": 17,
-          "clearRate": 0.85,
-          "surviveFromStart": 0.85,
-          "avgWallDamage": 0.415,
-          "avgKills": 80,
-          "avgEarned": 650
-        },
-        {
-          "night": 3,
-          "reached": 17,
+          "reached": 28,
           "cleared": 4,
-          "clearRate": 0.235,
-          "surviveFromStart": 0.2,
-          "avgWallDamage": 0.95,
-          "avgKills": 64.6,
-          "avgEarned": 1294
+          "clearRate": 0.143,
+          "surviveFromStart": 0.133,
+          "avgWallDamage": 1.015,
+          "avgKills": 44.5,
+          "avgEarned": 965
         },
         {
           "night": 4,
           "reached": 4,
           "cleared": 1,
           "clearRate": 0.25,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 1.094,
-          "avgKills": 75.5,
-          "avgEarned": 700
+          "surviveFromStart": 0.033,
+          "avgWallDamage": 0.922,
+          "avgKills": 65.8,
+          "avgEarned": 716
         },
         {
           "night": 5,
           "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.272,
-          "avgKills": 111,
-          "avgEarned": 834
-        },
-        {
-          "night": 6,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.65,
-          "avgKills": 140,
-          "avgEarned": 1089
-        },
-        {
-          "night": 7,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.107,
-          "avgKills": 163,
-          "avgEarned": 700
-        },
-        {
-          "night": 8,
-          "reached": 1,
           "cleared": 0,
           "clearRate": 0,
           "surviveFromStart": 0,
-          "avgWallDamage": 1.022,
-          "avgKills": 131,
+          "avgWallDamage": 1.061,
+          "avgKills": 112,
           "avgEarned": 0
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.475,
-        "avgDamageFractionClearedNights": 0.197,
-        "nightsWallBroke": 24
+        "avgDamageFractionPerNight": 0.535,
+        "avgDamageFractionClearedNights": 0.307,
+        "nightsWallBroke": 36
       },
       "pacing": {
-        "idleFraction": 0.035,
-        "panicFraction": 0.088,
-        "closeCalls": 4,
-        "closeCallsPerClearedNight": 0.089
+        "idleFraction": 0.045,
+        "panicFraction": 0.079,
+        "closeCalls": 8,
+        "closeCallsPerClearedNight": 0.127
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.941,
-          "shotgun": 0.038,
-          "railgun": 0,
-          "uzi": 0.021,
-          "grenades": 0.001
+          "pistol": 0.855,
+          "shotgun": 0.057,
+          "uzi": 0.087
         },
         "timeShare": {
-          "pistol": 0.914,
-          "shotgun": 0.077,
-          "railgun": 0.001,
-          "uzi": 0.006,
-          "grenades": 0.002
+          "pistol": 0.832,
+          "shotgun": 0.135,
+          "uzi": 0.034
         }
       },
       "economy": {
-        "earnedPerCareer": 1480.4,
-        "spentPerCareer": 1325.3,
-        "cashLeftAtEnd": 155.1,
-        "lootShareOfIncome": 0.365,
+        "earnedPerCareer": 1370.9,
+        "spentPerCareer": 1360.7,
+        "cashLeftAtEnd": 10.2,
+        "lootShareOfIncome": 0.337,
         "purchasesPerCareer": {
-          "damage": 2,
-          "firerate": 2,
-          "reinforce": 1.2,
-          "repair": 2.1,
-          "weapon:shotgun": 0.9,
-          "tech:turret": 1,
-          "weapon:railgun": 0.2,
-          "tech:drone": 0.3,
-          "ammobelt": 0.2,
-          "weapon:grenades": 0.2,
-          "weapon:uzi": 0.1,
-          "tech:mines": 0.2,
-          "boots": 0.1,
-          "hire": 0.2,
-          "tactics:wet": 0.3,
-          "tactics:tacks": 0.1
+          "damage": 1,
+          "reinforce": 1.3,
+          "repair": 1.9,
+          "firerate": 1,
+          "weapon:shotgun": 1,
+          "tactics:wet": 1.2,
+          "tech:turret": 0.9,
+          "ammobelt": 0.9,
+          "weapon:uzi": 0.8,
+          "tech:drone": 0.4,
+          "boots": 0.9,
+          "tech:mines": 0.3,
+          "tactics:tacks": 0.1,
+          "weapon:railgun": 0.1,
+          "hire": 0.2
         }
       },
       "boss": {
-        "encounters": 18,
-        "defeated": 13,
-        "defeatRate": 0.722,
-        "nightsClearedWithBoss": 5
+        "encounters": 28,
+        "defeated": 8,
+        "defeatRate": 0.286,
+        "nightsClearedWithBoss": 4
       },
       "fun": {
-        "tension": 0.034,
-        "killsPerMinute": 62.4,
-        "comebacksPerNight": 0.19,
-        "score": 37.2
+        "tension": 0.058,
+        "killsPerMinute": 57.3,
+        "comebacksPerNight": 0.1,
+        "score": 39.7
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
           "q": 0,
@@ -1764,301 +1613,169 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 65,
-          "night-survived": 45,
-          "feature:perks.draft": 45,
-          "shop": 45,
-          "feature:events.briefing": 34
+          "title": 30,
+          "playing": 93,
+          "night-survived": 63,
+          "feature:perks.draft": 63,
+          "shop": 63,
+          "feature:events.briefing": 46
         }
       }
     },
     {
       "difficulty": "nightshift",
-      "skill": "human",
-      "careers": 20,
+      "skill": "pro",
+      "careers": 30,
       "endReasons": {
-        "cap": 8,
-        "died": 12
+        "died": 30
       },
       "nightsCleared": {
-        "mean": 10.15,
-        "median": 4,
-        "max": 20
+        "mean": 2.4,
+        "median": 2,
+        "max": 6
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
           "avgWallDamage": 0,
-          "avgKills": 60.4,
-          "avgEarned": 550
+          "avgKills": 59.6,
+          "avgEarned": 502
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.147,
-          "avgKills": 88.1,
-          "avgEarned": 839
+          "avgWallDamage": 0.367,
+          "avgKills": 85.3,
+          "avgEarned": 727
         },
         {
           "night": 3,
-          "reached": 20,
-          "cleared": 17,
-          "clearRate": 0.85,
-          "surviveFromStart": 0.85,
-          "avgWallDamage": 0.591,
-          "avgKills": 92.4,
-          "avgEarned": 1524
+          "reached": 30,
+          "cleared": 8,
+          "clearRate": 0.267,
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 1.083,
+          "avgKills": 61.2,
+          "avgEarned": 975
         },
         {
           "night": 4,
-          "reached": 17,
-          "cleared": 11,
-          "clearRate": 0.647,
-          "surviveFromStart": 0.55,
-          "avgWallDamage": 0.621,
-          "avgKills": 95.5,
-          "avgEarned": 970
+          "reached": 8,
+          "cleared": 2,
+          "clearRate": 0.25,
+          "surviveFromStart": 0.067,
+          "avgWallDamage": 0.966,
+          "avgKills": 61.5,
+          "avgEarned": 697
         },
         {
           "night": 5,
-          "reached": 11,
-          "cleared": 9,
-          "clearRate": 0.818,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.387,
-          "avgKills": 118,
-          "avgEarned": 1005
+          "reached": 2,
+          "cleared": 1,
+          "clearRate": 0.5,
+          "surviveFromStart": 0.033,
+          "avgWallDamage": 0.573,
+          "avgKills": 71,
+          "avgEarned": 558
         },
         {
           "night": 6,
-          "reached": 9,
-          "cleared": 9,
+          "reached": 1,
+          "cleared": 1,
           "clearRate": 1,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.217,
-          "avgKills": 130.3,
-          "avgEarned": 1613
+          "surviveFromStart": 0.033,
+          "avgWallDamage": 0.213,
+          "avgKills": 111,
+          "avgEarned": 855
         },
         {
           "night": 7,
-          "reached": 9,
-          "cleared": 9,
-          "clearRate": 1,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.539,
-          "avgKills": 159.3,
-          "avgEarned": 1263
-        },
-        {
-          "night": 8,
-          "reached": 9,
-          "cleared": 9,
-          "clearRate": 1,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.562,
-          "avgKills": 157.6,
-          "avgEarned": 1149
-        },
-        {
-          "night": 9,
-          "reached": 9,
-          "cleared": 9,
-          "clearRate": 1,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.12,
-          "avgKills": 164.4,
-          "avgEarned": 1856
-        },
-        {
-          "night": 10,
-          "reached": 9,
-          "cleared": 9,
-          "clearRate": 1,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.028,
-          "avgKills": 182.3,
-          "avgEarned": 1284
-        },
-        {
-          "night": 11,
-          "reached": 9,
-          "cleared": 9,
-          "clearRate": 1,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.076,
-          "avgKills": 197.4,
-          "avgEarned": 1338
-        },
-        {
-          "night": 12,
-          "reached": 9,
-          "cleared": 8,
-          "clearRate": 0.889,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.417,
-          "avgKills": 189,
-          "avgEarned": 2050
-        },
-        {
-          "night": 13,
-          "reached": 8,
-          "cleared": 8,
-          "clearRate": 1,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.063,
-          "avgKills": 211.6,
-          "avgEarned": 1648
-        },
-        {
-          "night": 14,
-          "reached": 8,
-          "cleared": 8,
-          "clearRate": 1,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.176,
-          "avgKills": 223.4,
-          "avgEarned": 1931
-        },
-        {
-          "night": 15,
-          "reached": 8,
-          "cleared": 8,
-          "clearRate": 1,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.64,
-          "avgKills": 241.9,
-          "avgEarned": 2650
-        },
-        {
-          "night": 16,
-          "reached": 8,
-          "cleared": 8,
-          "clearRate": 1,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.09,
-          "avgKills": 267.3,
-          "avgEarned": 2341
-        },
-        {
-          "night": 17,
-          "reached": 8,
-          "cleared": 8,
-          "clearRate": 1,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.079,
-          "avgKills": 270.4,
-          "avgEarned": 1924
-        },
-        {
-          "night": 18,
-          "reached": 8,
-          "cleared": 8,
-          "clearRate": 1,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.781,
-          "avgKills": 272.3,
-          "avgEarned": 2868
-        },
-        {
-          "night": 19,
-          "reached": 8,
-          "cleared": 8,
-          "clearRate": 1,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.279,
-          "avgKills": 306.1,
-          "avgEarned": 2393
-        },
-        {
-          "night": 20,
-          "reached": 8,
-          "cleared": 8,
-          "clearRate": 1,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.366,
-          "avgKills": 302.9,
-          "avgEarned": 2202
+          "reached": 1,
+          "cleared": 0,
+          "clearRate": 0,
+          "surviveFromStart": 0,
+          "avgWallDamage": 1.049,
+          "avgKills": 121,
+          "avgEarned": 0
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.312,
-        "avgDamageFractionClearedNights": 0.245,
-        "nightsWallBroke": 17
+        "avgDamageFractionPerNight": 0.526,
+        "avgDamageFractionClearedNights": 0.292,
+        "nightsWallBroke": 42
       },
       "pacing": {
-        "idleFraction": 0.019,
-        "panicFraction": 0.011,
-        "closeCalls": 9,
-        "closeCallsPerClearedNight": 0.044
+        "idleFraction": 0.034,
+        "panicFraction": 0.106,
+        "closeCalls": 13,
+        "closeCallsPerClearedNight": 0.181
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.846,
-          "railgun": 0.004,
-          "shotgun": 0.009,
-          "uzi": 0.133,
-          "grenades": 0.008
+          "pistol": 0.947,
+          "shotgun": 0.045,
+          "railgun": 0.001,
+          "uzi": 0.006,
+          "grenades": 0
         },
         "timeShare": {
-          "pistol": 0.84,
-          "railgun": 0.025,
-          "shotgun": 0.025,
-          "uzi": 0.063,
-          "grenades": 0.047
+          "pistol": 0.895,
+          "shotgun": 0.095,
+          "railgun": 0.007,
+          "uzi": 0.003,
+          "grenades": 0.001
         }
       },
       "economy": {
-        "earnedPerCareer": 15498.6,
-        "spentPerCareer": 7551.4,
-        "cashLeftAtEnd": 7066.3,
-        "lootShareOfIncome": 0.415,
+        "earnedPerCareer": 1582.2,
+        "spentPerCareer": 1403.2,
+        "cashLeftAtEnd": 179,
+        "lootShareOfIncome": 0.352,
         "purchasesPerCareer": {
-          "damage": 3.4,
-          "firerate": 3.3,
+          "damage": 2,
+          "firerate": 2,
+          "reinforce": 1,
+          "repair": 2.3,
           "weapon:shotgun": 1,
-          "reinforce": 3.3,
-          "repair": 5.5,
-          "tech:turret": 1.9,
-          "tactics:wet": 17.8,
-          "weapon:railgun": 0.9,
-          "tactics:barrel": 16.3,
-          "tech:drone": 1.9,
-          "weapon:grenades": 0.9,
-          "ammobelt": 2.3,
-          "tactics:tacks": 16,
-          "boots": 2.1,
-          "weapon:uzi": 0.7,
-          "tech:mines": 2,
-          "hire": 1.9
+          "tech:turret": 1,
+          "weapon:railgun": 0.3,
+          "tech:drone": 0.4,
+          "ammobelt": 0.3,
+          "weapon:grenades": 0.2,
+          "weapon:uzi": 0.1,
+          "tech:mines": 0.1,
+          "boots": 0.1,
+          "hire": 0.1,
+          "tactics:wet": 0.1
         }
       },
       "boss": {
-        "encounters": 63,
-        "defeated": 61,
-        "defeatRate": 0.968,
-        "nightsClearedWithBoss": 59
+        "encounters": 31,
+        "defeated": 25,
+        "defeatRate": 0.806,
+        "nightsClearedWithBoss": 9
       },
       "fun": {
-        "tension": 0.015,
-        "killsPerMinute": 131.5,
-        "comebacksPerNight": 0.02,
-        "score": 32.6
+        "tension": 0.051,
+        "killsPerMinute": 59.3,
+        "comebacksPerNight": 0.19,
+        "score": 40
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
-          "q": 4.7,
-          "e": 1.7,
-          "f": 18.1
+          "q": 0,
+          "e": 0,
+          "f": 0
         },
-        "pickupsTargetedPerCareer": 958.2
+        "pickupsTargetedPerCareer": 0
       },
       "health": {
         "softlocks": 0,
@@ -2066,33 +1783,336 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 215,
-          "night-survived": 195,
-          "feature:perks.draft": 195,
-          "shop": 195,
-          "feature:events.briefing": 132
+          "title": 30,
+          "playing": 102,
+          "night-survived": 72,
+          "feature:perks.draft": 72,
+          "shop": 72,
+          "feature:events.briefing": 54
+        }
+      }
+    },
+    {
+      "difficulty": "nightshift",
+      "skill": "human",
+      "careers": 30,
+      "endReasons": {
+        "died": 20,
+        "cap": 10
+      },
+      "nightsCleared": {
+        "mean": 11.37,
+        "median": 8,
+        "max": 20
+      },
+      "survival": [
+        {
+          "night": 1,
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0,
+          "avgKills": 60.4,
+          "avgEarned": 572
+        },
+        {
+          "night": 2,
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.045,
+          "avgKills": 90.1,
+          "avgEarned": 884
+        },
+        {
+          "night": 3,
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.645,
+          "avgKills": 96.9,
+          "avgEarned": 1480
+        },
+        {
+          "night": 4,
+          "reached": 30,
+          "cleared": 28,
+          "clearRate": 0.933,
+          "surviveFromStart": 0.933,
+          "avgWallDamage": 0.438,
+          "avgKills": 102.3,
+          "avgEarned": 922
+        },
+        {
+          "night": 5,
+          "reached": 28,
+          "cleared": 25,
+          "clearRate": 0.893,
+          "surviveFromStart": 0.833,
+          "avgWallDamage": 0.737,
+          "avgKills": 113.3,
+          "avgEarned": 1041
+        },
+        {
+          "night": 6,
+          "reached": 25,
+          "cleared": 24,
+          "clearRate": 0.96,
+          "surviveFromStart": 0.8,
+          "avgWallDamage": 0.958,
+          "avgKills": 122.6,
+          "avgEarned": 1493
+        },
+        {
+          "night": 7,
+          "reached": 24,
+          "cleared": 19,
+          "clearRate": 0.792,
+          "surviveFromStart": 0.633,
+          "avgWallDamage": 0.823,
+          "avgKills": 137,
+          "avgEarned": 1170
+        },
+        {
+          "night": 8,
+          "reached": 19,
+          "cleared": 17,
+          "clearRate": 0.895,
+          "surviveFromStart": 0.567,
+          "avgWallDamage": 0.626,
+          "avgKills": 152.4,
+          "avgEarned": 1212
+        },
+        {
+          "night": 9,
+          "reached": 17,
+          "cleared": 14,
+          "clearRate": 0.824,
+          "surviveFromStart": 0.467,
+          "avgWallDamage": 1.1,
+          "avgKills": 151.4,
+          "avgEarned": 1811
+        },
+        {
+          "night": 10,
+          "reached": 14,
+          "cleared": 13,
+          "clearRate": 0.929,
+          "surviveFromStart": 0.433,
+          "avgWallDamage": 0.245,
+          "avgKills": 178.6,
+          "avgEarned": 1333
+        },
+        {
+          "night": 11,
+          "reached": 13,
+          "cleared": 12,
+          "clearRate": 0.923,
+          "surviveFromStart": 0.4,
+          "avgWallDamage": 0.175,
+          "avgKills": 202.5,
+          "avgEarned": 1608
+        },
+        {
+          "night": 12,
+          "reached": 12,
+          "cleared": 12,
+          "clearRate": 1,
+          "surviveFromStart": 0.4,
+          "avgWallDamage": 0.624,
+          "avgKills": 201.3,
+          "avgEarned": 2177
+        },
+        {
+          "night": 13,
+          "reached": 12,
+          "cleared": 12,
+          "clearRate": 1,
+          "surviveFromStart": 0.4,
+          "avgWallDamage": 0.37,
+          "avgKills": 214.3,
+          "avgEarned": 1893
+        },
+        {
+          "night": 14,
+          "reached": 12,
+          "cleared": 12,
+          "clearRate": 1,
+          "surviveFromStart": 0.4,
+          "avgWallDamage": 0.211,
+          "avgKills": 250.8,
+          "avgEarned": 1979
+        },
+        {
+          "night": 15,
+          "reached": 12,
+          "cleared": 12,
+          "clearRate": 1,
+          "surviveFromStart": 0.4,
+          "avgWallDamage": 0.789,
+          "avgKills": 238.8,
+          "avgEarned": 2948
+        },
+        {
+          "night": 16,
+          "reached": 12,
+          "cleared": 11,
+          "clearRate": 0.917,
+          "surviveFromStart": 0.367,
+          "avgWallDamage": 0.233,
+          "avgKills": 238.2,
+          "avgEarned": 2084
+        },
+        {
+          "night": 17,
+          "reached": 11,
+          "cleared": 10,
+          "clearRate": 0.909,
+          "surviveFromStart": 0.333,
+          "avgWallDamage": 0.4,
+          "avgKills": 270.3,
+          "avgEarned": 2571
+        },
+        {
+          "night": 18,
+          "reached": 10,
+          "cleared": 10,
+          "clearRate": 1,
+          "surviveFromStart": 0.333,
+          "avgWallDamage": 0.457,
+          "avgKills": 263.3,
+          "avgEarned": 2899
+        },
+        {
+          "night": 19,
+          "reached": 10,
+          "cleared": 10,
+          "clearRate": 1,
+          "surviveFromStart": 0.333,
+          "avgWallDamage": 0.584,
+          "avgKills": 294.3,
+          "avgEarned": 2680
+        },
+        {
+          "night": 20,
+          "reached": 10,
+          "cleared": 10,
+          "clearRate": 1,
+          "surviveFromStart": 0.333,
+          "avgWallDamage": 0.275,
+          "avgKills": 306.3,
+          "avgEarned": 2962
+        }
+      ],
+      "wall": {
+        "avgDamageFractionPerNight": 0.495,
+        "avgDamageFractionClearedNights": 0.428,
+        "nightsWallBroke": 28
+      },
+      "pacing": {
+        "idleFraction": 0.02,
+        "panicFraction": 0.014,
+        "closeCalls": 18,
+        "closeCallsPerClearedNight": 0.053
+      },
+      "weapons": {
+        "shotShare": {
+          "pistol": 0.854,
+          "shotgun": 0.009,
+          "railgun": 0.004,
+          "uzi": 0.125,
+          "grenades": 0.007
+        },
+        "timeShare": {
+          "pistol": 0.846,
+          "shotgun": 0.024,
+          "railgun": 0.024,
+          "uzi": 0.059,
+          "grenades": 0.047
+        }
+      },
+      "economy": {
+        "earnedPerCareer": 17419,
+        "spentPerCareer": 9416.8,
+        "cashLeftAtEnd": 7015,
+        "lootShareOfIncome": 0.393,
+        "purchasesPerCareer": {
+          "damage": 3.6,
+          "firerate": 3.3,
+          "weapon:shotgun": 1,
+          "reinforce": 3.8,
+          "repair": 7.1,
+          "tech:turret": 2.4,
+          "tactics:wet": 20.8,
+          "weapon:railgun": 1,
+          "tech:drone": 2,
+          "tactics:barrel": 18.9,
+          "ammobelt": 2.5,
+          "tactics:tacks": 18.8,
+          "weapon:grenades": 1,
+          "weapon:uzi": 0.9,
+          "boots": 2.9,
+          "tech:mines": 3,
+          "hire": 3.3
+        }
+      },
+      "boss": {
+        "encounters": 106,
+        "defeated": 102,
+        "defeatRate": 0.962,
+        "nightsClearedWithBoss": 102
+      },
+      "fun": {
+        "tension": 0.036,
+        "killsPerMinute": 124.4,
+        "comebacksPerNight": 0.02,
+        "score": 36.1
+      },
+      "endless": null,
+      "humanActions": {
+        "abilityUsesPerCareer": {
+          "q": 3.7,
+          "e": 2.7,
+          "f": 20.5
+        },
+        "pickupsTargetedPerCareer": 1069.1
+      },
+      "health": {
+        "softlocks": 0,
+        "softlockDetails": [],
+        "thrownErrors": [],
+        "featureErrors": [],
+        "screensSeen": {
+          "title": 30,
+          "playing": 361,
+          "night-survived": 331,
+          "feature:perks.draft": 331,
+          "shop": 331,
+          "feature:events.briefing": 225
         }
       }
     },
     {
       "difficulty": "nightshift",
       "skill": "expert",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 13,
-        "cap": 7
+        "died": 9,
+        "cap": 21
       },
       "nightsCleared": {
-        "mean": 11.55,
-        "median": 13,
+        "mean": 16.07,
+        "median": 20,
         "max": 20
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
           "avgWallDamage": 0,
@@ -2101,266 +2121,267 @@
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.069,
-          "avgKills": 91.9,
-          "avgEarned": 874
+          "avgWallDamage": 0.06,
+          "avgKills": 87.6,
+          "avgEarned": 872
         },
         {
           "night": 3,
-          "reached": 20,
-          "cleared": 19,
-          "clearRate": 0.95,
-          "surviveFromStart": 0.95,
-          "avgWallDamage": 0.311,
-          "avgKills": 92.3,
-          "avgEarned": 1335
+          "reached": 30,
+          "cleared": 30,
+          "clearRate": 1,
+          "surviveFromStart": 1,
+          "avgWallDamage": 0.464,
+          "avgKills": 96.9,
+          "avgEarned": 1536
         },
         {
           "night": 4,
-          "reached": 19,
-          "cleared": 16,
-          "clearRate": 0.842,
-          "surviveFromStart": 0.8,
-          "avgWallDamage": 0.42,
-          "avgKills": 100.9,
-          "avgEarned": 958
+          "reached": 30,
+          "cleared": 27,
+          "clearRate": 0.9,
+          "surviveFromStart": 0.9,
+          "avgWallDamage": 0.286,
+          "avgKills": 106.8,
+          "avgEarned": 924
         },
         {
           "night": 5,
-          "reached": 16,
-          "cleared": 14,
-          "clearRate": 0.875,
-          "surviveFromStart": 0.7,
-          "avgWallDamage": 0.438,
-          "avgKills": 117.4,
-          "avgEarned": 890
+          "reached": 27,
+          "cleared": 25,
+          "clearRate": 0.926,
+          "surviveFromStart": 0.833,
+          "avgWallDamage": 0.301,
+          "avgKills": 117.8,
+          "avgEarned": 951
         },
         {
           "night": 6,
-          "reached": 14,
-          "cleared": 13,
-          "clearRate": 0.929,
-          "surviveFromStart": 0.65,
-          "avgWallDamage": 0.561,
-          "avgKills": 129.6,
-          "avgEarned": 1722
+          "reached": 25,
+          "cleared": 25,
+          "clearRate": 1,
+          "surviveFromStart": 0.833,
+          "avgWallDamage": 0.483,
+          "avgKills": 126.5,
+          "avgEarned": 1502
         },
         {
           "night": 7,
-          "reached": 13,
-          "cleared": 11,
-          "clearRate": 0.846,
-          "surviveFromStart": 0.55,
-          "avgWallDamage": 0.366,
-          "avgKills": 141.8,
-          "avgEarned": 1234
+          "reached": 25,
+          "cleared": 24,
+          "clearRate": 0.96,
+          "surviveFromStart": 0.8,
+          "avgWallDamage": 0.364,
+          "avgKills": 141.2,
+          "avgEarned": 1022
         },
         {
           "night": 8,
-          "reached": 11,
-          "cleared": 10,
-          "clearRate": 0.909,
-          "surviveFromStart": 0.5,
-          "avgWallDamage": 0.416,
-          "avgKills": 146.3,
-          "avgEarned": 1096
+          "reached": 24,
+          "cleared": 23,
+          "clearRate": 0.958,
+          "surviveFromStart": 0.767,
+          "avgWallDamage": 0.41,
+          "avgKills": 162.6,
+          "avgEarned": 1247
         },
         {
           "night": 9,
-          "reached": 10,
-          "cleared": 10,
+          "reached": 23,
+          "cleared": 23,
           "clearRate": 1,
-          "surviveFromStart": 0.5,
-          "avgWallDamage": 0.336,
-          "avgKills": 168.7,
-          "avgEarned": 1822
+          "surviveFromStart": 0.767,
+          "avgWallDamage": 0.552,
+          "avgKills": 161.4,
+          "avgEarned": 1786
         },
         {
           "night": 10,
-          "reached": 10,
-          "cleared": 10,
+          "reached": 23,
+          "cleared": 23,
           "clearRate": 1,
-          "surviveFromStart": 0.5,
-          "avgWallDamage": 0.047,
-          "avgKills": 197.6,
-          "avgEarned": 1520
+          "surviveFromStart": 0.767,
+          "avgWallDamage": 0.136,
+          "avgKills": 179.3,
+          "avgEarned": 1332
         },
         {
           "night": 11,
-          "reached": 10,
-          "cleared": 10,
+          "reached": 23,
+          "cleared": 23,
           "clearRate": 1,
-          "surviveFromStart": 0.5,
-          "avgWallDamage": 0.177,
-          "avgKills": 197.9,
-          "avgEarned": 1509
+          "surviveFromStart": 0.767,
+          "avgWallDamage": 0.092,
+          "avgKills": 201.7,
+          "avgEarned": 1479
         },
         {
           "night": 12,
-          "reached": 10,
-          "cleared": 10,
+          "reached": 23,
+          "cleared": 23,
           "clearRate": 1,
-          "surviveFromStart": 0.5,
-          "avgWallDamage": 0.214,
-          "avgKills": 196.1,
-          "avgEarned": 2072
+          "surviveFromStart": 0.767,
+          "avgWallDamage": 0.291,
+          "avgKills": 206.4,
+          "avgEarned": 2227
         },
         {
           "night": 13,
-          "reached": 10,
-          "cleared": 10,
+          "reached": 23,
+          "cleared": 23,
           "clearRate": 1,
-          "surviveFromStart": 0.5,
-          "avgWallDamage": 0.143,
-          "avgKills": 221.5,
-          "avgEarned": 1672
+          "surviveFromStart": 0.767,
+          "avgWallDamage": 0.096,
+          "avgKills": 225.2,
+          "avgEarned": 1679
         },
         {
           "night": 14,
-          "reached": 10,
-          "cleared": 9,
-          "clearRate": 0.9,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.223,
-          "avgKills": 229.6,
-          "avgEarned": 1696
+          "reached": 23,
+          "cleared": 23,
+          "clearRate": 1,
+          "surviveFromStart": 0.767,
+          "avgWallDamage": 0.169,
+          "avgKills": 235.7,
+          "avgEarned": 1810
         },
         {
           "night": 15,
-          "reached": 9,
-          "cleared": 9,
-          "clearRate": 1,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.636,
-          "avgKills": 231.7,
-          "avgEarned": 2572
+          "reached": 23,
+          "cleared": 22,
+          "clearRate": 0.957,
+          "surviveFromStart": 0.733,
+          "avgWallDamage": 0.604,
+          "avgKills": 234.9,
+          "avgEarned": 2493
         },
         {
           "night": 16,
-          "reached": 9,
-          "cleared": 9,
+          "reached": 22,
+          "cleared": 22,
           "clearRate": 1,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.218,
-          "avgKills": 252.9,
-          "avgEarned": 1859
+          "surviveFromStart": 0.733,
+          "avgWallDamage": 0.224,
+          "avgKills": 260.5,
+          "avgEarned": 1923
         },
         {
           "night": 17,
-          "reached": 9,
-          "cleared": 9,
+          "reached": 22,
+          "cleared": 22,
           "clearRate": 1,
-          "surviveFromStart": 0.45,
-          "avgWallDamage": 0.2,
-          "avgKills": 276.4,
-          "avgEarned": 2135
+          "surviveFromStart": 0.733,
+          "avgWallDamage": 0.363,
+          "avgKills": 267.8,
+          "avgEarned": 1928
         },
         {
           "night": 18,
-          "reached": 9,
-          "cleared": 8,
-          "clearRate": 0.889,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 0.599,
-          "avgKills": 269.3,
-          "avgEarned": 2879
+          "reached": 22,
+          "cleared": 22,
+          "clearRate": 1,
+          "surviveFromStart": 0.733,
+          "avgWallDamage": 0.567,
+          "avgKills": 261.6,
+          "avgEarned": 2434
         },
         {
           "night": 19,
-          "reached": 8,
-          "cleared": 7,
-          "clearRate": 0.875,
-          "surviveFromStart": 0.35,
-          "avgWallDamage": 0.788,
-          "avgKills": 290.1,
-          "avgEarned": 2367
+          "reached": 22,
+          "cleared": 21,
+          "clearRate": 0.955,
+          "surviveFromStart": 0.7,
+          "avgWallDamage": 0.553,
+          "avgKills": 309.5,
+          "avgEarned": 2294
         },
         {
           "night": 20,
-          "reached": 7,
-          "cleared": 7,
+          "reached": 21,
+          "cleared": 21,
           "clearRate": 1,
-          "surviveFromStart": 0.35,
-          "avgWallDamage": 0.466,
-          "avgKills": 296,
-          "avgEarned": 2543
+          "surviveFromStart": 0.7,
+          "avgWallDamage": 0.258,
+          "avgKills": 308.6,
+          "avgEarned": 2537
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.31,
-        "avgDamageFractionClearedNights": 0.238,
-        "nightsWallBroke": 19
+        "avgDamageFractionPerNight": 0.308,
+        "avgDamageFractionClearedNights": 0.283,
+        "nightsWallBroke": 12
       },
       "pacing": {
-        "idleFraction": 0.018,
-        "panicFraction": 0.011,
-        "closeCalls": 10,
-        "closeCallsPerClearedNight": 0.043
+        "idleFraction": 0.016,
+        "panicFraction": 0.004,
+        "closeCalls": 6,
+        "closeCallsPerClearedNight": 0.012
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.855,
-          "shotgun": 0.009,
+          "pistol": 0.844,
+          "shotgun": 0.007,
+          "railgun": 0.003,
           "grenades": 0.009,
-          "railgun": 0.004,
-          "uzi": 0.124
+          "uzi": 0.137
         },
         "timeShare": {
-          "pistol": 0.846,
-          "shotgun": 0.024,
-          "grenades": 0.054,
-          "railgun": 0.021,
-          "uzi": 0.056
+          "pistol": 0.844,
+          "shotgun": 0.021,
+          "railgun": 0.012,
+          "grenades": 0.057,
+          "uzi": 0.066
         }
       },
       "economy": {
-        "earnedPerCareer": 17329.3,
-        "spentPerCareer": 8743.2,
-        "cashLeftAtEnd": 7696.2,
-        "lootShareOfIncome": 0.425,
+        "earnedPerCareer": 25349.3,
+        "spentPerCareer": 11528,
+        "cashLeftAtEnd": 12045.1,
+        "lootShareOfIncome": 0.427,
         "purchasesPerCareer": {
-          "damage": 3.5,
-          "firerate": 3.5,
+          "damage": 4.3,
+          "firerate": 4.3,
           "weapon:shotgun": 1,
-          "tech:turret": 2.3,
-          "reinforce": 3.5,
-          "repair": 6.1,
+          "reinforce": 4.4,
+          "repair": 8.1,
+          "tech:turret": 2.6,
           "weapon:railgun": 1,
-          "tactics:barrel": 19.3,
-          "tech:drone": 2,
+          "tactics:barrel": 27.7,
+          "tech:drone": 2.5,
           "weapon:grenades": 1,
-          "tactics:tacks": 18.4,
-          "hire": 3.2,
-          "ammobelt": 2.4,
-          "tactics:wet": 16.1,
-          "tech:mines": 2.4,
-          "weapon:uzi": 0.7,
-          "boots": 2.3
+          "tactics:tacks": 26.7,
+          "hire": 3.6,
+          "ammobelt": 3.3,
+          "tactics:wet": 24.9,
+          "tech:mines": 3.4,
+          "weapon:uzi": 0.9,
+          "boots": 3.2
         }
       },
       "boss": {
-        "encounters": 72,
-        "defeated": 72,
-        "defeatRate": 1,
-        "nightsClearedWithBoss": 69
+        "encounters": 146,
+        "defeated": 145,
+        "defeatRate": 0.993,
+        "nightsClearedWithBoss": 145
       },
       "fun": {
-        "tension": 0.007,
-        "killsPerMinute": 130.9,
-        "comebacksPerNight": 0.05,
-        "score": 31.7
+        "tension": 0.01,
+        "killsPerMinute": 143.9,
+        "comebacksPerNight": 0.02,
+        "score": 31.9
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
-          "q": 7.5,
-          "e": 1.9,
-          "f": 22.5
+          "q": 9.1,
+          "e": 2.1,
+          "f": 31
         },
-        "pickupsTargetedPerCareer": 2190.6
+        "pickupsTargetedPerCareer": 3150.5
       },
       "health": {
         "softlocks": 0,
@@ -2368,89 +2389,92 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 244,
-          "night-survived": 224,
-          "feature:perks.draft": 224,
-          "shop": 224,
-          "feature:events.briefing": 146
+          "title": 30,
+          "playing": 491,
+          "night-survived": 461,
+          "feature:perks.draft": 461,
+          "shop": 461,
+          "feature:events.briefing": 321
         }
       }
     },
     {
       "difficulty": "blackfriday",
       "skill": "noob",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 20
+        "died": 30
       },
       "nightsCleared": {
-        "mean": 0.8,
+        "mean": 0.83,
         "median": 1,
         "max": 1
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 16,
-          "clearRate": 0.8,
-          "surviveFromStart": 0.8,
-          "avgWallDamage": 1.04,
-          "avgKills": 73.6,
-          "avgEarned": 518
+          "reached": 30,
+          "cleared": 25,
+          "clearRate": 0.833,
+          "surviveFromStart": 0.833,
+          "avgWallDamage": 1.051,
+          "avgKills": 74.7,
+          "avgEarned": 513
         },
         {
           "night": 2,
-          "reached": 16,
+          "reached": 25,
           "cleared": 0,
           "clearRate": 0,
           "surviveFromStart": 0,
-          "avgWallDamage": 0.158,
-          "avgKills": 33.6,
+          "avgWallDamage": 0.172,
+          "avgKills": 36.1,
           "avgEarned": 0
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.648,
-        "avgDamageFractionClearedNights": 1.035,
-        "nightsWallBroke": 35
+        "avgDamageFractionPerNight": 0.651,
+        "avgDamageFractionClearedNights": 1.043,
+        "nightsWallBroke": 52
       },
       "pacing": {
-        "idleFraction": 0.023,
-        "panicFraction": 0.353,
-        "closeCalls": 15,
-        "closeCallsPerClearedNight": 0.938
+        "idleFraction": 0.024,
+        "panicFraction": 0.349,
+        "closeCalls": 23,
+        "closeCallsPerClearedNight": 0.92
       },
       "weapons": {
         "shotShare": {
-          "pistol": 1
+          "pistol": 0.978,
+          "uzi": 0.022
         },
         "timeShare": {
-          "pistol": 1
+          "pistol": 0.988,
+          "uzi": 0.012
         }
       },
       "economy": {
-        "earnedPerCareer": 414.1,
-        "spentPerCareer": 222.5,
-        "cashLeftAtEnd": 191.6,
-        "lootShareOfIncome": 0.383,
+        "earnedPerCareer": 427.2,
+        "spentPerCareer": 208.4,
+        "cashLeftAtEnd": 218.8,
+        "lootShareOfIncome": 0.357,
         "purchasesPerCareer": {
-          "boots": 0.2,
-          "weapon:grenades": 0.1,
-          "tactics:tacks": 0.2,
-          "tactics:barrel": 0.3,
-          "reinforce": 0.2,
-          "tactics:wet": 0.2,
-          "damage": 0.2,
-          "tech:drone": 0.1,
+          "tactics:barrel": 0.2,
+          "hire": 0.1,
           "firerate": 0.1,
-          "weapon:uzi": 0.2,
-          "ammobelt": 0.2,
-          "tech:mines": 0.1,
-          "tech:turret": 0.2,
+          "weapon:uzi": 0.1,
+          "tactics:tacks": 0.1,
+          "weapon:grenades": 0,
+          "tech:turret": 0.1,
           "repair": 0.1,
-          "hire": 0.1
+          "damage": 0.2,
+          "tactics:wet": 0.1,
+          "boots": 0.1,
+          "weapon:shotgun": 0.1,
+          "ammobelt": 0.2,
+          "weapon:railgun": 0.1,
+          "reinforce": 0.1,
+          "tech:mines": 0
         }
       },
       "boss": {
@@ -2460,11 +2484,12 @@
         "nightsClearedWithBoss": 0
       },
       "fun": {
-        "tension": 0.039,
-        "killsPerMinute": 56.8,
-        "comebacksPerNight": 0.17,
+        "tension": 0.041,
+        "killsPerMinute": 57.6,
+        "comebacksPerNight": 0.15,
         "score": 37.9
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
           "q": 0,
@@ -2479,114 +2504,116 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 36,
-          "night-survived": 16,
-          "feature:perks.draft": 16,
-          "shop": 16,
-          "feature:events.briefing": 13
+          "title": 30,
+          "playing": 55,
+          "night-survived": 25,
+          "feature:perks.draft": 25,
+          "shop": 25,
+          "feature:events.briefing": 20
         }
       }
     },
     {
       "difficulty": "blackfriday",
       "skill": "average",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 20
+        "died": 30
       },
       "nightsCleared": {
-        "mean": 1.25,
+        "mean": 1.33,
         "median": 1,
         "max": 2
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.831,
-          "avgKills": 80,
-          "avgEarned": 558
+          "avgWallDamage": 0.713,
+          "avgKills": 80.5,
+          "avgEarned": 575
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 5,
-          "clearRate": 0.25,
-          "surviveFromStart": 0.25,
-          "avgWallDamage": 0.9,
-          "avgKills": 78.9,
-          "avgEarned": 732
+          "reached": 30,
+          "cleared": 10,
+          "clearRate": 0.333,
+          "surviveFromStart": 0.333,
+          "avgWallDamage": 1.048,
+          "avgKills": 87,
+          "avgEarned": 810
         },
         {
           "night": 3,
-          "reached": 5,
+          "reached": 10,
           "cleared": 0,
           "clearRate": 0,
           "surviveFromStart": 0,
-          "avgWallDamage": 1.102,
-          "avgKills": 30.6,
+          "avgWallDamage": 1.031,
+          "avgKills": 30.7,
           "avgEarned": 0
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.892,
-        "avgDamageFractionClearedNights": 0.845,
-        "nightsWallBroke": 34
+        "avgDamageFractionPerNight": 0.902,
+        "avgDamageFractionClearedNights": 0.77,
+        "nightsWallBroke": 44
       },
       "pacing": {
         "idleFraction": 0.022,
-        "panicFraction": 0.168,
-        "closeCalls": 14,
-        "closeCallsPerClearedNight": 0.56
+        "panicFraction": 0.11,
+        "closeCalls": 16,
+        "closeCallsPerClearedNight": 0.4
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.91,
-          "shotgun": 0.071,
-          "uzi": 0.018
+          "pistol": 0.913,
+          "shotgun": 0.076,
+          "uzi": 0.011
         },
         "timeShare": {
-          "pistol": 0.828,
-          "shotgun": 0.165,
-          "uzi": 0.007
+          "pistol": 0.816,
+          "shotgun": 0.18,
+          "uzi": 0.004
         }
       },
       "economy": {
-        "earnedPerCareer": 740.9,
-        "spentPerCareer": 729.7,
-        "cashLeftAtEnd": 11.2,
-        "lootShareOfIncome": 0.349,
+        "earnedPerCareer": 844.9,
+        "spentPerCareer": 831.1,
+        "cashLeftAtEnd": 13.8,
+        "lootShareOfIncome": 0.354,
         "purchasesPerCareer": {
-          "repair": 1.1,
+          "repair": 1.2,
           "damage": 1,
-          "reinforce": 1,
+          "reinforce": 1.1,
           "firerate": 1,
           "weapon:shotgun": 1,
-          "ammobelt": 0.7,
-          "tactics:wet": 0.6,
-          "boots": 0.5,
+          "ammobelt": 0.8,
+          "boots": 0.7,
+          "tactics:wet": 0.9,
           "tech:turret": 0.3,
+          "weapon:uzi": 0.3,
           "tech:drone": 0.2,
-          "weapon:uzi": 0.2,
-          "tactics:tacks": 0.1
+          "tech:mines": 0,
+          "tactics:tacks": 0
         }
       },
       "boss": {
-        "encounters": 5,
+        "encounters": 10,
         "defeated": 0,
         "defeatRate": 0,
         "nightsClearedWithBoss": 0
       },
       "fun": {
-        "tension": 0.07,
-        "killsPerMinute": 68.6,
-        "comebacksPerNight": 0.29,
+        "tension": 0.066,
+        "killsPerMinute": 69.5,
+        "comebacksPerNight": 0.21,
         "score": 42.3
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
           "q": 0,
@@ -2601,127 +2628,111 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 45,
-          "night-survived": 25,
-          "feature:perks.draft": 25,
-          "shop": 25,
-          "feature:events.briefing": 16
+          "title": 30,
+          "playing": 70,
+          "night-survived": 40,
+          "feature:perks.draft": 40,
+          "shop": 40,
+          "feature:events.briefing": 27
         }
       }
     },
     {
       "difficulty": "blackfriday",
       "skill": "pro",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 20
+        "died": 30
       },
       "nightsCleared": {
         "mean": 1.4,
         "median": 1,
-        "max": 3
+        "max": 2
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.487,
+          "avgWallDamage": 0.451,
           "avgKills": 82,
-          "avgEarned": 583
+          "avgEarned": 586
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 6,
-          "clearRate": 0.3,
-          "surviveFromStart": 0.3,
-          "avgWallDamage": 1.014,
-          "avgKills": 99,
-          "avgEarned": 811
+          "reached": 30,
+          "cleared": 12,
+          "clearRate": 0.4,
+          "surviveFromStart": 0.4,
+          "avgWallDamage": 1.024,
+          "avgKills": 94,
+          "avgEarned": 788
         },
         {
           "night": 3,
-          "reached": 6,
-          "cleared": 2,
-          "clearRate": 0.333,
-          "surviveFromStart": 0.1,
-          "avgWallDamage": 1.154,
-          "avgKills": 66,
-          "avgEarned": 1331
-        },
-        {
-          "night": 4,
-          "reached": 2,
+          "reached": 12,
           "cleared": 0,
           "clearRate": 0,
           "surviveFromStart": 0,
-          "avgWallDamage": 1.348,
-          "avgKills": 70.5,
+          "avgWallDamage": 1.063,
+          "avgKills": 44.6,
           "avgEarned": 0
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.826,
-        "avgDamageFractionClearedNights": 0.604,
-        "nightsWallBroke": 28
+        "avgDamageFractionPerNight": 0.792,
+        "avgDamageFractionClearedNights": 0.578,
+        "nightsWallBroke": 38
       },
       "pacing": {
         "idleFraction": 0.018,
-        "panicFraction": 0.124,
-        "closeCalls": 9,
-        "closeCallsPerClearedNight": 0.321
+        "panicFraction": 0.089,
+        "closeCalls": 10,
+        "closeCallsPerClearedNight": 0.238
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.986,
+          "pistol": 0.984,
           "shotgun": 0.013,
-          "railgun": 0.002
+          "railgun": 0.003
         },
         "timeShare": {
-          "pistol": 0.953,
-          "shotgun": 0.032,
-          "railgun": 0.016
+          "pistol": 0.95,
+          "shotgun": 0.034,
+          "railgun": 0.017
         }
       },
       "economy": {
-        "earnedPerCareer": 959.4,
-        "spentPerCareer": 841.2,
-        "cashLeftAtEnd": 118.3,
-        "lootShareOfIncome": 0.353,
+        "earnedPerCareer": 901.2,
+        "spentPerCareer": 749.5,
+        "cashLeftAtEnd": 151.8,
+        "lootShareOfIncome": 0.341,
         "purchasesPerCareer": {
           "repair": 1.4,
           "damage": 2,
           "firerate": 2,
           "reinforce": 1,
           "weapon:shotgun": 0.4,
-          "tech:turret": 0.3,
+          "tech:turret": 0.4,
           "weapon:railgun": 0.2,
-          "tech:drone": 0.1,
-          "ammobelt": 0.1,
-          "weapon:grenades": 0.1,
-          "weapon:uzi": 0.1,
-          "tech:mines": 0.1,
-          "boots": 0.1,
-          "hire": 0.1,
-          "tactics:wet": 0.1
+          "tech:drone": 0.1
         }
       },
       "boss": {
-        "encounters": 6,
-        "defeated": 2,
-        "defeatRate": 0.333,
-        "nightsClearedWithBoss": 2
+        "encounters": 12,
+        "defeated": 6,
+        "defeatRate": 0.5,
+        "nightsClearedWithBoss": 0
       },
       "fun": {
-        "tension": 0.062,
-        "killsPerMinute": 77.8,
-        "comebacksPerNight": 0.27,
-        "score": 42.4
+        "tension": 0.067,
+        "killsPerMinute": 73.3,
+        "comebacksPerNight": 0.18,
+        "score": 42.6
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
           "q": 0,
@@ -2736,138 +2747,302 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 48,
-          "night-survived": 28,
-          "feature:perks.draft": 28,
-          "shop": 28,
-          "feature:events.briefing": 21
+          "title": 30,
+          "playing": 72,
+          "night-survived": 42,
+          "feature:perks.draft": 42,
+          "shop": 42,
+          "feature:events.briefing": 33
         }
       }
     },
     {
       "difficulty": "blackfriday",
       "skill": "human",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 20
+        "died": 23,
+        "cap": 7
       },
       "nightsCleared": {
-        "mean": 2.25,
-        "median": 2,
-        "max": 3
+        "mean": 6.93,
+        "median": 3,
+        "max": 20
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.071,
-          "avgKills": 85.5,
-          "avgEarned": 683
+          "avgWallDamage": 0.115,
+          "avgKills": 84.8,
+          "avgEarned": 682
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 18,
-          "clearRate": 0.9,
-          "surviveFromStart": 0.9,
-          "avgWallDamage": 0.86,
-          "avgKills": 120.3,
-          "avgEarned": 1052
+          "reached": 30,
+          "cleared": 28,
+          "clearRate": 0.933,
+          "surviveFromStart": 0.933,
+          "avgWallDamage": 0.507,
+          "avgKills": 121.3,
+          "avgEarned": 1036
         },
         {
           "night": 3,
-          "reached": 18,
-          "cleared": 7,
-          "clearRate": 0.389,
-          "surviveFromStart": 0.35,
-          "avgWallDamage": 1.393,
-          "avgKills": 93.5,
-          "avgEarned": 1652
+          "reached": 28,
+          "cleared": 16,
+          "clearRate": 0.571,
+          "surviveFromStart": 0.533,
+          "avgWallDamage": 1.432,
+          "avgKills": 117.1,
+          "avgEarned": 1596
         },
         {
           "night": 4,
+          "reached": 16,
+          "cleared": 12,
+          "clearRate": 0.75,
+          "surviveFromStart": 0.4,
+          "avgWallDamage": 1.12,
+          "avgKills": 133.4,
+          "avgEarned": 1366
+        },
+        {
+          "night": 5,
+          "reached": 12,
+          "cleared": 11,
+          "clearRate": 0.917,
+          "surviveFromStart": 0.367,
+          "avgWallDamage": 0.618,
+          "avgKills": 171.8,
+          "avgEarned": 1357
+        },
+        {
+          "night": 6,
+          "reached": 11,
+          "cleared": 10,
+          "clearRate": 0.909,
+          "surviveFromStart": 0.333,
+          "avgWallDamage": 0.894,
+          "avgKills": 177.5,
+          "avgEarned": 2068
+        },
+        {
+          "night": 7,
+          "reached": 10,
+          "cleared": 8,
+          "clearRate": 0.8,
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.765,
+          "avgKills": 210.5,
+          "avgEarned": 1443
+        },
+        {
+          "night": 8,
+          "reached": 8,
+          "cleared": 8,
+          "clearRate": 1,
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.153,
+          "avgKills": 215.4,
+          "avgEarned": 1515
+        },
+        {
+          "night": 9,
+          "reached": 8,
+          "cleared": 8,
+          "clearRate": 1,
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.29,
+          "avgKills": 245.9,
+          "avgEarned": 2475
+        },
+        {
+          "night": 10,
+          "reached": 8,
+          "cleared": 7,
+          "clearRate": 0.875,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 0.543,
+          "avgKills": 257.9,
+          "avgEarned": 2289
+        },
+        {
+          "night": 11,
           "reached": 7,
-          "cleared": 0,
-          "clearRate": 0,
-          "surviveFromStart": 0,
-          "avgWallDamage": 1.55,
-          "avgKills": 84.4,
-          "avgEarned": 0
+          "cleared": 7,
+          "clearRate": 1,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 0.155,
+          "avgKills": 275,
+          "avgEarned": 1760
+        },
+        {
+          "night": 12,
+          "reached": 7,
+          "cleared": 7,
+          "clearRate": 1,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 0.797,
+          "avgKills": 292.9,
+          "avgEarned": 2803
+        },
+        {
+          "night": 13,
+          "reached": 7,
+          "cleared": 7,
+          "clearRate": 1,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 0.641,
+          "avgKills": 320.6,
+          "avgEarned": 2287
+        },
+        {
+          "night": 14,
+          "reached": 7,
+          "cleared": 7,
+          "clearRate": 1,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 0.734,
+          "avgKills": 314.7,
+          "avgEarned": 2381
+        },
+        {
+          "night": 15,
+          "reached": 7,
+          "cleared": 7,
+          "clearRate": 1,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 1.437,
+          "avgKills": 332.9,
+          "avgEarned": 2852
+        },
+        {
+          "night": 16,
+          "reached": 7,
+          "cleared": 7,
+          "clearRate": 1,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 0.411,
+          "avgKills": 376,
+          "avgEarned": 2505
+        },
+        {
+          "night": 17,
+          "reached": 7,
+          "cleared": 7,
+          "clearRate": 1,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 0.683,
+          "avgKills": 356.3,
+          "avgEarned": 2345
+        },
+        {
+          "night": 18,
+          "reached": 7,
+          "cleared": 7,
+          "clearRate": 1,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 1.401,
+          "avgKills": 405.7,
+          "avgEarned": 3409
+        },
+        {
+          "night": 19,
+          "reached": 7,
+          "cleared": 7,
+          "clearRate": 1,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 0.687,
+          "avgKills": 406.3,
+          "avgEarned": 3127
+        },
+        {
+          "night": 20,
+          "reached": 7,
+          "cleared": 7,
+          "clearRate": 1,
+          "surviveFromStart": 0.233,
+          "avgWallDamage": 0.757,
+          "avgKills": 421.1,
+          "avgEarned": 3444
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.839,
-        "avgDamageFractionClearedNights": 0.564,
-        "nightsWallBroke": 25
+        "avgDamageFractionPerNight": 0.707,
+        "avgDamageFractionClearedNights": 0.597,
+        "nightsWallBroke": 30
       },
       "pacing": {
-        "idleFraction": 0.018,
-        "panicFraction": 0.051,
-        "closeCalls": 6,
-        "closeCallsPerClearedNight": 0.133
+        "idleFraction": 0.011,
+        "panicFraction": 0.022,
+        "closeCalls": 19,
+        "closeCallsPerClearedNight": 0.091
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.923,
-          "shotgun": 0.066,
-          "railgun": 0.01,
-          "grenades": 0.002
+          "pistol": 0.864,
+          "shotgun": 0.018,
+          "railgun": 0.005,
+          "uzi": 0.106,
+          "grenades": 0.008
         },
         "timeShare": {
-          "pistol": 0.8,
-          "shotgun": 0.141,
-          "railgun": 0.05,
-          "grenades": 0.009
+          "pistol": 0.815,
+          "shotgun": 0.053,
+          "railgun": 0.033,
+          "uzi": 0.048,
+          "grenades": 0.051
         }
       },
       "economy": {
-        "earnedPerCareer": 2208.4,
-        "spentPerCareer": 2182.7,
-        "cashLeftAtEnd": 25.7,
-        "lootShareOfIncome": 0.424,
+        "earnedPerCareer": 12496.7,
+        "spentPerCareer": 5625.6,
+        "cashLeftAtEnd": 6067.5,
+        "lootShareOfIncome": 0.419,
         "purchasesPerCareer": {
-          "damage": 1.9,
-          "firerate": 1.9,
+          "damage": 2.9,
+          "firerate": 2.7,
           "weapon:shotgun": 1,
-          "reinforce": 1.5,
-          "repair": 2.1,
-          "tech:turret": 1.1,
-          "tactics:wet": 3.9,
+          "reinforce": 2.5,
+          "repair": 4.4,
+          "tactics:wet": 12.7,
+          "tactics:barrel": 10.6,
+          "tech:turret": 1.7,
           "weapon:railgun": 0.9,
-          "tech:drone": 0.7,
-          "tactics:barrel": 1.8,
-          "tactics:tacks": 1.4,
-          "weapon:grenades": 0.4,
-          "ammobelt": 0.4,
-          "weapon:uzi": 0.4,
-          "boots": 0.4,
-          "tech:mines": 0.3,
-          "hire": 0.4
+          "tech:drone": 1.3,
+          "weapon:grenades": 0.6,
+          "ammobelt": 1.4,
+          "weapon:uzi": 0.5,
+          "tactics:tacks": 10.2,
+          "boots": 1.5,
+          "tech:mines": 1.5,
+          "hire": 1.6
         }
       },
       "boss": {
-        "encounters": 18,
-        "defeated": 16,
-        "defeatRate": 0.889,
-        "nightsClearedWithBoss": 7
+        "encounters": 68,
+        "defeated": 64,
+        "defeatRate": 0.941,
+        "nightsClearedWithBoss": 55
       },
       "fun": {
-        "tension": 0.056,
-        "killsPerMinute": 84.3,
-        "comebacksPerNight": 0.04,
-        "score": 39.7
+        "tension": 0.047,
+        "killsPerMinute": 167.9,
+        "comebacksPerNight": 0.05,
+        "score": 37.9
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
-          "q": 2.3,
-          "e": 1.8,
-          "f": 4.8
+          "q": 5.1,
+          "e": 2.2,
+          "f": 13.8
         },
-        "pickupsTargetedPerCareer": 226.3
+        "pickupsTargetedPerCareer": 831.2
       },
       "health": {
         "softlocks": 0,
@@ -2875,280 +3050,302 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 65,
-          "night-survived": 45,
-          "feature:perks.draft": 45,
-          "shop": 45,
-          "feature:events.briefing": 31
+          "title": 30,
+          "playing": 231,
+          "night-survived": 201,
+          "feature:perks.draft": 201,
+          "shop": 201,
+          "feature:events.briefing": 141
         }
       }
     },
     {
       "difficulty": "blackfriday",
       "skill": "expert",
-      "careers": 20,
+      "careers": 30,
       "endReasons": {
-        "died": 20
+        "died": 22,
+        "cap": 8
       },
       "nightsCleared": {
-        "mean": 3.45,
-        "median": 2,
-        "max": 17
+        "mean": 8.33,
+        "median": 6,
+        "max": 20
       },
       "survival": [
         {
           "night": 1,
-          "reached": 20,
-          "cleared": 20,
+          "reached": 30,
+          "cleared": 30,
           "clearRate": 1,
           "surviveFromStart": 1,
-          "avgWallDamage": 0.11,
-          "avgKills": 85,
-          "avgEarned": 682
+          "avgWallDamage": 0.151,
+          "avgKills": 86.1,
+          "avgEarned": 681
         },
         {
           "night": 2,
-          "reached": 20,
-          "cleared": 17,
-          "clearRate": 0.85,
-          "surviveFromStart": 0.85,
-          "avgWallDamage": 0.868,
-          "avgKills": 115.8,
-          "avgEarned": 1002
+          "reached": 30,
+          "cleared": 28,
+          "clearRate": 0.933,
+          "surviveFromStart": 0.933,
+          "avgWallDamage": 0.669,
+          "avgKills": 124.5,
+          "avgEarned": 1119
         },
         {
           "night": 3,
-          "reached": 17,
-          "cleared": 8,
-          "clearRate": 0.471,
-          "surviveFromStart": 0.4,
-          "avgWallDamage": 1.272,
-          "avgKills": 108.7,
-          "avgEarned": 1568
+          "reached": 28,
+          "cleared": 22,
+          "clearRate": 0.786,
+          "surviveFromStart": 0.733,
+          "avgWallDamage": 0.886,
+          "avgKills": 118,
+          "avgEarned": 1556
         },
         {
           "night": 4,
-          "reached": 8,
-          "cleared": 5,
-          "clearRate": 0.625,
-          "surviveFromStart": 0.25,
-          "avgWallDamage": 0.742,
-          "avgKills": 120.8,
-          "avgEarned": 1014
+          "reached": 22,
+          "cleared": 17,
+          "clearRate": 0.773,
+          "surviveFromStart": 0.567,
+          "avgWallDamage": 0.793,
+          "avgKills": 146.1,
+          "avgEarned": 1342
         },
         {
           "night": 5,
-          "reached": 5,
-          "cleared": 3,
-          "clearRate": 0.6,
-          "surviveFromStart": 0.15,
-          "avgWallDamage": 0.962,
-          "avgKills": 129.2,
-          "avgEarned": 1068
+          "reached": 17,
+          "cleared": 15,
+          "clearRate": 0.882,
+          "surviveFromStart": 0.5,
+          "avgWallDamage": 0.499,
+          "avgKills": 168.6,
+          "avgEarned": 1171
         },
         {
           "night": 6,
-          "reached": 3,
-          "cleared": 3,
+          "reached": 15,
+          "cleared": 15,
           "clearRate": 1,
-          "surviveFromStart": 0.15,
-          "avgWallDamage": 1.227,
-          "avgKills": 174,
-          "avgEarned": 1518
+          "surviveFromStart": 0.5,
+          "avgWallDamage": 1.025,
+          "avgKills": 184.5,
+          "avgEarned": 1915
         },
         {
           "night": 7,
-          "reached": 3,
-          "cleared": 2,
-          "clearRate": 0.667,
-          "surviveFromStart": 0.1,
-          "avgWallDamage": 1.411,
-          "avgKills": 167.7,
-          "avgEarned": 1356
+          "reached": 15,
+          "cleared": 13,
+          "clearRate": 0.867,
+          "surviveFromStart": 0.433,
+          "avgWallDamage": 0.564,
+          "avgKills": 203.5,
+          "avgEarned": 1499
         },
         {
           "night": 8,
-          "reached": 2,
-          "cleared": 2,
-          "clearRate": 1,
-          "surviveFromStart": 0.1,
-          "avgWallDamage": 1.146,
-          "avgKills": 206.5,
-          "avgEarned": 1273
+          "reached": 13,
+          "cleared": 10,
+          "clearRate": 0.769,
+          "surviveFromStart": 0.333,
+          "avgWallDamage": 0.773,
+          "avgKills": 207,
+          "avgEarned": 1579
         },
         {
           "night": 9,
-          "reached": 2,
-          "cleared": 1,
-          "clearRate": 0.5,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.641,
-          "avgKills": 207,
-          "avgEarned": 3110
+          "reached": 10,
+          "cleared": 9,
+          "clearRate": 0.9,
+          "surviveFromStart": 0.3,
+          "avgWallDamage": 0.616,
+          "avgKills": 233.2,
+          "avgEarned": 2335
         },
         {
           "night": 10,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 9,
+          "cleared": 9,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0,
-          "avgKills": 262,
-          "avgEarned": 1658
+          "surviveFromStart": 0.3,
+          "avgWallDamage": 0.113,
+          "avgKills": 268.8,
+          "avgEarned": 1781
         },
         {
           "night": 11,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 9,
+          "cleared": 9,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0,
-          "avgKills": 268,
-          "avgEarned": 1830
+          "surviveFromStart": 0.3,
+          "avgWallDamage": 0.222,
+          "avgKills": 291.7,
+          "avgEarned": 2131
         },
         {
           "night": 12,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 9,
+          "cleared": 9,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.315,
-          "avgKills": 308,
-          "avgEarned": 3553
+          "surviveFromStart": 0.3,
+          "avgWallDamage": 0.618,
+          "avgKills": 300,
+          "avgEarned": 3150
         },
         {
           "night": 13,
-          "reached": 1,
-          "cleared": 1,
-          "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.753,
-          "avgKills": 379,
-          "avgEarned": 2739
+          "reached": 9,
+          "cleared": 8,
+          "clearRate": 0.889,
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.435,
+          "avgKills": 302.6,
+          "avgEarned": 2183
         },
         {
           "night": 14,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 8,
+          "cleared": 8,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 1.496,
-          "avgKills": 379,
-          "avgEarned": 2630
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.24,
+          "avgKills": 351,
+          "avgEarned": 2639
         },
         {
           "night": 15,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 8,
+          "cleared": 8,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 1.691,
-          "avgKills": 364,
-          "avgEarned": 4223
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.561,
+          "avgKills": 344.5,
+          "avgEarned": 3354
         },
         {
           "night": 16,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 8,
+          "cleared": 8,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.093,
-          "avgKills": 350,
-          "avgEarned": 3361
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.159,
+          "avgKills": 376.6,
+          "avgEarned": 2738
         },
         {
           "night": 17,
-          "reached": 1,
-          "cleared": 1,
+          "reached": 8,
+          "cleared": 8,
           "clearRate": 1,
-          "surviveFromStart": 0.05,
-          "avgWallDamage": 0.001,
-          "avgKills": 439,
-          "avgEarned": 3954
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.255,
+          "avgKills": 372.1,
+          "avgEarned": 2725
         },
         {
           "night": 18,
-          "reached": 1,
-          "cleared": 0,
-          "clearRate": 0,
-          "surviveFromStart": 0,
-          "avgWallDamage": 1.506,
-          "avgKills": 192,
-          "avgEarned": 0
+          "reached": 8,
+          "cleared": 8,
+          "clearRate": 1,
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.375,
+          "avgKills": 409.1,
+          "avgEarned": 4435
+        },
+        {
+          "night": 19,
+          "reached": 8,
+          "cleared": 8,
+          "clearRate": 1,
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.214,
+          "avgKills": 436.3,
+          "avgEarned": 3606
+        },
+        {
+          "night": 20,
+          "reached": 8,
+          "cleared": 8,
+          "clearRate": 1,
+          "surviveFromStart": 0.267,
+          "avgWallDamage": 0.338,
+          "avgKills": 500.4,
+          "avgEarned": 4297
         }
       ],
       "wall": {
-        "avgDamageFractionPerNight": 0.778,
-        "avgDamageFractionClearedNights": 0.595,
-        "nightsWallBroke": 36
+        "avgDamageFractionPerNight": 0.533,
+        "avgDamageFractionClearedNights": 0.44,
+        "nightsWallBroke": 32
       },
       "pacing": {
-        "idleFraction": 0.015,
-        "panicFraction": 0.05,
-        "closeCalls": 16,
-        "closeCallsPerClearedNight": 0.232
+        "idleFraction": 0.011,
+        "panicFraction": 0.016,
+        "closeCalls": 15,
+        "closeCallsPerClearedNight": 0.06
       },
       "weapons": {
         "shotShare": {
-          "pistol": 0.894,
-          "shotgun": 0.05,
-          "railgun": 0.006,
-          "uzi": 0.043,
-          "grenades": 0.006
+          "pistol": 0.846,
+          "shotgun": 0.017,
+          "railgun": 0.004,
+          "grenades": 0.01,
+          "uzi": 0.123
         },
         "timeShare": {
-          "pistol": 0.797,
-          "shotgun": 0.12,
-          "railgun": 0.032,
-          "uzi": 0.016,
-          "grenades": 0.034
+          "pistol": 0.81,
+          "shotgun": 0.052,
+          "railgun": 0.019,
+          "grenades": 0.064,
+          "uzi": 0.055
         }
       },
       "economy": {
-        "earnedPerCareer": 4418.3,
-        "spentPerCareer": 3082.9,
-        "cashLeftAtEnd": 1335.5,
-        "lootShareOfIncome": 0.431,
+        "earnedPerCareer": 16092,
+        "spentPerCareer": 6977.8,
+        "cashLeftAtEnd": 7968.3,
+        "lootShareOfIncome": 0.412,
         "purchasesPerCareer": {
-          "damage": 2.2,
-          "firerate": 2,
+          "repair": 5.4,
+          "damage": 3,
+          "firerate": 2.9,
           "weapon:shotgun": 1,
-          "repair": 2.9,
-          "tech:turret": 1.2,
-          "reinforce": 1.6,
+          "tech:turret": 1.9,
+          "reinforce": 3.1,
           "weapon:railgun": 0.9,
-          "tactics:barrel": 4.8,
-          "tech:drone": 0.8,
-          "weapon:grenades": 0.4,
-          "tactics:tacks": 3.3,
-          "hire": 1.1,
-          "ammobelt": 0.5,
-          "tactics:wet": 2.7,
-          "tech:mines": 0.7,
-          "weapon:uzi": 0.2,
-          "boots": 0.4
+          "tactics:barrel": 14.1,
+          "tech:drone": 1.6,
+          "weapon:grenades": 0.7,
+          "tactics:tacks": 12.4,
+          "hire": 2.5,
+          "ammobelt": 1.6,
+          "tactics:wet": 12,
+          "tech:mines": 2,
+          "boots": 1.6,
+          "weapon:uzi": 0.6
         }
       },
       "boss": {
-        "encounters": 25,
-        "defeated": 23,
-        "defeatRate": 0.92,
-        "nightsClearedWithBoss": 14
+        "encounters": 78,
+        "defeated": 78,
+        "defeatRate": 1,
+        "nightsClearedWithBoss": 71
       },
       "fun": {
-        "tension": 0.034,
-        "killsPerMinute": 114.8,
-        "comebacksPerNight": 0.11,
-        "score": 36.6
+        "tension": 0.019,
+        "killsPerMinute": 175.8,
+        "comebacksPerNight": 0.04,
+        "score": 33.6
       },
+      "endless": null,
       "humanActions": {
         "abilityUsesPerCareer": {
-          "q": 3.8,
-          "e": 2.1,
-          "f": 7.8
+          "q": 7.2,
+          "e": 2.4,
+          "f": 17.7
         },
-        "pickupsTargetedPerCareer": 712.1
+        "pickupsTargetedPerCareer": 2020.1
       },
       "health": {
         "softlocks": 0,
@@ -3156,12 +3353,12 @@
         "thrownErrors": [],
         "featureErrors": [],
         "screensSeen": {
-          "title": 20,
-          "playing": 89,
-          "night-survived": 69,
-          "feature:perks.draft": 69,
-          "shop": 69,
-          "feature:events.briefing": 44
+          "title": 30,
+          "playing": 272,
+          "night-survived": 242,
+          "feature:perks.draft": 242,
+          "shop": 242,
+          "feature:events.briefing": 172
         }
       }
     }

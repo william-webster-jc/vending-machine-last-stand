@@ -182,7 +182,7 @@ export const CONFIG = {
 
     // Scalpers get tougher every night: night 2 takes 4 bullets, night 3
     // takes 5, and so on. Buying HEAVIER ROUNDS is what claws that back.
-    extraBulletsPerNight: 1,
+    extraBulletsPerNight: 1.15,
 
     // Each scalper gets its own walking speed somewhere in this range, in
     // pixels per second. A WIDE range is what makes a crowd read as a crowd:
@@ -703,7 +703,7 @@ export const CONFIG = {
 
     // Added to the assault for every night you survive. Tuned down after the
     // bot playtests found night two was a cliff (everyone died there).
-    assaultGrowthPerNight: 10,
+    assaultGrowthPerNight: 12,
 
     // How much denser the end of the night is than the start. At 3, the last
     // scalpers pour in three times as fast as the first ones trickled.
@@ -712,9 +712,9 @@ export const CONFIG = {
     // into something you're barely holding as the sun comes up.
     pressureBuildUp: 2.2,
 
-    // Scalpers get faster every night. (0.05 -> 0.065 after the human-bot pass:
+    // Scalpers get faster every night. (0.05 -> 0.095 in the human-bot pass:
     // players who loot and use abilities were never running out of road.)
-    speedGrowthPerNight: 0.065,
+    speedGrowthPerNight: 0.095,
 
     // How long the "NIGHT 3" banner stays up when a shift begins.
     nightBannerSeconds: 2.4,
@@ -777,9 +777,9 @@ export const CONFIG = {
         id: 'blackfriday',
         name: 'BLACK FRIDAY',
         blurb: 'MORE, FASTER, WEAKER WALL',
-        assaultScale: 1.3,
-        speedScale: 1.1,
-        wallScale: 0.9,
+        assaultScale: 1.2,
+        speedScale: 1.08,
+        wallScale: 0.95,
       },
     ],
   },
@@ -978,13 +978,13 @@ export const CONFIG = {
       name: 'TRIP MINES',
       blurb: 'LAID IN THE APPROACH',
       maxLevel: 4,
-      baseCost: 160,
-      costGrowth: 110,
+      baseCost: 120,
+      costGrowth: 80,
 
       // How many are laid at the start of each night, per level.
       perLevel: 2,
 
-      damage: 42,
+      damage: 55,
       blastRadius: 30,
       triggerRadius: 9,
 
