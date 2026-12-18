@@ -12,6 +12,7 @@ import { random, randomRange, pick } from '../rng.js';
 import { spawnScalper, SCALPER_STATE } from '../entities/scalper.js';
 import { addShake } from '../juice.js';
 import { isBossNight, getNightProgress } from '../night.js';
+import { getBossLaneY } from '../entities/boss-entrance.js';
 import {
   EVENT_ANNOUNCEMENTS,
   EVENT_FOLLOWUPS,
@@ -108,15 +109,17 @@ export function announceModifier(state, modifierId) {
 
 function startEvent(world, state, type, cfg) {
   const { width } = CONFIG.screen;
-  const { walkTopY } = CONFIG.world;
   say(state, EVENT_ANNOUNCEMENTS[type], true);
 
   switch (type) {
     case 'manager':
       state.active.push({
-        type, x: width + 12, y: walkTopY + 14, vx: -cfg.managerWalkSpeed,
+        type, x: width + 12, y: getBossLaneY(), vx: -cfg.managerWalkSpeed,
         walking: true, paying: false, pausedFor: 0, paid: false, bonus: cfg.managerBonusBase + cfg.managerBonusPerDay * world.day,
-        stopAtX: world.guard.x + 36,
+        // He walks the back lane (behind the shelves, like the boss) and stops on
+        // YOUR side of the wall, so he never crosses the crowd or the planks.
+        stopAtX: Math.max(CONFIG.machine.x + CONFIG.machine.width + 24,
+          Math.min(world.guard.x, CONFIG.barricade.x - 24)),
       });
       break;
     case 'flicker':

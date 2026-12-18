@@ -167,5 +167,13 @@ function fingerprint(seed) {
   stopCareer();
 }
 
+// 11. Ability keys Q/E/F cannot be given to move/reload (one key, two jobs).
+{
+  const kb = await import('../../src/keybindings.js');
+  const refused = ['KeyQ', 'KeyE', 'KeyF'].every((code) => kb.setKeyBinding('moveLeft', code) === false && kb.setKeyBinding('reload', code) === false);
+  check('QA-11 Q/E/F refused as move/reload keys', refused && kb.getPrimaryKey('moveLeft') === 'KeyA', '');
+  kb.resetKeyBindings();
+}
+
 console.log(failures ? `\n${failures} regression(s).` : '\nAll LQA regression checks passed.');
 process.exit(failures ? 1 : 0);

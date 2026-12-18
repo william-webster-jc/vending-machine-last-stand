@@ -9,6 +9,7 @@
 // code a person plays — hundreds of times faster than real life, in Node.
 // =============================================================================
 
+import { CONFIG } from './config.js';
 import { updateGuard } from './entities/guard.js';
 import { updateBullets } from './entities/bullet.js';
 import { updateGrenades } from './entities/grenade.js';
@@ -16,7 +17,7 @@ import { updateHires } from './entities/hire.js';
 import { updateTech } from './entities/tech.js';
 import { updateJuice } from './juice.js';
 import { getOwnedWeapons, beginReload, switchWeapon } from './weapons.js';
-import { updateScalpers } from './entities/scalper.js';
+import { updateScalpers, SCALPER_STATE } from './entities/scalper.js';
 import { updateCorpses, addCorpse, corpseFromBoss } from './entities/corpses.js';
 import { updateMachine } from './entities/machine.js';
 import { createWorld, GAME_STATE, getFeatureScreenId, FEATURE_STATE_PREFIX } from './world.js';
@@ -494,6 +495,7 @@ function findDevRowAt(point, rowCount, click) {
 // All that ticks is the short delay before continuing is allowed.
 function updateBetweenNights(deltaSeconds) {
   world.gameOverCountdown -= deltaSeconds;
+  if (world.state === GAME_STATE.NIGHT_SURVIVED) sendScalpersHome(deltaSeconds);
 
   if (world.gameOverCountdown > 0) {
     clearPendingPress();
@@ -508,6 +510,20 @@ function updateBetweenNights(deltaSeconds) {
     // Losing: features may want to show a run summary first.
     queueScreens(collectHook('postRunScreens', world, profile), 'new-career');
   }
+}
+
+// At sunrise the store opens and the leftover crowd wanders off to the right,
+// instead of standing under the payslip like statues. Purely visual: the night's
+// stats were already counted when the sun came up.
+function sendScalpersHome(deltaSeconds) {
+  const exitX = CONFIG.screen.width + CONFIG.scalper.spawnMargin;
+  for (const scalper of world.scalpers) {
+    scalper.state = SCALPER_STATE.HEADING_FOR_MACHINE; // art mirrors this state when walking right
+    scalper.machineTarget = { x: exitX, y: scalper.y };
+    scalper.x += 55 * deltaSeconds;
+    scalper.walkCycle += 6 * deltaSeconds;
+  }
+  world.scalpers = world.scalpers.filter((scalper) => scalper.x < exitX);
 }
 
 // Sunrise: bank the wages, remember how battered the wall is, and open the

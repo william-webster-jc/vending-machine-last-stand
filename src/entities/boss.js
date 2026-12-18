@@ -236,7 +236,7 @@ function advance(boss, world, deltaSeconds) {
 
 function beginWindup(boss) {
   boss.windowDamage = 0;
-  setState(boss, BOSS_STATE.WINDING_UP, 'WEAK POINT OPEN');
+  setState(boss, BOSS_STATE.WINDING_UP);
 
   // A rising sting, so you can react to the window without having to be
   // looking at him at that exact moment.
@@ -250,7 +250,7 @@ function windUp(boss, world, deltaSeconds) {
   // Enough on the weak point and the charge never happens.
   if (boss.windowDamage >= cfg.interruptDamage) {
     playBossStaggered();
-    setState(boss, BOSS_STATE.STAGGERED, 'STAGGERED');
+    setState(boss, BOSS_STATE.STAGGERED);
     return;
   }
 
@@ -261,7 +261,7 @@ function windUp(boss, world, deltaSeconds) {
       setState(boss, BOSS_STATE.RAIDING);
       return;
     }
-    setState(boss, BOSS_STATE.CHARGING, 'INCOMING');
+    setState(boss, BOSS_STATE.CHARGING);
   }
 }
 

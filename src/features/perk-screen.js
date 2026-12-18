@@ -7,13 +7,14 @@ import { drawText } from '../font.js';
 import { consumeDigits, consumeClick, consumeMenuActions, consumeConfirm, getMousePosition } from '../input.js';
 import { leaveScreen } from '../game.js';
 import { playMenuMove, playPurchase } from '../audio.js';
+import { drawPerkIcon } from './perk-icons.js';
 import { PERK_BY_ID, RARITIES } from './perk-data.js';
 import { rollDraft, addPerk, copies, getOwnedOrder, synergiesCompletedBy } from './perk-state.js';
 
 const CARD_WIDTH = 96;
 const CARD_HEIGHT = 132;
 const CARD_GAP = 8;
-const CARD_TOP = 42;
+const CARD_TOP = 46;
 const WRAP_CHARS = 15;
 
 function cardBox(index, count) {
@@ -133,13 +134,15 @@ function drawCard(ctx, perk, box, profile, index, selected, taken, dimmed) {
   drawText(ctx, `${index + 1}`, x + 4, y + 4, { color: '#ffe27a' });
   drawText(ctx, rarity.label, x + box.width - 4, y + 4, { color: rarity.color, align: 'right' });
 
-  // Big glyph on a coloured tile stands in for an icon.
+  // A pixel icon on a tile in the rarity colour (letter only as a fallback).
   const tileX = x + Math.round(box.width / 2) - 14;
   ctx.fillStyle = rarity.color;
   ctx.fillRect(tileX - 1, y + 17, 30, 34);
   ctx.fillStyle = '#0d1020';
   ctx.fillRect(tileX, y + 18, 28, 32);
-  drawText(ctx, perk.glyph, x + box.width / 2, y + 22, { color: rarity.color, scale: 3, align: 'center', bold: true });
+  if (!drawPerkIcon(ctx, perk.id, x + box.width / 2, y + 23)) {
+    drawText(ctx, perk.glyph, x + box.width / 2, y + 22, { color: rarity.color, scale: 3, align: 'center', bold: true });
+  }
 
   drawText(ctx, perk.name, x + box.width / 2, y + 58, { color: '#ffffff', align: 'center' });
 
@@ -168,7 +171,7 @@ function drawDraft(ctx, world) {
 
   drawBackdrop(ctx);
   drawText(ctx, 'CHOOSE A PERK', width / 2, 12, { color: '#ffd479', outlineColor: CONFIG.colors.inkOutline, bold: true, scale: 2, align: 'center' });
-  drawText(ctx, `SHIFT ${world.day} SURVIVED. KEEP ONE.`, width / 2, 31, { color: '#f4f0e4', align: 'center' });
+  drawText(ctx, `SHIFT ${world.day} SURVIVED. KEEP ONE.`, width / 2, 32, { color: '#f4f0e4', align: 'center' });
 
   draft.choices.forEach((perkId, i) => {
     const taken = draft.takenIndex === i;

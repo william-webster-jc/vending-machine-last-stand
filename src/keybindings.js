@@ -19,8 +19,10 @@ export const REBINDABLE = {
 
 export const REBINDABLE_ACTIONS = Object.keys(REBINDABLE);
 
-// Keys the player may not bind: they already mean something fixed.
-const RESERVED = new Set(['Escape', 'Enter', 'NumpadEnter', 'F1', 'Backquote']);
+// Keys the player may not bind: they already mean something fixed. Q/E/F are
+// the ability keys (alarm, repair, flash sale) and cannot be remapped
+// themselves, so letting move/reload sit on them would give one key two jobs.
+const RESERVED = new Set(['Escape', 'Enter', 'NumpadEnter', 'F1', 'Backquote', 'KeyQ', 'KeyE', 'KeyF']);
 
 // action -> the key chosen for slot 0. Absent means "use the default".
 let overrides = {};

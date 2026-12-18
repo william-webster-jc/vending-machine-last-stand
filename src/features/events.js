@@ -197,14 +197,20 @@ export default {
 
   // --- drawing -----------------------------------------------------------------
 
+  // The manager is drawn on the floor layer, i.e. BEFORE the wall and the crowd,
+  // so he walks along the back lane behind them instead of over them.
+  onDrawFloorLayer(ctx, world) {
+    const state = currentState(world);
+    if (!state || !isInNight(world)) return;
+    for (const event of state.active) {
+      if (event.type === 'manager') drawManager(ctx, event, world.elapsedSeconds);
+    }
+  },
+
   onDrawWorld(ctx, world) {
     const state = currentState(world);
     if (!state || !isInNight(world)) return;
     const settings = cfg();
-
-    for (const event of state.active) {
-      if (event.type === 'manager') drawManager(ctx, event, world.elapsedSeconds);
-    }
 
     if (state.modifier === 'fog') drawFog(ctx, world, settings.fog);
 
@@ -230,8 +236,10 @@ export default {
     const rush = state.active.find((event) => event.type === 'rush');
     if (rush) drawFlankWarning(ctx, world.elapsedSeconds);
 
-    // The ticker is a small strip above the boss bar's name (see drawTicker).
-    drawTicker(ctx, state.ticker, world.elapsedSeconds, 29);
+    // The ticker is a small strip under the HUD panels (see drawTicker).
+    // While the boss bar is up it owns the top strip, so the ticker drops below it.
+    const bossBarUp = world.boss && world.boss.health > 0;
+    drawTicker(ctx, state.ticker, world.elapsedSeconds, bossBarUp ? 40 : 29);
   },
 };
 

@@ -326,14 +326,15 @@ export function drawBossBar(ctx, boss) {
   const { width } = CONFIG.screen;
   const c = CONFIG.colors;
 
-  const barWidth = 230;
-  const barHeight = 7;
+  // Along the very top, in the gap BETWEEN the night/wall panel (left) and the
+  // cash/combo stack (right). It used to sit at y=56, right on the boss's head
+  // and under the loot readout.
+  const barWidth = 176;
+  const barHeight = 6;
   const barX = Math.round((width - barWidth) / 2);
-  // Below the HUD panels, not between them: a 230px bar at the top used to
-  // slide under the night clock and the cash readout.
-  const barY = 56;
+  const barY = 13;
 
-  drawText(ctx, CONFIG.boss.name, width / 2, barY - 9, {
+  drawText(ctx, CONFIG.boss.name, width / 2, barY - 10, {
     color: boss.enraged ? c.weakPointOpen : c.ammoFull,
     outlineColor: c.inkOutline,
     bold: true,
@@ -341,12 +342,12 @@ export function drawBossBar(ctx, boss) {
   });
 
   const healthPercent = Math.max(0, Math.ceil((boss.health / boss.maxHealth) * 100));
-  drawText(ctx, `${healthPercent}%`, barX, barY - 9, {
+  drawText(ctx, `${healthPercent}%`, barX, barY - 10, {
     color: c.hudValue,
     outlineColor: c.inkOutline,
     bold: true,
   });
-  drawText(ctx, boss.enraged ? 'PHASE 2' : 'PHASE 1', barX + barWidth, barY - 9, {
+  drawText(ctx, boss.enraged ? 'P2' : 'P1', barX + barWidth, barY - 10, {
     color: boss.enraged ? c.weakPointOpen : c.hudLabel,
     outlineColor: c.inkOutline,
     bold: true,
@@ -366,7 +367,23 @@ export function drawBossBar(ctx, boss) {
   ctx.fillStyle = c.bossBarEdge;
   ctx.fillRect(barX + Math.round(barWidth * CONFIG.boss.enragedAtHealthFraction), barY, 1, barHeight);
 
-  drawBossCaption(ctx, boss, barY + barHeight + 4);
+  drawBossCaption(ctx, boss, barY + barHeight + 3);
+  drawBossAnnouncement(ctx, boss);
+}
+
+// Short flash for the moments the caption does not already say (the roar into
+// phase 2, the boss shouting for backup). Sits under the radio ticker.
+function drawBossAnnouncement(ctx, boss) {
+  if (!boss.announcement || boss.announcementTimer <= 0) return;
+  if (boss.announcement !== 'ENRAGED' && boss.announcement !== 'CALLING FRIENDS') return;
+  if (Math.floor(boss.announcementTimer * 8) % 2 === 1) return;
+  drawText(ctx, boss.announcement, CONFIG.screen.width / 2, 56, {
+    color: CONFIG.colors.weakPointOpen,
+    outlineColor: CONFIG.colors.inkOutline,
+    bold: true,
+    scale: 2,
+    align: 'center',
+  });
 }
 
 function drawBossCaption(ctx, boss, y) {

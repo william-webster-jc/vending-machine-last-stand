@@ -94,7 +94,7 @@ export function drawPauseScreen(ctx, world) {
   const { width, height } = CONFIG.screen;
   const c = CONFIG.colors;
 
-  ctx.fillStyle = c.gameOverVeil;
+  ctx.fillStyle = c.pauseVeil;
   ctx.fillRect(0, 0, width, height);
 
   drawText(ctx, 'PAUSED', width / 2, 22, {

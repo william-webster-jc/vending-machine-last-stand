@@ -121,7 +121,7 @@ export function drawLootHud(ctx, world) {
 
   const cards = s.cards.common + s.cards.rare + s.cards.holo;
   if (s.cashBanked > 0 || cards > 0) {
-    drawText(ctx, `LOOT $${s.cashBanked + s.comboBanked}  CARDS ${cards}`, right, y, {
+    drawText(ctx, `PAID AT DAWN $${s.cashBanked + s.comboBanked}  CARDS ${cards}`, right, y, {
       color: '#cfd6e6', align: 'right', outlineColor: '#0d0a14',
     });
     y += 11;

@@ -156,7 +156,7 @@ function collect(world, p) {
   } else if (p.kind === 'powerup') {
     const power = c.powerups[p.data.power];
     s.effects[p.data.power] = power.seconds;
-    addPopup(world, x, y - 4, power.label, power.color, 2);
+    addPopup(world, x, y - 4, power.label, power.color);
     playPurchase();
   }
 }

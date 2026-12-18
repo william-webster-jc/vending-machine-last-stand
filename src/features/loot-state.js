@@ -71,7 +71,7 @@ export function registerKill(world, scalper, onTierReward) {
     combo.flash = 1;
     const tier = cfg().comboTiers[newTier - 1];
     lootState(world).comboBanked += tier.tierUpCash;
-    addPopup(world, scalper.x, scalper.y - scalper.height - 6, tier.name, tier.color, 2);
+    addPopup(world, scalper.x, scalper.y - scalper.height - 6, tier.name, tier.color);  // small: the big name is in the HUD already
     addPopup(world, scalper.x, scalper.y - scalper.height + 8, `+$${tier.tierUpCash}`, '#ffffff');
     addShake(world, 2.5 + newTier);
     playMenuConfirm();
@@ -89,7 +89,7 @@ function breakCombo(world) {
     const counted = Math.min(combo.count, cfg().comboPayoutKillCap);
     const payout = Math.round(counted * combo.tier * cfg().comboBreakCashPerKillPerTier);
     s.comboBanked += payout;
-    addPopup(world, CONFIG.screen.width / 2, 60, `COMBO x${combo.count}  +$${payout}`, '#ffd94a', 2);
+    addPopup(world, CONFIG.screen.width / 2, 60, `COMBO x${combo.count}  +$${payout}`, '#ffd94a');
   }
   combo.count = 0;
   combo.tier = 0;

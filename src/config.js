@@ -608,6 +608,8 @@ export const CONFIG = {
 
     // Game over screen
     gameOverVeil: 'rgba(12, 8, 20, 0.78)',
+    // Pause text sits over a busy scene, so it gets a heavier dim than game over.
+    pauseVeil: 'rgba(12, 8, 20, 0.92)',
     gameOverTitle: '#ff5d5d',
     gameOverText: '#f4f0e4',
     gameOverDim: '#9a93ad',

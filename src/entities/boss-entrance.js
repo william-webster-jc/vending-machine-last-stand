@@ -126,18 +126,22 @@ function drawWarningLight(ctx, x, y, time) {
 // The banner across the top while the door is rattling.
 export function drawBossWarning(ctx, world) {
   if (!isBossIncoming(world)) return;
-  const { width } = CONFIG.screen;
   const flashOn = Math.floor(world.bossEntrance.timer * 5) % 2 === 0;
 
+  // Only as wide as the gap between the machine area and the loot readout on
+  // the right, so it never lies on top of the HUD.
+  const bannerLeft = 96;
+  const bannerWidth = 176;
+  const centerX = bannerLeft + bannerWidth / 2;
   ctx.fillStyle = 'rgba(40, 0, 10, 0.6)';
-  ctx.fillRect(0, 92, width, 22);
-  drawText(ctx, 'WARNING', width / 2, 95, {
+  ctx.fillRect(bannerLeft, 92, bannerWidth, 22);
+  drawText(ctx, 'WARNING', centerX, 95, {
     color: flashOn ? '#ff4d6a' : '#ffd479',
     outlineColor: CONFIG.colors.inkOutline,
     bold: true,
     align: 'center',
   });
-  drawText(ctx, 'THE RESELLER IS BREAKING IN', width / 2, 105, {
+  drawText(ctx, 'THE RESELLER IS BREAKING IN', centerX, 105, {
     color: '#f2e9ff',
     outlineColor: CONFIG.colors.inkOutline,
     align: 'center',
